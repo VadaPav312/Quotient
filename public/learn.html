@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn · Quotient</title>
+  <meta name="description" content="A step-by-step course for Algebra 1, Geometry, Algebra 2, AP Precalculus, AP Calculus AB and BC.">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <link rel="stylesheet" href="/assets/css/learn.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjs@14.9.1/lib/browser/math.js"></script>
+  <script type="module" src="/assets/js/pages/learn.js"></script>
+</head>
+<body>
+<main>
+  <div class="learn container">
+    <div class="learn-top" data-reveal>
+      <div>
+        <p class="eyebrow">Course</p>
+        <h1 class="display learn-title" id="course-title">Algebra 1</h1>
+      </div>
+      <div class="seg course-seg" id="course-seg"></div>
+    </div>
+    <div class="learn-grid">
+      <div class="path-col" id="path"></div>
+      <aside class="side-col">
+        <div class="card card-pad side-card" data-reveal>
+          <div class="side-stats">
+            <div><span class="side-num" id="s-lessons">0</span><span class="faint">lessons done</span></div>
+            <div><span class="side-num" id="s-units">0</span><span class="faint">units done</span></div>
+            <div><span class="side-num" id="s-hearts">5</span><span class="faint">hearts</span></div>
+          </div>
+          <p class="tip" id="heart-tip" style="margin-top:14px"></p>
+        </div>
+        <div class="card card-pad side-card" data-reveal>
+          <div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="label">Course progress</span><span class="faint mono" id="prog-text">0%</span></div>
+          <div class="bar" id="prog-bar"><i></i></div>
+          <div class="side-units" id="side-units"></div>
+        </div>
+        <div class="card card-pad side-card" data-reveal>
+          <p class="label" style="margin-bottom:6px">How it works</p>
+          <p class="faint" style="font-size:13.5px">Each topic has three levels. Mistakes cost a heart and come back at the end of the lesson. Finish a unit's checkpoint to unlock the next unit, or take a jump test to skip ahead. Progress is saved in this browser.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<div class="lesson" id="lesson" hidden>
+  <header class="lesson-head">
+    <button class="btn btn-ghost btn-icon" id="l-close" aria-label="Quit lesson"></button>
+    <div class="bar lesson-bar" id="l-bar"><i></i></div>
+    <span class="lesson-hearts" id="l-hearts"></span>
+  </header>
+  <div class="lesson-body" id="l-body"></div>
+  <footer class="lesson-foot" id="l-foot">
+    <div class="lesson-foot-inner">
+      <button class="btn btn-lg btn-ghost" id="l-skip">Skip</button>
+      <div class="spacer"></div>
+      <button class="btn btn-lg btn-primary" id="l-check" disabled>Check</button>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

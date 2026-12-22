@@ -1,0 +1,26 @@
+{
+  "name": "mathpath",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Math study app: AI practice, interactive course, whiteboard checker, graphing calculator, timed tests and shared flashcards.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node scripts/check-topics.js",
+    "sync-headers": "node scripts/sync-headers.js",
+    "add-editor": "node scripts/add-editor.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.1",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "katex": "^0.16.47",
+    "mathjs": "^14.9.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

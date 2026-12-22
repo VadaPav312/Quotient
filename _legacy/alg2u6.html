@@ -1,0 +1,624 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algebra 2 | Professional Assessment Template</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>window.MathJax = { tex: { inlineMath: [['$', '$']] } };</script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="profile.js"></script>
+    <script src="math-format.js" defer></script>
+
+    <style>
+    :root {
+        --bg: #0f172a;
+        --card: #111a32;
+        --accent: #2dd4bf;
+        --accent-2: #f59e0b;
+        --error: #f43f5e;
+        --warning: #f59e0b;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --border: rgba(255, 255, 255, 0.08);
+        --nav-bg: rgba(15, 23, 42, 0.7);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background-color: var(--bg);
+        background-image: 
+            radial-gradient(circle at 20% 20%, rgba(45, 212, 191, 0.12), transparent 35%),
+            radial-gradient(circle at 80% 10%, rgba(245, 158, 11, 0.12), transparent 32%),
+            linear-gradient(180deg, #0b1223 0%, #0f172a 100%);
+        color: var(--text);
+        min-height: 100vh;
+        padding-top: 80px;
+    }
+
+    /* --- HEADER & LOGO --- */
+    header {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        z-index: 1000;
+        backdrop-filter: blur(12px);
+        background: var(--nav-bg);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 14px 6vw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+    }
+
+    .logo-icon { 
+        width: 28px; 
+        height: 28px; 
+        background: linear-gradient(135deg, var(--accent), var(--accent-2)); 
+        border-radius: 6px; 
+        flex-shrink: 0;
+    }
+
+    .logo-text {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 1.3rem;
+        background: linear-gradient(to right, #ffffff, #94a3b8);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent; /* Fixes the background-clip error */
+    }
+
+    nav { display: flex; gap: 12px; }
+
+    nav a {
+        padding: 10px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 220ms ease;
+    }
+
+    nav a:hover {
+        border-color: rgba(45, 212, 191, 0.6);
+        background: rgba(45, 212, 191, 0.08);
+        color: var(--accent);
+    }
+
+    /* --- CONTENT LAYOUT --- */
+    .container { max-width: 800px; margin: 2rem auto; padding: 0 1.5rem; }
+
+    .test-info { text-align: center; margin-bottom: 3rem; }
+    
+    h1 { 
+        font-family: 'Space Grotesk', sans-serif; 
+        font-size: clamp(2rem, 4vw, 2.8rem); 
+        margin: 0; 
+        background: linear-gradient(to bottom, #ffffff, #94a3b8);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        display: inline-block;
+    }
+
+    .question-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .difficulty {
+        font-size: 0.65rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 6px;
+        margin-bottom: 12px;
+        display: inline-block;
+    }
+
+    .easy { background: rgba(45, 212, 191, 0.15); color: var(--accent); }
+    .moderate { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+    .hard { background: rgba(244, 63, 94, 0.15); color: var(--error); }
+
+    input {
+        width: 100%;
+        background: rgba(15, 23, 42, 0.6);
+        border: 1px solid var(--border);
+        padding: 15px;
+        border-radius: 12px;
+        color: white;
+        font-size: 1rem;
+        margin-top: 15px;
+        outline: none;
+        transition: border-color 0.3s;
+    }
+
+    input:focus { border-color: var(--accent); }
+
+    #submit-btn {
+        background: var(--accent);
+        color: #020617;
+        border: none;
+        padding: 1.2rem;
+        border-radius: 15px;
+        font-weight: 800;
+        cursor: pointer;
+        width: 100%;
+        font-size: 1.1rem;
+        transition: 0.3s;
+        margin-top: 20px;
+    }
+
+    #submit-btn:hover { 
+        transform: translateY(-2px); 
+        box-shadow: 0 8px 20px rgba(45, 212, 191, 0.3); 
+    }
+
+    #animation-zone {
+        text-align: center;
+        margin-top: 3rem;
+        padding: 2rem;
+    }
+
+    .score-display { 
+        font-size: 4rem; 
+        font-weight: 800; 
+        font-family: 'Space Grotesk', sans-serif; 
+        color: var(--accent);
+    }
+    
+    .feedback-text { 
+        font-size: 1.2rem; 
+        font-weight: 600; 
+        color: var(--muted);
+        margin-top: 10px;
+    }
+</style>
+
+<header>
+    <a href="index.html" class="logo">
+        <div class="logo-icon"></div>
+        <span class="logo-text">MathAssist</span>
+    </a>
+    <nav><a href="tests.html" class="ma-quit-test">Quit Test</a></nav>
+</header>
+
+<div class="container">
+    <div class="test-info">
+        <h1 id="unit-title">Assessment Template</h1>
+        <p id="test-id" style="color: var(--muted); font-weight: 600; margin-top: 10px;"></p>
+    </div>
+
+    <div id="quiz-container">
+        </div>
+
+    <button id="submit-btn" onclick="gradeTest()">Finish & Grade</button>
+
+    <div id="animation-zone">
+        <div id="score-val" class="score-display"></div>
+        <div id="feedback-msg" class="feedback-text"></div>
+    </div>
+</div>
+
+<script>
+    /** * DATA STRUCTURE
+     * Paste your 10 test objects inside this array.
+     */
+    const testBank = [
+    {
+        id: "AL2-U6-601",
+        title: "Unit 6.1: Roots and Radical Expressions",
+        note: "Introduction to nth roots, principal roots, and radicands.",
+        questions: [
+            { q: "What is the square root of 64?", a: "8", d: "easy" },
+            { q: "What is the cube root of 27?", a: "3", d: "easy" },
+            { q: "Simplify sqrt(x^2) for x > 0.", a: "x", d: "easy" },
+            { q: "What is the fourth root of 16?", a: "2", d: "easy" },
+            { q: "True/False: The square root of -25 is a real number.", a: "false", d: "easy" },
+            { q: "Simplify the cube root of -8.", a: "-2", d: "moderate" },
+            { q: "What is the index of the radical sqrt(x)?", a: "2", d: "moderate" },
+            { q: "Simplify sqrt(144x^4).", a: "12x^2", d: "moderate" },
+            { q: "Simplify the cube root of 64y^6.", a: "4y^2", d: "moderate" },
+            { q: "Find the real fifth root of -32.", a: "-2", d: "moderate" },
+            { q: "Simplify sqrt(x^10).", a: "x^5", d: "moderate" },
+            { q: "What is the principal root of sqrt(100)?", a: "10", d: "moderate" },
+            { q: "Simplify the fourth root of 81x^8.", a: "3x^2", d: "moderate" },
+            { q: "Does the cube root of a negative number exist in reals?", a: "yes", d: "moderate" },
+            { q: "Simplify sqrt(49a^12b^2).", a: "7a^6b", d: "moderate" },
+            { q: "Simplify the cube root of 125x^9y^12.", a: "5x^3y^4", d: "hard" },
+            { q: "Simplify sqrt(x^2 + 2x + 1).", a: "x + 1", d: "hard" },
+            { q: "Find the real sixth root of 64.", a: "2", d: "hard" },
+            { q: "Simplify the fourth root of x^20.", a: "x^5", d: "hard" },
+            { q: "True/False: sqrt(a^2 + b^2) = a + b.", a: "false", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U6-602",
+        title: "Unit 6.2: Multiplying and Dividing Radicals",
+        note: "Product and Quotient Properties: sqrt(a)*sqrt(b) = sqrt(ab).",
+        questions: [
+            { q: "Simplify sqrt(2) * sqrt(8).", a: "4", d: "easy" },
+            { q: "Simplify sqrt(50) / sqrt(2).", a: "5", d: "easy" },
+            { q: "Simplify sqrt(3) * sqrt(12).", a: "6", d: "easy" },
+            { q: "Simplify sqrt(x) * sqrt(x).", a: "x", d: "easy" },
+            { q: "Simplify sqrt(100/4).", a: "5", d: "easy" },
+            { q: "Simplify sqrt(12).", a: "2*sqrt(3)", d: "moderate" },
+            { q: "Simplify sqrt(18) * sqrt(2).", a: "6", d: "moderate" },
+            { q: "Simplify sqrt(20x^3).", a: "2x*sqrt(5x)", d: "moderate" },
+            { q: "Simplify cube root(2) * cube root(4).", a: "2", d: "moderate" },
+            { q: "Simplify sqrt(75) / sqrt(3).", a: "5", d: "moderate" },
+            { q: "Simplify sqrt(8x) * sqrt(2x).", a: "4x", d: "moderate" },
+            { q: "Simplify sqrt(27x^5).", a: "3x^2*sqrt(3x)", d: "moderate" },
+            { q: "Simplify cube root(54).", a: "3*cube root(2)", d: "moderate" },
+            { q: "Simplify sqrt(2) * sqrt(6).", a: "2*sqrt(3)", d: "moderate" },
+            { q: "Simplify sqrt(32x^2) / sqrt(2).", a: "4x", d: "moderate" },
+            { q: "Simplify cube root(16x^4).", a: "2x*cube root(2x)", d: "hard" },
+            { q: "Simplify sqrt(2x^2) * sqrt(8x^4).", a: "4x^3", d: "hard" },
+            { q: "Simplify sqrt(98) / sqrt(2).", a: "7", d: "hard" },
+            { q: "Simplify fourth root(32).", a: "2*fourth root(2)", d: "hard" },
+            { q: "Simplify sqrt(3x) * sqrt(6x) * sqrt(2).", a: "6x", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U6-603",
+        title: "Unit 6.3: Binomial Radical Expressions",
+        note: "Adding, subtracting, and multiplying binomials with radicals.",
+        questions: [
+            { q: "Simplify 2*sqrt(5) + 3*sqrt(5).", a: "5*sqrt(5)", d: "easy" },
+            { q: "Simplify 10*sqrt(2) - 4*sqrt(2).", a: "6*sqrt(2)", d: "easy" },
+            { q: "Can you add sqrt(2) and sqrt(3)?", a: "no", d: "easy" },
+            { q: "Simplify sqrt(x) + sqrt(x).", a: "2*sqrt(x)", d: "easy" },
+            { q: "Simplify 5*cube root(7) + cube root(7).", a: "6*cube root(7)", d: "easy" },
+            { q: "Simplify sqrt(8) + sqrt(2).", a: "3*sqrt(2)", d: "moderate" },
+            { q: "Simplify sqrt(27) - sqrt(12).", a: "sqrt(3)", d: "moderate" },
+            { q: "Multiply: (sqrt(2) + 1)(sqrt(2) - 1).", a: "1", d: "moderate" },
+            { q: "Simplify sqrt(20) + sqrt(45).", a: "5*sqrt(5)", d: "moderate" },
+            { q: "Multiply: sqrt(3)(2 + sqrt(3)).", a: "2*sqrt(3) + 3", d: "moderate" },
+            { q: "Simplify 3*sqrt(18) + sqrt(2).", a: "10*sqrt(2)", d: "moderate" },
+            { q: "Simplify cube root(16) + cube root(2).", a: "3*cube root(2)", d: "moderate" },
+            { q: "Multiply: (2 + sqrt(3))^2.", a: "7 + 4*sqrt(3)", d: "moderate" },
+            { q: "Simplify 4*sqrt(50) - 2*sqrt(18).", a: "14*sqrt(2)", d: "moderate" },
+            { q: "Combine: 5*sqrt(x) - 2*sqrt(x).", a: "3*sqrt(x)", d: "moderate" },
+            { q: "Multiply: (sqrt(5) + sqrt(2))(sqrt(5) - sqrt(2)).", a: "3", d: "hard" },
+            { q: "Simplify sqrt(12) + sqrt(75) - sqrt(3).", a: "6*sqrt(3)", d: "hard" },
+            { q: "Simplify (sqrt(x) + 3)(sqrt(x) - 2).", a: "x + sqrt(x) - 6", d: "hard" },
+            { q: "Simplify cube root(54) - cube root(2).", a: "2*cube root(2)", d: "hard" },
+            { q: "Multiply: (1 - sqrt(2))(3 + sqrt(2)).", a: "1 - 2*sqrt(2)", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U6-604",
+        title: "Unit 6.4: Rationalizing the Denominator",
+        note: "Eliminating radicals from the denominator using conjugates.",
+        questions: [
+            { q: "Rationalize: 1 / sqrt(2).", a: "sqrt(2)/2", d: "easy" },
+            { q: "Rationalize: 3 / sqrt(3).", a: "sqrt(3)", d: "easy" },
+            { q: "Rationalize: 5 / sqrt(x).", a: "5*sqrt(x)/x", d: "easy" },
+            { q: "Simplify: sqrt(1/4).", a: "1/2", d: "easy" },
+            { q: "Rationalize: 2 / sqrt(6).", a: "sqrt(6)/3", d: "easy" },
+            { q: "Rationalize: 1 / (2 + sqrt(3)).", a: "2 - sqrt(3)", d: "moderate" },
+            { q: "Rationalize: 1 / (sqrt(5) - 2).", a: "sqrt(5) + 2", d: "moderate" },
+            { q: "Rationalize: sqrt(2) / sqrt(3).", a: "sqrt(6)/3", d: "moderate" },
+            { q: "Simplify: 4 / (sqrt(2)).", a: "2*sqrt(2)", d: "moderate" },
+            { q: "What is the conjugate of (3 + sqrt(5))?", a: "3 - sqrt(5)", d: "moderate" },
+            { q: "Rationalize: 6 / sqrt(3).", a: "2*sqrt(3)", d: "moderate" },
+            { q: "Rationalize: 1 / (sqrt(2) + 1).", a: "sqrt(2) - 1", d: "moderate" },
+            { q: "Simplify: sqrt(3/5).", a: "sqrt(15)/5", d: "moderate" },
+            { q: "Rationalize: 10 / sqrt(5).", a: "2*sqrt(5)", d: "moderate" },
+            { q: "What is the conjugate of (sqrt(x) - 4)?", a: "sqrt(x) + 4", d: "moderate" },
+            { q: "Rationalize: (1 + sqrt(2)) / (1 - sqrt(2)).", a: "-3 - 2*sqrt(2)", d: "hard" },
+            { q: "Rationalize: 1 / cube root(2).", a: "cube root(4)/2", d: "hard" },
+            { q: "Rationalize: sqrt(x) / (sqrt(x) + 1).", a: "(x - sqrt(x)) / (x - 1)", d: "hard" },
+            { q: "Rationalize: 2 / (sqrt(3) - sqrt(2)).", a: "2*sqrt(3) + 2*sqrt(2)", d: "hard" },
+            { q: "Simplify: 1 / fourth root(x).", a: "fourth root(x^3)/x", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U6-605",
+        title: "Unit 6.5: Rational Exponents",
+        note: "Converting between radical form and exponential form (x^(m/n)).",
+        questions: [
+            { q: "Write sqrt(x) in exponential form.", a: "x^(1/2)", d: "easy" },
+            { q: "Write cube root(x) in exponential form.", a: "x^(1/3)", d: "easy" },
+            { q: "Simplify 16^(1/2).", a: "4", d: "easy" },
+            { q: "Simplify 27^(1/3).", a: "3", d: "easy" },
+            { q: "Write x^(1/4) in radical form.", a: "fourth root of x", d: "easy" },
+            { q: "Simplify 8^(2/3).", a: "4", d: "moderate" },
+            { q: "Simplify 25^(3/2).", a: "125", d: "moderate" },
+            { q: "Simplify 81^(1/4).", a: "3", d: "moderate" },
+            { q: "Write cube root(x^2) in exponential form.", a: "x^(2/3)", d: "moderate" },
+            { q: "Write x^(3/5) in radical form.", a: "fifth root of x^3", d: "moderate" },
+            { q: "Simplify 4^(-1/2).", a: "1/2", d: "moderate" },
+            { q: "Simplify 32^(2/5).", a: "4", d: "moderate" },
+            { q: "Simplify (x^2)^(1/2).", a: "x", d: "moderate" },
+            { q: "Simplify 100^(1/2) * 8^(1/3).", a: "20", d: "moderate" },
+            { q: "Simplify 64^(1/6).", a: "2", d: "moderate" },
+            { q: "Simplify 16^(3/4).", a: "8", d: "hard" },
+            { q: "Simplify (1/8)^(-1/3).", a: "2", d: "hard" },
+            { q: "Simplify x^(1/2) * x^(1/3).", a: "x^(5/6)", d: "hard" },
+            { q: "Simplify (27x^6)^(2/3).", a: "9x^4", d: "hard" },
+            { q: "Simplify 81^(-3/4).", a: "1/27", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U6-606",
+        title: "Unit 6.6: Solving Radical Equations",
+        note: "Isolating the radical and squaring/raising to a power.",
+        questions: [
+            { q: "Solve: sqrt(x) = 5.", a: "25", d: "easy" },
+            { q: "Solve: cube root(x) = 2.", a: "8", d: "easy" },
+            { q: "Solve: sqrt(x - 1) = 3.", a: "10", d: "easy" },
+            { q: "Solve: 2*sqrt(x) = 10.", a: "25", d: "easy" },
+            { q: "Solve: sqrt(x) + 1 = 6.", a: "25", d: "easy" },
+            { q: "Solve: sqrt(2x) = 4.", a: "8", d: "moderate" },
+            { q: "Solve: x^(1/2) = 7.", a: "49", d: "moderate" },
+            { q: "Solve: sqrt(x + 5) = x + 5 (Find one solution).", a: "-4 or -5", d: "moderate" },
+            { q: "Solve: cube root(2x - 1) = 3.", a: "14", d: "moderate" },
+            { q: "Solve: sqrt(3x + 1) = 4.", a: "5", d: "moderate" },
+            { q: "Solve: (x - 2)^(1/3) = -2.", a: "-6", d: "moderate" },
+            { q: "Solve: 5 + sqrt(x) = 2.", a: "no real solution", d: "moderate" },
+            { q: "Solve: sqrt(x^2) = 6.", a: "6, -6", d: "moderate" },
+            { q: "Solve: 3*x^(1/4) = 6.", a: "16", d: "moderate" },
+            { q: "What is an extraneous solution?", a: "A solution that doesn't satisfy the original equation", d: "moderate" },
+            { q: "Solve: sqrt(x + 7) = x + 1.", a: "2", d: "hard" },
+            { q: "Solve: sqrt(2x + 3) - sqrt(x + 1) = 1.", a: "3", d: "hard" },
+            { q: "Solve: x - sqrt(x) = 6.", a: "9", d: "hard" },
+            { q: "Solve: (2x + 1)^(1/2) = 3.", a: "4", d: "hard" },
+            { q: "Solve: sqrt(x - 3) + 5 = 2.", a: "no solution", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U6-607",
+        title: "Unit 6.7: Function Operations and Radicals",
+        note: "Adding, subtracting, multiplying, and dividing radical functions.",
+        questions: [
+            { q: "If f(x) = sqrt(x) and g(x) = 2*sqrt(x), find (f+g)(x).", a: "3*sqrt(x)", d: "easy" },
+            { q: "If f(x) = x^(1/2), what is f(9)?", a: "3", d: "easy" },
+            { q: "If f(x) = sqrt(x), what is f(x^2) for x > 0?", a: "x", d: "easy" },
+            { q: "If f(x) = cube root(x), what is f(27)?", a: "3", d: "easy" },
+            { q: "Find (f*g)(x) if f(x)=sqrt(x) and g(x)=sqrt(x).", a: "x", d: "easy" },
+            { q: "If f(x) = sqrt(x-1), what is the domain?", a: "x >= 1", d: "moderate" },
+            { q: "If f(x) = 3*sqrt(x) and g(x) = sqrt(x), find (f-g)(x).", a: "2*sqrt(x)", d: "moderate" },
+            { q: "If f(x) = x^(2/3), find f(8).", a: "4", d: "moderate" },
+            { q: "Find f(g(x)) if f(x)=x^2 and g(x)=sqrt(x).", a: "x", d: "moderate" },
+            { q: "Domain of f(x) = cube root(x)?", a: "all real numbers", d: "moderate" },
+            { q: "If f(x) = sqrt(x) and g(x) = x+1, find f(g(3)).", a: "2", d: "moderate" },
+            { q: "If f(x) = sqrt(x), find f(16) + f(25).", a: "9", d: "moderate" },
+            { q: "Find (f/g)(x) if f(x)=sqrt(x) and g(x)=x.", a: "1/sqrt(x)", d: "moderate" },
+            { q: "Domain of f(x) = 1/sqrt(x)?", a: "x > 0", d: "moderate" },
+            { q: "If f(x) = x^(1/2) and g(x) = x^(1/2), find (f+g)(4).", a: "4", d: "moderate" },
+            { q: "Find f(g(x)) if f(x)=sqrt(x) and g(x)=x^2+1.", a: "sqrt(x^2+1)", d: "hard" },
+            { q: "If f(x) = sqrt(x-4), find f(f(20)).", a: "2", d: "hard" },
+            { q: "If f(x) = x^(3/2), find f(4).", a: "8", d: "hard" },
+            { q: "Find the inverse of f(x) = sqrt(x).", a: "f^-1(x) = x^2 (x >= 0)", d: "hard" },
+            { q: "Domain of f(x) = sqrt(4 - x^2)?", a: "[-2, 2]", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U6-608",
+        title: "Unit 6.8: Radical Functions and Graphing",
+        note: "Parent functions, transformations, and end behavior.",
+        questions: [
+            { q: "What is the parent function for square root graphs?", a: "y = sqrt(x)", d: "easy" },
+            { q: "Where does the graph of y = sqrt(x) start?", a: "(0,0)", d: "easy" },
+            { q: "Does y = sqrt(x) have a maximum value?", a: "no", d: "easy" },
+            { q: "Which way does y = sqrt(x-2) shift?", a: "right 2", d: "easy" },
+            { q: "Which way does y = sqrt(x) + 5 shift?", a: "up 5", d: "easy" },
+            { q: "What is the domain of y = sqrt(x+3)?", a: "x >= -3", d: "moderate" },
+            { q: "What is the range of y = sqrt(x) - 4?", a: "y >= -4", d: "moderate" },
+            { q: "Describe y = -sqrt(x) transformation.", a: "reflection over x-axis", d: "moderate" },
+            { q: "Describe y = 2*sqrt(x) transformation.", a: "vertical stretch", d: "moderate" },
+            { q: "Where is the vertex/starting point of y = sqrt(x-1) + 2?", a: "(1,2)", d: "moderate" },
+            { q: "True/False: The graph of y = cube root(x) is continuous.", a: "true", d: "moderate" },
+            { q: "What is the domain of y = cube root(x)?", a: "all real numbers", d: "moderate" },
+            { q: "Describe y = sqrt(-x) transformation.", a: "reflection over y-axis", d: "moderate" },
+            { q: "What is the range of y = -sqrt(x)?", a: "y <= 0", d: "moderate" },
+            { q: "Does y = sqrt(x) have an x-intercept?", a: "yes (0,0)", d: "moderate" },
+            { q: "What is the domain of y = sqrt(2x - 4)?", a: "x >= 2", d: "hard" },
+            { q: "Find the x-intercept of y = sqrt(x-5) - 2.", a: "9", d: "hard" },
+            { q: "Describe the transformation: y = 0.5*sqrt(x+1) - 7.", a: "shrink, left 1, down 7", d: "hard" },
+            { q: "Find the y-intercept of y = sqrt(x+9).", a: "3", d: "hard" },
+            { q: "Range of y = 5 - sqrt(x)?", a: "y <= 5", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U6-609",
+        title: "Unit 6.9: Inverse of Power Functions",
+        note: "Finding inverses of y = x^n and y = sqrt[n](x).",
+        questions: [
+            { q: "What is the inverse of f(x) = x^2 for x >= 0?", a: "sqrt(x)", d: "easy" },
+            { q: "What is the inverse of f(x) = x^3?", a: "cube root of x", d: "easy" },
+            { q: "Inverse of f(x) = sqrt(x)?", a: "x^2", d: "easy" },
+            { q: "True/False: Every power function has an inverse.", a: "false (needs domain restriction)", d: "easy" },
+            { q: "If f(x) = x^4, does it have an inverse on (-inf, inf)?", a: "no", d: "easy" },
+            { q: "Find the inverse of f(x) = x^2 + 1 for x >= 0.", a: "sqrt(x-1)", d: "moderate" },
+            { q: "Find the inverse of f(x) = sqrt(x-3).", a: "x^2 + 3", d: "moderate" },
+            { q: "Find the inverse of f(x) = 2x^3.", a: "cube root(x/2)", d: "moderate" },
+            { q: "Find the inverse of f(x) = (x+1)^2 for x >= -1.", a: "sqrt(x) - 1", d: "moderate" },
+            { q: "Find the inverse of f(x) = cube root(x+5).", a: "x^3 - 5", d: "moderate" },
+            { q: "To find an inverse, you swap ___ and ___.", a: "x and y", d: "moderate" },
+            { q: "The graph of an inverse is a reflection over y = ___.", a: "x", d: "moderate" },
+            { q: "Inverse of f(x) = x^(1/5)?", a: "x^5", d: "moderate" },
+            { q: "Inverse of f(x) = 1/x?", a: "1/x", d: "moderate" },
+            { q: "If f(2)=8, then f^-1(8)=___.", a: "2", d: "moderate" },
+            { q: "Find the inverse of f(x) = (x-2)^3 + 4.", a: "cube root(x-4) + 2", d: "hard" },
+            { q: "Inverse of f(x) = sqrt(2x - 6)?", a: "(x^2 + 6)/2", d: "hard" },
+            { q: "Inverse of f(x) = x^(2/3) for x >= 0?", a: "x^(3/2)", d: "hard" },
+            { q: "What is f(f^-1(x))?", a: "x", d: "hard" },
+            { q: "Inverse of f(x) = ax^n?", a: "(x/a)^(1/n)", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U6-610",
+        title: "Unit 6.10: Complex Numbers and Radicals",
+        note: "Intro to 'i' and square roots of negative numbers.",
+        questions: [
+            { q: "What is sqrt(-1)?", a: "i", d: "easy" },
+            { q: "What is i^2?", a: "-1", d: "easy" },
+            { q: "Simplify sqrt(-4).", a: "2i", d: "easy" },
+            { q: "Simplify sqrt(-100).", a: "10i", d: "easy" },
+            { q: "What is sqrt(-9)?", a: "3i", d: "easy" },
+            { q: "Simplify sqrt(-25) + sqrt(-16).", a: "9i", d: "moderate" },
+            { q: "Simplify i * i.", a: "-1", d: "moderate" },
+            { q: "Simplify sqrt(-8).", a: "2i*sqrt(2)", d: "moderate" },
+            { q: "Simplify (2i)^2.", a: "-4", d: "moderate" },
+            { q: "Simplify sqrt(-12).", a: "2i*sqrt(3)", d: "moderate" },
+            { q: "What is i^3?", a: "-i", d: "moderate" },
+            { q: "What is i^4?", a: "1", d: "moderate" },
+            { q: "Simplify sqrt(-2) * sqrt(-2).", a: "-2", d: "moderate" },
+            { q: "Simplify 5 + sqrt(-36).", a: "5 + 6i", d: "moderate" },
+            { q: "Solve x^2 = -49.", a: "7i, -7i", d: "moderate" },
+            { q: "Simplify (1 + i)(1 - i).", a: "2", d: "hard" },
+            { q: "Simplify sqrt(-20) + sqrt(-45).", a: "5i*sqrt(5)", d: "hard" },
+            { q: "What is i^10?", a: "-1", d: "hard" },
+            { q: "Simplify 1/i.", a: "-i", d: "hard" },
+            { q: "Simplify sqrt(-1) * sqrt(-4).", a: "-2", d: "hard" }
+        ]
+    }
+];
+
+    let currentTest;
+
+    function init() {
+        if (testBank.length === 0) {
+            document.getElementById('quiz-container').innerHTML = "<p style='text-align:center; color:#94a3b8;'>No tests found. Please populate the testBank array in the code.</p>";
+            return;
+        }
+
+        // 1. Randomly Select Test
+        currentTest = testBank[Math.floor(Math.random() * testBank.length)];
+        
+        // 2. Set Metadata
+        document.getElementById('unit-title').innerText = currentTest.title || "Algebra Assessment";
+        
+        // 3. Render Questions
+        const container = document.getElementById('quiz-container');
+        container.innerHTML = currentTest.questions.map((q, i) => `
+            <div class="question-card" id="card-${i}">
+                <span class="difficulty ${q.d}">${q.d}</span>
+                <div class="q-text"><b>${i+1}.</b> ${(window.MA_FMT && MA_FMT.mathify) ? MA_FMT.mathify(q.q) : q.q}</div>
+                <div class="format-hint">${(window.MA_FMT && MA_FMT.answerFormatHint) ? MA_FMT.answerFormatHint(q.a) : "Type your answer below."}</div>
+                <input type="text" id="ans-${i}" autocomplete="off" placeholder="Type plain (x^2, sqrt(2), 1/2) or LaTeX (\\frac{1}{2}) — preview below" data-ma-format spellcheck="false">
+            </div>
+        `).join('');
+        
+        if(window.MathJax) MathJax.typeset();
+    }
+
+    function gradeTest() {
+        let score = 0;
+        const total = currentTest.questions.length;
+
+        currentTest.questions.forEach((q, i) => {
+            const input = document.getElementById(`ans-${i}`);
+            const _raw = input ? input.value : "";
+            // Grading is case-insensitive: normalizeAnswer() lower-cases both sides.
+            const userAns = (window.MA_FMT && MA_FMT.normalizeAnswer) ? MA_FMT.normalizeAnswer(_raw) : _raw.trim().toLowerCase();
+            const correctAns = (window.MA_FMT && MA_FMT.normalizeAnswer) ? MA_FMT.normalizeAnswer(q.a) : String(q.a).trim().toLowerCase();
+            const card = document.getElementById(`card-${i}`);
+            const isCorrect = userAns === correctAns;
+
+            if(isCorrect) {
+                score++;
+                card.style.borderColor = "var(--accent)";
+            } else {
+                card.style.borderColor = "var(--error)";
+            }
+
+            // Lock the field and reveal the correct answer beneath each question.
+            if (input) input.disabled = true;
+            if (card && !card.querySelector('.answer-reveal')) {
+                const shown = (window.MA_FMT && MA_FMT.mathify) ? MA_FMT.mathify(String(q.a)) : String(q.a);
+                const reveal = document.createElement('div');
+                reveal.className = 'answer-reveal';
+                reveal.style.cssText = 'margin-top:14px;padding:10px 14px;border-radius:10px;font-weight:600;font-size:0.9rem;line-height:1.5;border:1px solid ' +
+                    (isCorrect
+                        ? 'rgba(45,212,191,0.35);background:rgba(45,212,191,0.10);color:var(--accent);'
+                        : 'rgba(244,63,94,0.35);background:rgba(244,63,94,0.10);color:#fda4af;');
+                reveal.innerHTML = isCorrect
+                    ? '<b>\u2713 Correct.</b> Answer: ' + shown
+                    : '<b>\u2717 Correct answer:</b> ' + shown;
+                card.appendChild(reveal);
+                if (window.MA_FMT && MA_FMT.typeset) MA_FMT.typeset(reveal);
+                else if (window.MathJax && MathJax.typeset) { try { MathJax.typeset([reveal]); } catch(e){} }
+            }
+        });
+
+        const percentage = Math.round((score / total) * 100);
+        handleAnimations(percentage);
+    }
+
+    function handleAnimations(score) {
+        const scoreVal = document.getElementById('score-val');
+        const feedbackMsg = document.getElementById('feedback-msg');
+        const submitBtn = document.getElementById('submit-btn');
+
+        submitBtn.style.display = "none";
+        scoreVal.innerText = `${score}%`;
+        feedbackMsg.classList.add('show-feedback');
+
+        // Logic-based Animations
+        if (score === 100) {
+            // PERFECT SCORE: Confetti Storm
+            feedbackMsg.innerText = "PERFECT! You've mastered this unit! 🏆";
+            feedbackMsg.style.color = "var(--accent)";
+            
+            const duration = 3 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#2dd4bf', '#ffffff'] });
+                confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#2dd4bf', '#ffffff'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+
+        } else if (score >= 80) {
+            // GREAT SCORE: Standard Confetti Burst
+            feedbackMsg.innerText = "Awesome job! You're nearly there. 🌟";
+            feedbackMsg.style.color = "var(--accent)";
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+
+        } else if (score >= 60) {
+            // PASSING: Pulse effect
+            feedbackMsg.innerText = "Good effort. Review the marked red questions! 👍";
+            feedbackMsg.style.color = "var(--warning)";
+
+        } else {
+            // NEEDS WORK: Shake animation
+            feedbackMsg.innerText = "Don't give up! Review the foundations and try again. 💪";
+            feedbackMsg.style.color = "var(--error)";
+            document.getElementById('animation-zone').classList.add('shake');
+        }
+
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    // Initialize on load
+    window.onload = init;
+</script>
+
+</body>
+</html>
+
+

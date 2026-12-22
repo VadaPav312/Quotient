@@ -1,0 +1,624 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algebra 2 | Professional Assessment Template</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>window.MathJax = { tex: { inlineMath: [['$', '$']] } };</script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="profile.js"></script>
+    <script src="math-format.js" defer></script>
+
+    <style>
+    :root {
+        --bg: #0f172a;
+        --card: #111a32;
+        --accent: #2dd4bf;
+        --accent-2: #f59e0b;
+        --error: #f43f5e;
+        --warning: #f59e0b;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --border: rgba(255, 255, 255, 0.08);
+        --nav-bg: rgba(15, 23, 42, 0.7);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background-color: var(--bg);
+        background-image: 
+            radial-gradient(circle at 20% 20%, rgba(45, 212, 191, 0.12), transparent 35%),
+            radial-gradient(circle at 80% 10%, rgba(245, 158, 11, 0.12), transparent 32%),
+            linear-gradient(180deg, #0b1223 0%, #0f172a 100%);
+        color: var(--text);
+        min-height: 100vh;
+        padding-top: 80px;
+    }
+
+    /* --- HEADER & LOGO --- */
+    header {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        z-index: 1000;
+        backdrop-filter: blur(12px);
+        background: var(--nav-bg);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 14px 6vw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+    }
+
+    .logo-icon { 
+        width: 28px; 
+        height: 28px; 
+        background: linear-gradient(135deg, var(--accent), var(--accent-2)); 
+        border-radius: 6px; 
+        flex-shrink: 0;
+    }
+
+    .logo-text {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 1.3rem;
+        background: linear-gradient(to right, #ffffff, #94a3b8);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent; /* Fixes the background-clip error */
+    }
+
+    nav { display: flex; gap: 12px; }
+
+    nav a {
+        padding: 10px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 220ms ease;
+    }
+
+    nav a:hover {
+        border-color: rgba(45, 212, 191, 0.6);
+        background: rgba(45, 212, 191, 0.08);
+        color: var(--accent);
+    }
+
+    /* --- CONTENT LAYOUT --- */
+    .container { max-width: 800px; margin: 2rem auto; padding: 0 1.5rem; }
+
+    .test-info { text-align: center; margin-bottom: 3rem; }
+    
+    h1 { 
+        font-family: 'Space Grotesk', sans-serif; 
+        font-size: clamp(2rem, 4vw, 2.8rem); 
+        margin: 0; 
+        background: linear-gradient(to bottom, #ffffff, #94a3b8);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        display: inline-block;
+    }
+
+    .question-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .difficulty {
+        font-size: 0.65rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 6px;
+        margin-bottom: 12px;
+        display: inline-block;
+    }
+
+    .easy { background: rgba(45, 212, 191, 0.15); color: var(--accent); }
+    .moderate { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+    .hard { background: rgba(244, 63, 94, 0.15); color: var(--error); }
+
+    input {
+        width: 100%;
+        background: rgba(15, 23, 42, 0.6);
+        border: 1px solid var(--border);
+        padding: 15px;
+        border-radius: 12px;
+        color: white;
+        font-size: 1rem;
+        margin-top: 15px;
+        outline: none;
+        transition: border-color 0.3s;
+    }
+
+    input:focus { border-color: var(--accent); }
+
+    #submit-btn {
+        background: var(--accent);
+        color: #020617;
+        border: none;
+        padding: 1.2rem;
+        border-radius: 15px;
+        font-weight: 800;
+        cursor: pointer;
+        width: 100%;
+        font-size: 1.1rem;
+        transition: 0.3s;
+        margin-top: 20px;
+    }
+
+    #submit-btn:hover { 
+        transform: translateY(-2px); 
+        box-shadow: 0 8px 20px rgba(45, 212, 191, 0.3); 
+    }
+
+    #animation-zone {
+        text-align: center;
+        margin-top: 3rem;
+        padding: 2rem;
+    }
+
+    .score-display { 
+        font-size: 4rem; 
+        font-weight: 800; 
+        font-family: 'Space Grotesk', sans-serif; 
+        color: var(--accent);
+    }
+    
+    .feedback-text { 
+        font-size: 1.2rem; 
+        font-weight: 600; 
+        color: var(--muted);
+        margin-top: 10px;
+    }
+</style>
+
+<header>
+    <a href="index.html" class="logo">
+        <div class="logo-icon"></div>
+        <span class="logo-text">MathAssist</span>
+    </a>
+    <nav><a href="tests.html" class="ma-quit-test">Quit Test</a></nav>
+</header>
+
+<div class="container">
+    <div class="test-info">
+        <h1 id="unit-title">Assessment Template</h1>
+        <p id="test-id" style="color: var(--muted); font-weight: 600; margin-top: 10px;"></p>
+    </div>
+
+    <div id="quiz-container">
+        </div>
+
+    <button id="submit-btn" onclick="gradeTest()">Finish & Grade</button>
+
+    <div id="animation-zone">
+        <div id="score-val" class="score-display"></div>
+        <div id="feedback-msg" class="feedback-text"></div>
+    </div>
+</div>
+
+<script>
+    /** * DATA STRUCTURE
+     * Paste your 10 test objects inside this array.
+     */
+    const testBank = [
+    {
+        id: "AL2-U1-101",
+        title: "Algebra 2: Polynomial Addition & Subtraction",
+        note: "Combine like terms. Write answers in standard form (highest to lowest exponent).",
+        questions: [
+            { q: "Simplify: (3x^2 + 5x - 4) + (2x^2 - 3x + 7)", a: "5x^2 + 2x + 3", d: "easy" },
+            { q: "Simplify: (x^3 - 4x) + (5x^3 + x - 2)", a: "6x^3 - 3x - 2", d: "easy" },
+            { q: "Subtract: (7x - 3) - (2x + 5)", a: "5x - 8", d: "easy" },
+            { q: "Subtract: (x^2 + 10) - (x^2 - 4)", a: "14", d: "easy" },
+            { q: "Standard form of: 5 + 2x^3 - x?", a: "2x^3 - x + 5", d: "easy" },
+            { q: "Simplify: (4x^2 - 2x + 1) - (x^2 + 5x - 6)", a: "3x^2 - 7x + 7", d: "moderate" },
+            { q: "Add: (1/2x^2 + 4) + (3/2x^2 - 1)", a: "2x^2 + 3", d: "moderate" },
+            { q: "What is the degree of 4x^5 - 2x^2 + 9?", a: "5", d: "moderate" },
+            { q: "Leading coefficient of -3x^4 + 10x - 1?", a: "-3", d: "moderate" },
+            { q: "Simplify: 5(x^2 - 2) + 3(2x^2 + 4)", a: "11x^2 + 2", d: "moderate" },
+            { q: "Subtract: (x^3 - x^2) - (x^2 - x^3)", a: "2x^3 - 2x^2", d: "moderate" },
+            { q: "Result of (x^2 + 5) minus (3x + 2)?", a: "x^2 - 3x + 3", d: "moderate" },
+            { q: "Is 4x^2 + 3x + 1/x a polynomial?", a: "no", d: "moderate" },
+            { q: "Simplify: -(4x^2 - 9x + 2) + (x^2 - x)", a: "-3x^2 + 8x - 2", d: "moderate" },
+            { q: "Degree of a constant term?", a: "0", d: "moderate" },
+            { q: "Simplify: (x^4 + 2x^2) - (3x^4 - 5x^2 + 1)", a: "-2x^4 + 7x^2 - 1", d: "hard" },
+            { q: "Add: (2x^2y + 3xy^2) + (x^2y - 5xy^2)", a: "3x^2y - 2xy^2", d: "hard" },
+            { q: "Find the perimeter of a triangle with sides 2x, 3x+1, and x^2.", a: "x^2 + 5x + 1", d: "hard" },
+            { q: "If P(x) = x+2, find P(x) + P(x).", a: "2x + 4", d: "hard" },
+            { q: "Simplify: 10x^3 - [2x^3 - (x^2 + 3)]", a: "8x^3 + x^2 + 3", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U1-102",
+        title: "Algebra 2: Polynomial Multiplication",
+        note: "Distribute or use the box method. Use '^' for exponents.",
+        questions: [
+            { q: "Multiply: 2x(x + 5)", a: "2x^2 + 10x", d: "easy" },
+            { q: "Multiply: (x + 3)(x + 4)", a: "x^2 + 7x + 12", d: "easy" },
+            { q: "Multiply: (x - 2)(x + 2)", a: "x^2 - 4", d: "easy" },
+            { q: "Find (x + 5)^2.", a: "x^2 + 10x + 25", d: "easy" },
+            { q: "Multiply: -3x^2(4x - 1)", a: "-12x^3 + 3x^2", d: "easy" },
+            { q: "Multiply: (2x + 1)(x - 5)", a: "2x^2 - 9x - 5", d: "moderate" },
+            { q: "Expand: (3x - 4)(3x + 4)", a: "9x^2 - 16", d: "moderate" },
+            { q: "Multiply: (x + 1)(x^2 + 2x + 3)", a: "x^3 + 3x^2 + 5x + 3", d: "moderate" },
+            { q: "Find (2x - 3)^2.", a: "4x^2 - 12x + 9", d: "moderate" },
+            { q: "Multiply: (x - 4)(x^2 + 4x + 16)", a: "x^3 - 64", d: "moderate" },
+            { q: "Simplify: 2(x + 3)(x - 1)", a: "2x^2 + 4x - 6", d: "moderate" },
+            { q: "Multiply: (x^2 + 2)(x^2 - 5)", a: "x^4 - 3x^2 - 10", d: "moderate" },
+            { q: "Expand: (x - 1)^3", a: "x^3 - 3x^2 + 3x - 1", d: "moderate" },
+            { q: "Multiply: (1/2x + 4)(2x - 8)", a: "x^2 - 32", d: "moderate" },
+            { q: "Area of a rectangle with sides (x+2) and (x+8)?", a: "x^2 + 10x + 16", d: "moderate" },
+            { q: "Multiply: (3x^2 - x + 2)(x - 2)", a: "3x^3 - 7x^2 + 4x - 4", d: "hard" },
+            { q: "Multiply: (x + y)(x - y)", a: "x^2 - y^2", d: "hard" },
+            { q: "Find the product of (x + 2), (x - 2), and (x^2 + 4).", a: "x^4 - 16", d: "hard" },
+            { q: "Multiply: (2x - 1)(4x^2 + 2x + 1)", a: "8x^3 - 1", d: "hard" },
+            { q: "Expand: (x + 2)^4", a: "x^4 + 8x^3 + 24x^2 + 32x + 16", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U1-103",
+        title: "Algebra 2: Synthetic Division",
+        note: "Divide by (x - c). Use the remainder theorem where noted.",
+        questions: [
+            { q: "Divide (x^2 + 5x + 6) by (x + 2).", a: "x + 3", d: "easy" },
+            { q: "Divide (x^2 - 7x + 10) by (x - 5).", a: "x - 2", d: "easy" },
+            { q: "What is the 'c' value for dividing by (x - 4)?", a: "4", d: "easy" },
+            { q: "What is the 'c' value for dividing by (x + 9)?", a: "-9", d: "easy" },
+            { q: "Divide (x^2 - 9) by (x - 3).", a: "x + 3", d: "easy" },
+            { q: "Quotient of (x^3 + 2x^2 - x - 2) / (x - 1)?", a: "x^2 + 3x + 2", d: "moderate" },
+            { q: "Remainder of (x^2 + 5x + 10) / (x + 1)?", a: "6", d: "moderate" },
+            { q: "Divide (2x^3 - 5x^2 + 3x + 7) by (x - 2). Remainder?", a: "9", d: "moderate" },
+            { q: "If dividing x^3 - 8 by x - 2, what is the constant in the quotient?", a: "4", d: "moderate" },
+            { q: "Find the remainder: (x^3 + 1) / (x + 1).", a: "0", d: "moderate" },
+            { q: "Is (x - 1) a factor of x^2 - 1?", a: "yes", d: "moderate" },
+            { q: "Divide (x^2 + 4x) by (x + 4).", a: "x", d: "moderate" },
+            { q: "Quotient of (3x^2 - 5x + 2) / (x - 1)?", a: "3x - 2", d: "moderate" },
+            { q: "In synthetic division, if the last number is 0, the divisor is a \_\_\_.", a: "factor", d: "moderate" },
+            { q: "Divide (x^3 - x^2 + x - 1) by (x - 1).", a: "x^2 + 1", d: "moderate" },
+            { q: "Divide (x^4 - 16) by (x - 2).", a: "x^3 + 2x^2 + 4x + 8", d: "hard" },
+            { q: "Remainder of (2x^4 - x^2 + 5) / (x + 1)?", a: "6", d: "hard" },
+            { q: "If f(2) = 0, then (x - 2) is a \_\_\_.", a: "factor", d: "hard" },
+            { q: "Divide (x^3 - 2x^2 - 5x + 6) by (x - 3).", a: "x^2 + x - 2", d: "hard" },
+            { q: "Find k if (x-1) divides x^2 + kx + 5 with remainder 0.", a: "-6", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U1-104",
+        title: "Algebra 2: Long Division",
+        note: "Standard polynomial long division.",
+        questions: [
+            { q: "Divide (x^2 + 3x + 2) by (x + 1).", a: "x + 2", d: "easy" },
+            { q: "Divide (2x^2 + 5x + 2) by (x + 2).", a: "2x + 1", d: "easy" },
+            { q: "First step: Divide the \_\_\_ term of the dividend by the leading term of the divisor.", a: "leading", d: "easy" },
+            { q: "Divide (x^2 - 16) by (x + 4).", a: "x - 4", d: "easy" },
+            { q: "Quotient of (6x^2 - x - 2) / (2x + 1)?", a: "3x - 2", d: "moderate" },
+            { q: "Divide (x^3 + x^2 + x + 1) by (x + 1).", a: "x^2 + 1", d: "moderate" },
+            { q: "Remainder of (x^2 + 5) / (x - 1)?", a: "6", d: "moderate" },
+            { q: "Divide (4x^2 - 9) by (2x - 3).", a: "2x + 3", d: "moderate" },
+            { q: "What is (x^2 - 5x + 6) / (x - 2)?", a: "x - 3", d: "moderate" },
+            { q: "Quotient of (x^3 - 1) / (x - 1)?", a: "x^2 + x + 1", d: "moderate" },
+            { q: "Divide (2x^2 + 7x + 3) by (2x + 1).", a: "x + 3", d: "moderate" },
+            { q: "If a divisor is x^2, can you use synthetic division?", a: "no", d: "moderate" },
+            { q: "Divide (x^2 + 1) by (x + 1). Remainder?", a: "2", d: "moderate" },
+            { q: "Quotient of (3x^3 - x^2 + 3x - 1) / (3x - 1)?", a: "x^2 + 1", d: "moderate" },
+            { q: "Divide (x^2 - x - 12) by (x - 4).", a: "x + 3", d: "moderate" },
+            { q: "Divide (x^3 + 2x^2 - 5x - 6) by (x^2 - x - 2).", a: "x + 3", d: "hard" },
+            { q: "Remainder of (x^4 + 1) / (x^2 + 1)?", a: "2", d: "hard" },
+            { q: "Divide (2x^3 + x^2 - 6x - 3) by (2x + 1).", a: "x^2 - 3", d: "hard" },
+            { q: "Divide (x^4 - 1) by (x - 1).", a: "x^3 + x^2 + x + 1", d: "hard" },
+            { q: "Quotient of (x^3 + 8) / (x + 2)?", a: "x^2 - 2x + 4", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U1-105",
+        title: "Algebra 2: Remainder & Factor Theorems",
+        note: "Evaluate P(c) to find remainders or determine factors.",
+        questions: [
+            { q: "If P(x) = x^2 - 4, find P(2).", a: "0", d: "easy" },
+            { q: "Remainder of P(x) divided by (x - 1) is equal to P(\_\_\_).", a: "1", d: "easy" },
+            { q: "Is (x - 2) a factor of x^2 - 4?", a: "yes", d: "easy" },
+            { q: "If P(3) = 10, the remainder of P(x)/(x - 3) is \_\_\_.", a: "10", d: "easy" },
+            { q: "If P(-1) = 0, is (x + 1) a factor?", a: "yes", d: "easy" },
+            { q: "Find the remainder of (x^2 + 3x + 5) / (x - 2).", a: "15", d: "moderate" },
+            { q: "Find the remainder of (x^3 - x + 1) / (x + 1).", a: "1", d: "moderate" },
+            { q: "Is (x - 1) a factor of x^3 - 1?", a: "yes", d: "moderate" },
+            { q: "If P(x) = x^2 + kx + 4 and P(1) = 0, find k.", a: "-5", d: "moderate" },
+            { q: "Remainder of (x^100 - 1) / (x - 1)?", a: "0", d: "moderate" },
+            { q: "If P(c) = 0, then \_\_\_ is a factor of P(x).", a: "x - c", d: "moderate" },
+            { q: "Find P(2) for P(x) = x^3 - 8.", a: "0", d: "moderate" },
+            { q: "Remainder of (2x^2 - 5x + 1) / (x - 3)?", a: "4", d: "moderate" },
+            { q: "Is (x + 2) a factor of x^2 + 4?", a: "no", d: "moderate" },
+            { q: "Find the remainder: (x^3 + 2x^2 - 5) / (x - 1).", a: "-2", d: "moderate" },
+            { q: "Find k such that (x - 2) is a factor of x^2 + kx - 6.", a: "1", d: "hard" },
+            { q: "If P(x) is degree 3 and has factors (x-1), (x-2), (x-3), find P(1).", a: "0", d: "hard" },
+            { q: "Find the remainder of (x^3 - 7x - 6) / (x + 2).", a: "0", d: "hard" },
+            { q: "If P(x) = x^4 - 16, find the remainder when divided by (x + 2).", a: "0", d: "hard" },
+            { q: "Determine if (x - 5) is a factor of x^2 - 25.", a: "yes", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U1-106",
+        title: "Algebra 2: Mixed Arithmetic Review",
+        note: "Addition, Subtraction, and Multiplication.",
+        questions: [
+            { q: "Simplify: (x + 2) + (x - 2)", a: "2x", d: "easy" },
+            { q: "(x + 2)(x - 2) = \_\_\_.", a: "x^2 - 4", d: "easy" },
+            { q: "Degree of 5x?", a: "1", d: "easy" },
+            { q: "Coefficient of x in 3x^2 - 5x + 2?", a: "-5", d: "easy" },
+            { q: "Simplify: 3(x^2 + 1)", a: "3x^2 + 3", d: "easy" },
+            { q: "(x + 1)^2 = \_\_\_.", a: "x^2 + 2x + 1", d: "moderate" },
+            { q: "Simplify: (2x^2 - 3) - (x^2 + 4)", a: "x^2 - 7", d: "moderate" },
+            { q: "Multiply: (x - 3)(x + 5)", a: "x^2 + 2x - 15", d: "moderate" },
+            { q: "Find the sum of 4x^2 and 3x^2.", a: "7x^2", d: "moderate" },
+            { q: "Simplify: x(x^2 - x)", a: "x^3 - x^2", d: "moderate" },
+            { q: "What is (2x)^3?", a: "8x^3", d: "moderate" },
+            { q: "Subtract 2x from 5x.", a: "3x", d: "moderate" },
+            { q: "Multiply: (2x - 1)(2x + 1)", a: "4x^2 - 1", d: "moderate" },
+            { q: "Degree of (x^2)(x^3)?", a: "5", d: "moderate" },
+            { q: "Simplify: 4x - (2x + 1)", a: "2x - 1", d: "moderate" },
+            { q: "Expand: (x + 2)(x^2 - 2x + 4)", a: "x^3 + 8", d: "hard" },
+            { q: "Simplify: (x - 1)(x + 1)(x^2 + 1)", a: "x^4 - 1", d: "hard" },
+            { q: "Find the area of a square with side (2x + 3).", a: "4x^2 + 12x + 9", d: "hard" },
+            { q: "Simplify: (x^2 + x) / x", a: "x + 1", d: "hard" },
+            { q: "Multiply: (x + y + z)(0)", a: "0", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U1-107",
+        title: "Algebra 2: Identifying Polynomials",
+        note: "Definitions and vocabulary.",
+        questions: [
+            { q: "A polynomial with one term is a \_\_\_.", a: "monomial", d: "easy" },
+            { q: "A polynomial with two terms is a \_\_\_.", a: "binomial", d: "easy" },
+            { q: "A polynomial with three terms is a \_\_\_.", a: "trinomial", d: "easy" },
+            { q: "The \_\_\_ is the value of the largest exponent.", a: "degree", d: "easy" },
+            { q: "The term with no variable is the \_\_\_.", a: "constant", d: "easy" },
+            { q: "Leading coefficient of x^2 + 5x + 6?", a: "1", d: "moderate" },
+            { q: "Is sqrt(x) a polynomial term?", a: "no", d: "moderate" },
+            { q: "Degree of 7x^3y^2?", a: "5", d: "moderate" },
+            { q: "Is 5 a polynomial?", a: "yes", d: "moderate" },
+            { q: "Name of a degree 2 polynomial?", a: "quadratic", d: "moderate" },
+            { q: "Name of a degree 3 polynomial?", a: "cubic", d: "moderate" },
+            { q: "Name of a degree 1 polynomial?", a: "linear", d: "moderate" },
+            { q: "Can a polynomial have negative exponents?", a: "no", d: "moderate" },
+            { q: "Degree of -x^2 + 10x^4 - 2?", a: "4", d: "moderate" },
+            { q: "Number of terms in x^2 + 5x - 4?", a: "3", d: "moderate" },
+            { q: "A degree 4 polynomial is called a \_\_\_.", a: "quartic", d: "hard" },
+            { q: "A degree 5 polynomial is called a \_\_\_.", a: "quintic", d: "hard" },
+            { q: "Is 1/x^2 allowed in a polynomial?", a: "no", d: "hard" },
+            { q: "The \_\_\_ form has exponents in descending order.", a: "standard", d: "hard" },
+            { q: "Leading coefficient of -x + 5?", a: "-1", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U1-108",
+        title: "Algebra 2: Division Patterns",
+        note: "Focus on special quotients.",
+        questions: [
+            { q: "Divide (x^2 - 1) by (x - 1).", a: "x + 1", d: "easy" },
+            { q: "Divide (x^2 - 1) by (x + 1).", a: "x - 1", d: "easy" },
+            { q: "Remainder of (x + 5) / (x + 5)?", a: "0", d: "easy" },
+            { q: "Divide (x^2 + 2x + 1) by (x + 1).", a: "x + 1", d: "easy" },
+            { q: "Divide (x^2 - 4x + 4) by (x - 2).", a: "x - 2", d: "easy" },
+            { q: "Quotient of (x^3 + 1) / (x + 1)?", a: "x^2 - x + 1", d: "moderate" },
+            { q: "Quotient of (x^3 - 1) / (x - 1)?", a: "x^2 + x + 1", d: "moderate" },
+            { q: "Divide (x^2 - 25) by (x - 5).", a: "x + 5", d: "moderate" },
+            { q: "Is (x+3) a factor of x^2 + 6x + 9?", a: "yes", d: "moderate" },
+            { q: "Divide (x^3 - 27) by (x - 3).", a: "x^2 + 3x + 9", d: "moderate" },
+            { q: "Remainder of (x^2 + 1) / (x - 1)?", a: "2", d: "moderate" },
+            { q: "Quotient of (x^2 + 10x + 25) / (x + 5)?", a: "x + 5", d: "moderate" },
+            { q: "Divide (x^2 - y^2) by (x - y).", a: "x + y", d: "moderate" },
+            { q: "Remainder of (x^2 - 4) / (x - 2)?", a: "0", d: "moderate" },
+            { q: "Is (x-2) a factor of x^3 - 8?", a: "yes", d: "moderate" },
+            { q: "Divide (x^4 - 1) by (x^2 + 1).", a: "x^2 - 1", d: "hard" },
+            { q: "Quotient of (x^3 + 8) / (x + 2)?", a: "x^2 - 2x + 4", d: "hard" },
+            { q: "Divide (x^4 - 81) by (x - 3).", a: "x^3 + 3x^2 + 9x + 27", d: "hard" },
+            { q: "Remainder of (x^3 + x^2 + x + 1) / (x - 1)?", a: "4", d: "hard" },
+            { q: "Divide (x^2 - 6x + 9) by (x - 3).", a: "x - 3", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U1-109",
+        title: "Algebra 2: Polynomial Evaluation",
+        note: "Substitute values into polynomials.",
+        questions: [
+            { q: "If f(x) = x + 10, find f(2).", a: "12", d: "easy" },
+            { q: "If f(x) = x^2, find f(-3).", a: "9", d: "easy" },
+            { q: "If f(x) = 2x - 1, find f(0).", a: "-1", d: "easy" },
+            { q: "Evaluate x^2 + 1 for x = 4.", a: "17", d: "easy" },
+            { q: "Evaluate 3x for x = -5.", a: "-15", d: "easy" },
+            { q: "If f(x) = x^2 + x, find f(5).", a: "30", d: "moderate" },
+            { q: "If f(x) = x^3, find f(2).", a: "8", d: "moderate" },
+            { q: "If f(x) = -x^2, find f(4).", a: "-16", d: "moderate" },
+            { q: "Evaluate 2x^2 - x for x = 3.", a: "15", d: "moderate" },
+            { q: "If f(x) = x^2 - 5x + 6, find f(2).", a: "0", d: "moderate" },
+            { q: "Evaluate (x + 1)(x + 2) for x = 1.", a: "6", d: "moderate" },
+            { q: "If f(x) = 10 - x^2, find f(-1).", a: "9", d: "moderate" },
+            { q: "Find the remainder of (x^2 + 1)/(x - 2) using f(2).", a: "5", d: "moderate" },
+            { q: "If f(x) = x^4, find f(-2).", a: "16", d: "moderate" },
+            { q: "Evaluate 1/2x^2 for x = 4.", a: "8", d: "moderate" },
+            { q: "If f(x) = x^3 - 1, find f(1).", a: "0", d: "hard" },
+            { q: "Evaluate x^2 - y^2 for x=5, y=3.", a: "16", d: "hard" },
+            { q: "If f(x) = x^2 + 3x, find f(a).", a: "a^2 + 3a", d: "hard" },
+            { q: "Evaluate (x - 2)^2 for x = 10.", a: "64", d: "hard" },
+            { q: "If f(x) = 7, find f(100).", a: "7", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U1-110",
+        title: "Algebra 2: Polynomial Challenges",
+        note: "Advanced arithmetic and logic.",
+        questions: [
+            { q: "Simplify: x + x + x", a: "3x", d: "easy" },
+            { q: "Simplify: x * x * x", a: "x^3", d: "easy" },
+            { q: "Is (x+1) a factor of x^2 + 1?", a: "no", d: "easy" },
+            { q: "Degree of x^10 + x^20?", a: "20", d: "easy" },
+            { q: "Leading coefficient of 4 - x^2?", a: "-1", d: "easy" },
+            { q: "Multiply: (x - 1)(x^2 + x + 1)", a: "x^3 - 1", d: "moderate" },
+            { q: "Find the remainder: (x^5) / (x - 1).", a: "1", d: "moderate" },
+            { q: "Simplify: (x^2 + 2x + 1) - (x^2 - 2x + 1)", a: "4x", d: "moderate" },
+            { q: "If (x-3) is a factor of P(x), then P(3) = \_\_\_.", a: "0", d: "moderate" },
+            { q: "Multiply: (x + 2)(x + 3)(0)", a: "0", d: "moderate" },
+            { q: "Divide (x^2 - 9) by (x + 3).", a: "x - 3", d: "moderate" },
+            { q: "What is (x - y)^2?", a: "x^2 - 2xy + y^2", d: "moderate" },
+            { q: "Sum of coefficients in x^2 + 5x + 6?", a: "12", d: "moderate" },
+            { q: "Value of x^0 (where x != 0)?", a: "1", d: "moderate" },
+            { q: "Simplify: 2x(x + 1) - x^2", a: "x^2 + 2x", d: "moderate" },
+            { q: "Divide (x^3 + 3x^2 + 3x + 1) by (x + 1).", a: "x^2 + 2x + 1", d: "hard" },
+            { q: "Find k if (x-2) is a factor of x^2 + kx + 10.", a: "-7", d: "hard" },
+            { q: "Simplify: (x + 1)^3 - (x - 1)^3", a: "6x^2 + 2", d: "hard" },
+            { q: "Remainder of (x^3 + x^2 + x + 1) / (x + 1)?", a: "0", d: "hard" },
+            { q: "Multiply: (x^2 + x + 1)(x^2 - x + 1)", a: "x^4 + x^2 + 1", d: "hard" }
+        ]
+    }
+];
+
+    let currentTest;
+
+    function init() {
+        if (testBank.length === 0) {
+            document.getElementById('quiz-container').innerHTML = "<p style='text-align:center; color:#94a3b8;'>No tests found. Please populate the testBank array in the code.</p>";
+            return;
+        }
+
+        // 1. Randomly Select Test
+        currentTest = testBank[Math.floor(Math.random() * testBank.length)];
+        
+        // 2. Set Metadata
+        document.getElementById('unit-title').innerText = currentTest.title || "Algebra Assessment";
+        
+        // 3. Render Questions
+        const container = document.getElementById('quiz-container');
+        container.innerHTML = currentTest.questions.map((q, i) => `
+            <div class="question-card" id="card-${i}">
+                <span class="difficulty ${q.d}">${q.d}</span>
+                <div class="q-text"><b>${i+1}.</b> ${(window.MA_FMT && MA_FMT.mathify) ? MA_FMT.mathify(q.q) : q.q}</div>
+                <div class="format-hint">${(window.MA_FMT && MA_FMT.answerFormatHint) ? MA_FMT.answerFormatHint(q.a) : "Type your answer below."}</div>
+                <input type="text" id="ans-${i}" autocomplete="off" placeholder="Type plain (x^2, sqrt(2), 1/2) or LaTeX (\\frac{1}{2}) — preview below" data-ma-format spellcheck="false">
+            </div>
+        `).join('');
+        
+        if(window.MathJax) MathJax.typeset();
+    }
+
+    function gradeTest() {
+        let score = 0;
+        const total = currentTest.questions.length;
+
+        currentTest.questions.forEach((q, i) => {
+            const input = document.getElementById(`ans-${i}`);
+            const _raw = input ? input.value : "";
+            // Grading is case-insensitive: normalizeAnswer() lower-cases both sides.
+            const userAns = (window.MA_FMT && MA_FMT.normalizeAnswer) ? MA_FMT.normalizeAnswer(_raw) : _raw.trim().toLowerCase();
+            const correctAns = (window.MA_FMT && MA_FMT.normalizeAnswer) ? MA_FMT.normalizeAnswer(q.a) : String(q.a).trim().toLowerCase();
+            const card = document.getElementById(`card-${i}`);
+            const isCorrect = userAns === correctAns;
+
+            if(isCorrect) {
+                score++;
+                card.style.borderColor = "var(--accent)";
+            } else {
+                card.style.borderColor = "var(--error)";
+            }
+
+            // Lock the field and reveal the correct answer beneath each question.
+            if (input) input.disabled = true;
+            if (card && !card.querySelector('.answer-reveal')) {
+                const shown = (window.MA_FMT && MA_FMT.mathify) ? MA_FMT.mathify(String(q.a)) : String(q.a);
+                const reveal = document.createElement('div');
+                reveal.className = 'answer-reveal';
+                reveal.style.cssText = 'margin-top:14px;padding:10px 14px;border-radius:10px;font-weight:600;font-size:0.9rem;line-height:1.5;border:1px solid ' +
+                    (isCorrect
+                        ? 'rgba(45,212,191,0.35);background:rgba(45,212,191,0.10);color:var(--accent);'
+                        : 'rgba(244,63,94,0.35);background:rgba(244,63,94,0.10);color:#fda4af;');
+                reveal.innerHTML = isCorrect
+                    ? '<b>\u2713 Correct.</b> Answer: ' + shown
+                    : '<b>\u2717 Correct answer:</b> ' + shown;
+                card.appendChild(reveal);
+                if (window.MA_FMT && MA_FMT.typeset) MA_FMT.typeset(reveal);
+                else if (window.MathJax && MathJax.typeset) { try { MathJax.typeset([reveal]); } catch(e){} }
+            }
+        });
+
+        const percentage = Math.round((score / total) * 100);
+        handleAnimations(percentage);
+    }
+
+    function handleAnimations(score) {
+        const scoreVal = document.getElementById('score-val');
+        const feedbackMsg = document.getElementById('feedback-msg');
+        const submitBtn = document.getElementById('submit-btn');
+
+        submitBtn.style.display = "none";
+        scoreVal.innerText = `${score}%`;
+        feedbackMsg.classList.add('show-feedback');
+
+        // Logic-based Animations
+        if (score === 100) {
+            // PERFECT SCORE: Confetti Storm
+            feedbackMsg.innerText = "PERFECT! You've mastered this unit! 🏆";
+            feedbackMsg.style.color = "var(--accent)";
+            
+            const duration = 3 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#2dd4bf', '#ffffff'] });
+                confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#2dd4bf', '#ffffff'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+
+        } else if (score >= 80) {
+            // GREAT SCORE: Standard Confetti Burst
+            feedbackMsg.innerText = "Awesome job! You're nearly there. 🌟";
+            feedbackMsg.style.color = "var(--accent)";
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+
+        } else if (score >= 60) {
+            // PASSING: Pulse effect
+            feedbackMsg.innerText = "Good effort. Review the marked red questions! 👍";
+            feedbackMsg.style.color = "var(--warning)";
+
+        } else {
+            // NEEDS WORK: Shake animation
+            feedbackMsg.innerText = "Don't give up! Review the foundations and try again. 💪";
+            feedbackMsg.style.color = "var(--error)";
+            document.getElementById('animation-zone').classList.add('shake');
+        }
+
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    // Initialize on load
+    window.onload = init;
+</script>
+
+</body>
+</html>
+
+

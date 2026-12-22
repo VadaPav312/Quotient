@@ -1,0 +1,434 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MathAssist | Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script src="profile.js"></script>
+  <script src="math-format.js" defer></script>
+  <style>
+    :root {
+      --bg: #0f172a; --card: #111a32; --accent: #2dd4bf; --accent-2: #f59e0b; --accent-3: #8b5cf6;
+      --text: #e2e8f0; --muted: #94a3b8;
+      --border: rgba(255,255,255,.08); --border-2: rgba(255,255,255,.14);
+      --shadow: 0 20px 60px rgba(0,0,0,.45); --nav-bg: rgba(15,23,42,.75);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(45,212,191,.13), transparent 35%),
+        radial-gradient(circle at 80% 90%, rgba(245,158,11,.10), transparent 38%),
+        linear-gradient(180deg, #0b1223 0%, #0f172a 100%);
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: sticky; top: 0; z-index: 100; backdrop-filter: blur(20px); background: var(--nav-bg);
+      border-bottom: 1px solid rgba(255,255,255,.05); padding: 14px 6vw;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { display: flex; gap: 10px; align-items: center; }
+    .logo-icon { width: 28px; height: 28px; border-radius: 6px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 20px rgba(45,212,191,.3); }
+    .logo-text { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.3rem; background: linear-gradient(to right, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; }
+    nav a { padding: 10px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03); font-weight: 600; font-size: .82rem; color: var(--text); transition: all .2s ease; }
+    nav a.active, nav a:hover { border-color: var(--accent); color: var(--accent); }
+
+    main {
+      max-width: 1240px; margin: 0 auto; padding: 1.6rem 6vw 5rem;
+    }
+    .hero { text-align: center; padding: 1rem 0 1.5rem; }
+    .hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.8rem, 3vw, 2.4rem);
+      background: linear-gradient(120deg, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--muted); }
+
+    .layout {
+      display: grid; gap: 18px;
+      grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: linear-gradient(155deg, rgba(17,26,50,.85), rgba(11,18,35,.6));
+      border: 1px solid var(--border); border-radius: 18px; padding: 18px;
+      max-height: 75vh; overflow-y: auto;
+    }
+    .sidebar::-webkit-scrollbar { width: 6px; }
+    .sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.08); border-radius: 3px; }
+    .sidebar h3 { color: #fff; font-family: 'Space Grotesk', sans-serif; font-size: 1rem; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .sidebar h3 button {
+      width: 28px; height: 28px; border-radius: 8px; cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), #14b8a6); color: #020617; border: none;
+      font-size: 1.1rem; line-height: 1;
+    }
+    .sidebar input[type="search"] {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      background: rgba(15,23,42,.7); border: 1px solid var(--border); color: #fff; font-family: inherit; font-size: .88rem; outline: none;
+      margin-bottom: 12px;
+    }
+    .sidebar input[type="search"]:focus { border-color: var(--accent); }
+    .note-list { display: flex; flex-direction: column; gap: 6px; }
+    .note-item {
+      padding: 12px 14px; border-radius: 11px; cursor: pointer;
+      background: rgba(255,255,255,.02); border: 1px solid var(--border);
+      transition: all .2s ease;
+    }
+    .note-item:hover { background: rgba(45,212,191,.06); border-color: var(--accent); }
+    .note-item.active { background: rgba(45,212,191,.12); border-color: var(--accent); }
+    .note-item .ttl { font-weight: 700; color: #fff; font-size: .9rem; margin-bottom: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .note-item .meta { font-size: .72rem; color: var(--muted); display: flex; gap: 6px; }
+    .note-item .meta .tag { padding: 1px 7px; border-radius: 999px; background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.25); color: var(--accent-2); font-weight: 700; }
+
+    /* Editor */
+    .editor {
+      background: linear-gradient(155deg, rgba(17,26,50,.85), rgba(11,18,35,.6));
+      border: 1px solid var(--border); border-radius: 18px; padding: 22px;
+      display: flex; flex-direction: column; gap: 14px; min-height: 75vh;
+    }
+    .editor .toolbar {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    }
+    .editor .toolbar input {
+      flex: 1; min-width: 200px;
+      padding: 10px 14px; border-radius: 10px; background: rgba(15,23,42,.7); border: 1px solid var(--border);
+      color: #fff; font-family: inherit; font-size: 1rem; outline: none; font-weight: 600;
+    }
+    .editor .toolbar input:focus { border-color: var(--accent); }
+    .editor .toolbar button {
+      padding: 9px 14px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: .8rem; font-family: inherit;
+      background: rgba(255,255,255,.04); border: 1px solid var(--border); color: var(--muted);
+      transition: all .2s ease;
+    }
+    .editor .toolbar button:hover { color: var(--accent); border-color: var(--accent); }
+    .editor .toolbar button.danger:hover { color: var(--danger); border-color: var(--danger); }
+    .editor .toolbar button.primary {
+      background: linear-gradient(135deg, var(--accent), #14b8a6); color: #020617; border: none;
+    }
+
+    .panes {
+      display: grid; gap: 14px; flex: 1;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .pane { display: flex; flex-direction: column; }
+    .pane-label { font-size: .68rem; letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
+    .pane textarea {
+      flex: 1; padding: 14px 16px; border-radius: 12px;
+      background: rgba(0,0,0,.4); border: 1px solid var(--border); color: #fff;
+      font-family: 'JetBrains Mono', monospace; font-size: .92rem; line-height: 1.65;
+      resize: none; outline: none;
+      transition: all .2s ease;
+    }
+    .pane textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(45,212,191,.12); }
+    .preview {
+      flex: 1; padding: 14px 18px; border-radius: 12px;
+      background: rgba(0,0,0,.2); border: 1px solid var(--border);
+      overflow-y: auto; line-height: 1.65;
+    }
+    .preview h1, .preview h2, .preview h3 { font-family: 'Space Grotesk', sans-serif; color: #fff; margin: 12px 0 6px; }
+    .preview h1 { font-size: 1.5rem; }
+    .preview h2 { font-size: 1.25rem; }
+    .preview h3 { font-size: 1.05rem; }
+    .preview ul, .preview ol { padding-left: 24px; margin: 8px 0; }
+    .preview li { margin-bottom: 4px; }
+    .preview code { background: rgba(255,255,255,.05); padding: 2px 6px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: .9em; }
+    .preview pre { background: rgba(0,0,0,.4); padding: 12px 14px; border-radius: 10px; overflow-x: auto; border: 1px solid var(--border); }
+    .preview blockquote { border-left: 3px solid var(--accent); padding: 8px 14px; margin: 10px 0; background: rgba(45,212,191,.05); border-radius: 0 10px 10px 0; color: var(--muted); }
+    .preview a { color: var(--accent); }
+
+    .hint {
+      font-size: .78rem; color: var(--muted); padding: 8px 12px;
+      border-radius: 8px; background: rgba(255,255,255,.02); border: 1px solid var(--border);
+    }
+    .hint code { background: rgba(255,255,255,.05); padding: 1px 6px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: .82rem; }
+
+    .empty-pane { display: grid; place-items: center; padding: 60px 20px; text-align: center; color: var(--muted); }
+    .empty-pane h3 { color: #fff; margin-bottom: 6px; }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .panes { grid-template-columns: 1fr; }
+      .sidebar { max-height: 280px; }
+    }
+    @media (max-width: 540px) { header nav a:nth-child(n+5) { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">
+      <div class="logo-icon"></div>
+      <span class="logo-text">MathAssist</span>
+    </a>
+    <nav><!-- populated by MA_CHROME --></nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Notes</h1>
+      <p>Markdown + LaTeX scratchpad. Wrap math in <code>$ ... $</code>. Auto-saves locally.</p>
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <h3>Notes <button id="newNote" title="New note">+</button></h3>
+        <input type="search" id="searchNotes" placeholder="Search notes…">
+        <div class="note-list" id="noteList"></div>
+      </aside>
+
+      <section class="editor" id="editor">
+        <div class="toolbar">
+          <input id="noteTitle" placeholder="Untitled">
+          <button id="tagBtn" title="Add tag">Tag</button>
+          <button id="dlBtn">Download</button>
+          <button class="danger" id="delBtn">Delete</button>
+        </div>
+        <div class="panes">
+          <div class="pane">
+            <div class="pane-label">Source</div>
+            <textarea id="noteBody" placeholder="# Quadratic recap
+
+The quadratic formula:
+
+$x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$
+
+- Discriminant tells you how many real roots
+- Always factor first if you can
+
+> Use $$ ... $$ for display math.
+"></textarea>
+          </div>
+          <div class="pane">
+            <div class="pane-label">Preview</div>
+            <div class="preview" id="preview"></div>
+          </div>
+        </div>
+        <div class="hint">Markdown: <code>**bold**</code> <code>_italic_</code> <code># heading</code> <code>- list</code> <code>&gt; quote</code> <code>`code`</code> · LaTeX: <code>$inline$</code> or <code>$$display$$</code></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    if (window.MA) window.MA.injectUserBadge('header nav');
+
+    // ── Storage ──
+    function getNotes() {
+      const u = window.MA && window.MA.user;
+      if (u) {
+        u.profile.notes = u.profile.notes || [];
+        return u.profile.notes;
+      }
+      try { return JSON.parse(localStorage.getItem('mathassist:notes:anon') || '[]'); }
+      catch { return []; }
+    }
+    function persist() {
+      const u = window.MA && window.MA.user;
+      if (u) window.MA.persistUser();
+      else localStorage.setItem('mathassist:notes:anon', JSON.stringify(notes));
+    }
+
+    let notes = getNotes();
+    let activeId = null;
+    let query = '';
+    let saveT = null;
+
+    function makeId() { return 'n_' + Date.now().toString(36) + '_' + Math.floor(Math.random() * 1000).toString(36); }
+
+    function ensureSeed() {
+      if (notes.length === 0) {
+        notes.push({
+          id: makeId(),
+          title: 'Welcome to Notes',
+          body: '# Welcome\n\nUse this scratchpad while you study. Math goes inside `$...$` or display blocks `$$...$$`.\n\n## Try this\n\n$E = mc^2$\n\n$$\\int_0^1 x^2\\,dx = \\frac{1}{3}$$\n\n- Auto-saved locally\n- Markdown supported\n- Click "+" for a new note',
+          tag: 'Welcome',
+          updatedAt: Date.now(),
+          createdAt: Date.now()
+        });
+        persist();
+      }
+    }
+
+    function renderList() {
+      ensureSeed();
+      const wrap = document.getElementById('noteList');
+      const filtered = notes.filter(n => {
+        if (!query) return true;
+        const s = (n.title + ' ' + n.body + ' ' + (n.tag || '')).toLowerCase();
+        return s.includes(query.toLowerCase());
+      }).sort((a, b) => b.updatedAt - a.updatedAt);
+      wrap.innerHTML = filtered.map(n => `
+        <div class="note-item ${n.id === activeId ? 'active' : ''}" data-id="${n.id}">
+          <div class="ttl">${escapeHtml(n.title || 'Untitled')}</div>
+          <div class="meta">
+            <span>${relTime(n.updatedAt)}</span>
+            ${n.tag ? `<span class="tag">${escapeHtml(n.tag)}</span>` : ''}
+          </div>
+        </div>
+      `).join('');
+      if (!filtered.length) wrap.innerHTML = '<div style="color:var(--muted);padding:20px;text-align:center;font-size:.85rem;">No notes match.</div>';
+    }
+    function escapeHtml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function relTime(t) {
+      const diff = Math.floor((Date.now() - t) / 1000);
+      if (diff < 60) return 'just now';
+      if (diff < 3600) return Math.floor(diff / 60) + 'm ago';
+      if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
+      return Math.floor(diff / 86400) + 'd ago';
+    }
+
+    function openNote(id) {
+      const n = notes.find(x => x.id === id);
+      if (!n) return;
+      activeId = id;
+      document.getElementById('noteTitle').value = n.title || '';
+      document.getElementById('noteBody').value = n.body || '';
+      renderPreview();
+      renderList();
+    }
+
+    function renderPreview() {
+      const md = document.getElementById('noteBody').value || '';
+      const html = mdToHtml(md);
+      const out = document.getElementById('preview');
+      out.innerHTML = html;
+      if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([out]).catch(() => {});
+    }
+
+    // ── Mini Markdown renderer (safe) ──
+    function mdToHtml(src) {
+      // protect math blocks with unique placeholder tokens
+      const dBlocks = [];
+      const iBlocks = [];
+      src = src.replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => { dBlocks.push(m); return `@@MD${dBlocks.length - 1}@@`; });
+      src = src.replace(/\$([^\n$]+?)\$/g, (_, m) => { iBlocks.push(m); return `@@MI${iBlocks.length - 1}@@`; });
+
+      // escape html
+      let out = src.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+      // code blocks
+      out = out.replace(/```([\s\S]*?)```/g, (_, c) => `<pre><code>${c}</code></pre>`);
+
+      // headings
+      out = out.replace(/^###### (.*)$/gm, '<h6>$1</h6>')
+               .replace(/^##### (.*)$/gm, '<h5>$1</h5>')
+               .replace(/^#### (.*)$/gm, '<h4>$1</h4>')
+               .replace(/^### (.*)$/gm, '<h3>$1</h3>')
+               .replace(/^## (.*)$/gm, '<h2>$1</h2>')
+               .replace(/^# (.*)$/gm, '<h1>$1</h1>');
+
+      // blockquote
+      out = out.replace(/^> (.*)$/gm, '<blockquote>$1</blockquote>');
+      // bold/italic/code
+      out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      out = out.replace(/(^|\W)_([^_]+)_(?=\W|$)/g, '$1<em>$2</em>');
+      out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
+      // links
+      out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+
+      // ordered list
+      out = out.replace(/(?:^|\n)((?:\d+\. .+\n?)+)/g, m => {
+        const lines = m.trim().split('\n').map(l => l.replace(/^\d+\.\s+/, '<li>') + '</li>').join('');
+        return '\n<ol>' + lines + '</ol>';
+      });
+      // unordered list
+      out = out.replace(/(?:^|\n)((?:[-*] .+\n?)+)/g, m => {
+        const lines = m.trim().split('\n').map(l => l.replace(/^[-*]\s+/, '<li>') + '</li>').join('');
+        return '\n<ul>' + lines + '</ul>';
+      });
+
+      // paragraphs
+      out = out.split(/\n\s*\n/).map(par => {
+        if (/^\s*<(h\d|ul|ol|pre|blockquote|p)/.test(par)) return par;
+        return '<p>' + par.replace(/\n/g, '<br>') + '</p>';
+      }).join('\n');
+
+      // restore math placeholders (display first, then inline)
+      out = out.replace(/@@MD(\d+)@@/g, (_, i) => `$$${dBlocks[+i]}$$`);
+      out = out.replace(/@@MI(\d+)@@/g, (_, i) => `$${iBlocks[+i]}$`);
+      return out;
+    }
+
+    // ── Event wiring ──
+    document.getElementById('noteList').addEventListener('click', (e) => {
+      const i = e.target.closest('[data-id]'); if (!i) return; openNote(i.dataset.id);
+    });
+
+    document.getElementById('newNote').addEventListener('click', () => {
+      const n = { id: makeId(), title: 'Untitled', body: '', tag: '', updatedAt: Date.now(), createdAt: Date.now() };
+      notes.unshift(n);
+      activeId = n.id;
+      persist();
+      openNote(n.id);
+      document.getElementById('noteTitle').focus();
+    });
+
+    function scheduleSave() {
+      if (saveT) clearTimeout(saveT);
+      saveT = setTimeout(() => {
+        const n = notes.find(x => x.id === activeId);
+        if (!n) return;
+        n.title = document.getElementById('noteTitle').value;
+        n.body = document.getElementById('noteBody').value;
+        n.updatedAt = Date.now();
+        persist();
+        renderList();
+      }, 350);
+    }
+
+    document.getElementById('noteTitle').addEventListener('input', scheduleSave);
+    document.getElementById('noteBody').addEventListener('input', () => { scheduleSave(); renderPreview(); });
+
+    document.getElementById('searchNotes').addEventListener('input', (e) => { query = e.target.value; renderList(); });
+
+    document.getElementById('tagBtn').addEventListener('click', () => {
+      const n = notes.find(x => x.id === activeId); if (!n) return;
+      const tag = prompt('Tag for this note?', n.tag || '');
+      if (tag === null) return;
+      n.tag = tag.trim().slice(0, 24);
+      n.updatedAt = Date.now();
+      persist(); renderList();
+    });
+
+    document.getElementById('delBtn').addEventListener('click', () => {
+      const n = notes.find(x => x.id === activeId); if (!n) return;
+      if (!confirm(`Delete "${n.title || 'Untitled'}"?`)) return;
+      notes = notes.filter(x => x.id !== activeId);
+      activeId = notes.length ? notes[0].id : null;
+      persist();
+      if (activeId) openNote(activeId);
+      else { document.getElementById('noteTitle').value = ''; document.getElementById('noteBody').value = ''; renderPreview(); }
+      renderList();
+    });
+
+    document.getElementById('dlBtn').addEventListener('click', () => {
+      const n = notes.find(x => x.id === activeId); if (!n) return;
+      const blob = new Blob([`# ${n.title}\n\n${n.body}`], { type: 'text/markdown' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = (n.title || 'note') + '.md';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    // keyboard shortcut: ctrl+s shows the toast (already auto-saving)
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+        e.preventDefault();
+        scheduleSave();
+        if (window.MA) window.MA.toast('Saved', 'success', 1000);
+      }
+    });
+
+    ensureSeed();
+    activeId = notes[0] && notes[0].id;
+    if (activeId) openNote(activeId);
+    renderList();
+  </script>
+</body>
+</html>
+
+

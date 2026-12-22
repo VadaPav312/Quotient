@@ -1,0 +1,624 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geometry | Professional Assessment Template</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>window.MathJax = { tex: { inlineMath: [['$', '$']] } };</script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="profile.js"></script>
+    <script src="math-format.js" defer></script>
+
+    <style>
+    :root {
+        --bg: #0f172a;
+        --card: #111a32;
+        --accent: #2dd4bf;
+        --accent-2: #f59e0b;
+        --error: #f43f5e;
+        --warning: #f59e0b;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --border: rgba(255, 255, 255, 0.08);
+        --nav-bg: rgba(15, 23, 42, 0.7);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background-color: var(--bg);
+        background-image: 
+            radial-gradient(circle at 20% 20%, rgba(45, 212, 191, 0.12), transparent 35%),
+            radial-gradient(circle at 80% 10%, rgba(245, 158, 11, 0.12), transparent 32%),
+            linear-gradient(180deg, #0b1223 0%, #0f172a 100%);
+        color: var(--text);
+        min-height: 100vh;
+        padding-top: 80px;
+    }
+
+    /* --- HEADER & LOGO --- */
+    header {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        z-index: 1000;
+        backdrop-filter: blur(12px);
+        background: var(--nav-bg);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 14px 6vw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+    }
+
+    .logo-icon { 
+        width: 28px; 
+        height: 28px; 
+        background: linear-gradient(135deg, var(--accent), var(--accent-2)); 
+        border-radius: 6px; 
+        flex-shrink: 0;
+    }
+
+    .logo-text {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 1.3rem;
+        background: linear-gradient(to right, #ffffff, #94a3b8);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent; /* Fixes the background-clip error */
+    }
+
+    nav { display: flex; gap: 12px; }
+
+    nav a {
+        padding: 10px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 220ms ease;
+    }
+
+    nav a:hover {
+        border-color: rgba(45, 212, 191, 0.6);
+        background: rgba(45, 212, 191, 0.08);
+        color: var(--accent);
+    }
+
+    /* --- CONTENT LAYOUT --- */
+    .container { max-width: 800px; margin: 2rem auto; padding: 0 1.5rem; }
+
+    .test-info { text-align: center; margin-bottom: 3rem; }
+    
+    h1 { 
+        font-family: 'Space Grotesk', sans-serif; 
+        font-size: clamp(2rem, 4vw, 2.8rem); 
+        margin: 0; 
+        background: linear-gradient(to bottom, #ffffff, #94a3b8);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        display: inline-block;
+    }
+
+    .question-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .difficulty {
+        font-size: 0.65rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 6px;
+        margin-bottom: 12px;
+        display: inline-block;
+    }
+
+    .easy { background: rgba(45, 212, 191, 0.15); color: var(--accent); }
+    .moderate { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+    .hard { background: rgba(244, 63, 94, 0.15); color: var(--error); }
+
+    input {
+        width: 100%;
+        background: rgba(15, 23, 42, 0.6);
+        border: 1px solid var(--border);
+        padding: 15px;
+        border-radius: 12px;
+        color: white;
+        font-size: 1rem;
+        margin-top: 15px;
+        outline: none;
+        transition: border-color 0.3s;
+    }
+
+    input:focus { border-color: var(--accent); }
+
+    #submit-btn {
+        background: var(--accent);
+        color: #020617;
+        border: none;
+        padding: 1.2rem;
+        border-radius: 15px;
+        font-weight: 800;
+        cursor: pointer;
+        width: 100%;
+        font-size: 1.1rem;
+        transition: 0.3s;
+        margin-top: 20px;
+    }
+
+    #submit-btn:hover { 
+        transform: translateY(-2px); 
+        box-shadow: 0 8px 20px rgba(45, 212, 191, 0.3); 
+    }
+
+    #animation-zone {
+        text-align: center;
+        margin-top: 3rem;
+        padding: 2rem;
+    }
+
+    .score-display { 
+        font-size: 4rem; 
+        font-weight: 800; 
+        font-family: 'Space Grotesk', sans-serif; 
+        color: var(--accent);
+    }
+    
+    .feedback-text { 
+        font-size: 1.2rem; 
+        font-weight: 600; 
+        color: var(--muted);
+        margin-top: 10px;
+    }
+</style>
+
+<header>
+    <a href="index.html" class="logo">
+        <div class="logo-icon"></div>
+        <span class="logo-text">MathAssist</span>
+    </a>
+    <nav><a href="tests.html" class="ma-quit-test">Quit Test</a></nav>
+</header>
+
+<div class="container">
+    <div class="test-info">
+        <h1 id="unit-title">Assessment Template</h1>
+        <p id="test-id" style="color: var(--muted); font-weight: 600; margin-top: 10px;"></p>
+    </div>
+
+    <div id="quiz-container">
+        </div>
+
+    <button id="submit-btn" onclick="gradeTest()">Finish & Grade</button>
+
+    <div id="animation-zone">
+        <div id="score-val" class="score-display"></div>
+        <div id="feedback-msg" class="feedback-text"></div>
+    </div>
+</div>
+
+<script>
+    /** * DATA STRUCTURE
+     * Paste your 10 test objects inside this array.
+     */
+    const testBank = [
+    {
+        id: "U9-A-101",
+        title: "Unit 9: Volume and Surface Area",
+        note: "For answers with pi, type 'pi' (e.g., 10*pi). Use '/' for fractions.",
+        questions: [
+            { q: "The amount of 3D space an object occupies is its \_\_\_.", a: "volume", d: "easy" },
+            { q: "The total area of all the faces of a 3D shape is the \_\_\_ area.", a: "surface", d: "easy" },
+            { q: "Formula for the volume of a rectangular prism?", a: "l*w*h", d: "easy" },
+            { q: "How many faces does a cube have?", a: "6", d: "easy" },
+            { q: "Find the volume of a cube with side length 4.", a: "64", d: "easy" },
+            { q: "A cylinder's volume is Area of the Base times \_\_\_.", a: "height", d: "moderate" },
+            { q: "Formula for the volume of a sphere?", a: "4/3*pi*r^3", d: "moderate" },
+            { q: "A cone's volume is \_\_\_ of a cylinder with the same base and height.", a: "1/3", d: "moderate" },
+            { q: "Find the volume of a cylinder with r=3 and h=5.", a: "45*pi", d: "moderate" },
+            { q: "The area of the non-base faces of a solid is the \_\_\_ area.", a: "lateral", d: "moderate" },
+            { q: "Surface area of a sphere with radius r?", a: "4*pi*r^2", d: "moderate" },
+            { q: "Find the volume of a cone with r=3 and h=10.", a: "30*pi", d: "moderate" },
+            { q: "A pyramid's volume formula is V = 1/3 * \_\_\_ * h.", a: "B", d: "moderate" },
+            { q: "Find the surface area of a cube with side 2.", a: "24", d: "moderate" },
+            { q: "Units for volume are always \_\_\_.", a: "cubic", d: "moderate" },
+            { q: "If the scale factor of two solids is 3, the volume ratio is \_\_\_.", a: "27", d: "hard" },
+            { q: "Find the volume of a sphere with radius 3.", a: "36*pi", d: "hard" },
+            { q: "A cylinder has r=2 and h=10. What is its lateral area?", a: "40*pi", d: "hard" },
+            { q: "Volume of a square pyramid with base side 6 and height 4?", a: "48", d: "hard" },
+            { q: "Density is defined as Mass divided by \_\_\_.", a: "volume", d: "hard" }
+        ]
+    },
+    {
+        id: "U9-B-202",
+        title: "Unit 9: Volume and Surface Area",
+        note: "For answers with pi, type 'pi'. Use '/' for fractions.",
+        questions: [
+            { q: "Volume of a cylinder formula?", a: "pi*r^2*h", d: "easy" },
+            { q: "A prism with 6 square faces is a \_\_\_.", a: "cube", d: "easy" },
+            { q: "Surface area of a cube formula: 6 * \_\_\_.", a: "s^2", d: "easy" },
+            { q: "Is a sphere a polyhedron?", a: "no", d: "easy" },
+            { q: "Volume of a cone: 1/3 * \_\_\_ * h.", a: "pi*r^2", d: "easy" },
+            { q: "Find the volume of a rectangular prism: 2x3x5.", a: "30", d: "moderate" },
+            { q: "Surface area of a sphere with r=5.", a: "100*pi", d: "moderate" },
+            { q: "What is the volume of a hemisphere with r=3?", a: "18*pi", d: "moderate" },
+            { q: "Find the volume of a cylinder if d=4 and h=10.", a: "40*pi", d: "moderate" },
+            { q: "The 'slant height' is used to find the area of which solid?", a: "cone", d: "moderate" },
+            { q: "If the radius of a sphere is 1, its volume is \_\_\_.", a: "4/3*pi", d: "moderate" },
+            { q: "A pyramid has a square base of area 16 and h=9. Volume?", a: "48", d: "moderate" },
+            { q: "Lateral area of a cylinder: 2 * pi * r * \_\_\_.", a: "h", d: "moderate" },
+            { q: "How many vertices does a triangular prism have?", a: "6", d: "moderate" },
+            { q: "If volume is 100 and density is 2, the mass is \_\_\_.", a: "200", d: "moderate" },
+            { q: "Scale factor is 1:2. Surface area ratio?", a: "1:4", d: "hard" },
+            { q: "Volume of a cone with d=6 and h=4.", a: "12*pi", d: "hard" },
+            { q: "Total surface area of a cylinder with r=1 and h=1.", a: "4*pi", d: "hard" },
+            { q: "Find r of a sphere if its surface area is 64*pi.", a: "4", d: "hard" },
+            { q: "A 10x10x10 cube has a volume of \_\_\_.", a: "1000", d: "hard" }
+        ]
+    },
+    {
+        id: "U9-C-303",
+        title: "Unit 9: Volume and Surface Area",
+        note: "3D calculations test.",
+        questions: [
+            { q: "Formula for the volume of any prism?", a: "B*h", d: "easy" },
+            { q: "Does a cylinder have an apex?", a: "no", d: "easy" },
+            { q: "A cone has \_\_\_ base(s).", a: "1", d: "easy" },
+            { q: "Find the volume of a cube with side 1.", a: "1", d: "easy" },
+            { q: "Surface area of a sphere: \_\_\_ * pi * r^2.", a: "4", d: "easy" },
+            { q: "Find the volume of a rectangular prism: 4x4x2.", a: "32", d: "moderate" },
+            { q: "A cylinder has r=2 and h=3. Volume?", a: "12*pi", d: "moderate" },
+            { q: "Volume of a pyramid with B=21 and h=10.", a: "70", d: "moderate" },
+            { q: "Find the volume of a sphere with d=6.", a: "36*pi", d: "moderate" },
+            { q: "Total surface area of a cube with side 5.", a: "150", d: "moderate" },
+            { q: "Lateral area of a cone: pi * r * \_\_\_.", a: "l", d: "moderate" },
+            { q: "How many edges does a rectangular prism have?", a: "12", d: "moderate" },
+            { q: "Volume of a cone with r=5 and h=6.", a: "50*pi", d: "moderate" },
+            { q: "Density = Mass / \_\_\_.", a: "Volume", d: "moderate" },
+            { q: "If radius of a cylinder doubles, volume is multiplied by \_\_\_.", a: "4", d: "moderate" },
+            { q: "Find the volume of a sphere with r=10.", a: "4000/3*pi", d: "hard" },
+            { q: "A cylinder's volume is 100*pi. If r=5, find h.", a: "4", d: "hard" },
+            { q: "Ratio of volumes of similar solids with scale factor 2:5.", a: "8:125", d: "hard" },
+            { q: "Find the side of a cube if its volume is 216.", a: "6", d: "hard" },
+            { q: "Surface area of a sphere with d=2.", a: "4*pi", d: "hard" }
+        ]
+    },
+    {
+        id: "U9-D-404",
+        title: "Unit 9: Volume and Surface Area",
+        note: "Focus on Pyramids and Cones.",
+        questions: [
+            { q: "Volume of a pyramid is \_\_\_ of a prism's volume.", a: "1/3", d: "easy" },
+            { q: "A ball is an example of which solid?", a: "sphere", d: "easy" },
+            { q: "The flat surfaces of a polyhedron are \_\_\_.", a: "faces", d: "easy" },
+            { q: "Find the volume of a 3x3x3 cube.", a: "27", d: "easy" },
+            { q: "Is a cone a polyhedron?", a: "no", d: "easy" },
+            { q: "Find the volume of a cone: r=1, h=3.", a: "pi", d: "moderate" },
+            { q: "Surface area of a sphere with r=2.", a: "16*pi", d: "moderate" },
+            { q: "Volume of a cylinder: r=1, h=10.", a: "10*pi", d: "moderate" },
+            { q: "A square pyramid has a base side of 3 and h=4. Volume?", a: "12", d: "moderate" },
+            { q: "The distance from the apex of a cone to the base edge is \_\_\_.", a: "slant height", d: "moderate" },
+            { q: "Volume of a sphere with r=6.", a: "288*pi", d: "moderate" },
+            { q: "How many faces does a triangular pyramid have?", a: "4", d: "moderate" },
+            { q: "Total surface area of a cube with side 10.", a: "600", d: "moderate" },
+            { q: "If height of a prism triples, volume is multiplied by \_\_\_.", a: "3", d: "moderate" },
+            { q: "Mass = Volume * \_\_\_.", a: "Density", d: "moderate" },
+            { q: "Find the volume of a hemisphere with d=12.", a: "144*pi", d: "hard" },
+            { q: "Volume ratio is 1:64. Scale factor?", a: "1:4", d: "hard" },
+            { q: "Find the surface area of a sphere if V=4/3*pi.", a: "4*pi", d: "hard" },
+            { q: "A cylinder has r=3. If Volume is 90*pi, find h.", a: "10", d: "hard" },
+            { q: "Volume of a triangular prism: Base area 10, height 7.", a: "70", d: "hard" }
+        ]
+    },
+    {
+        id: "U9-E-505",
+        title: "Unit 9: Volume and Surface Area",
+        note: "Mixed solid geometry test.",
+        questions: [
+            { q: "Surface area of a sphere formula?", a: "4*pi*r^2", d: "easy" },
+            { q: "Volume of a rectangular prism: 1x1x10?", a: "10", d: "easy" },
+            { q: "Does a sphere have vertices?", a: "no", d: "easy" },
+            { q: "A soda can is usually what shape?", a: "cylinder", d: "easy" },
+            { q: "Find the volume of a cube with side 5.", a: "125", d: "easy" },
+            { q: "Volume of a cylinder with d=10 and h=2.", a: "50*pi", d: "moderate" },
+            { q: "What is the volume of a cone with r=6 and h=10?", a: "120*pi", d: "moderate" },
+            { q: "Find the surface area of a sphere with r=1.", a: "4*pi", d: "moderate" },
+            { q: "Volume of a pyramid with B=100 and h=3.", a: "100", d: "moderate" },
+            { q: "If scale factor is 2, volume is multiplied by \_\_\_.", a: "8", d: "moderate" },
+            { q: "How many bases does a prism have?", a: "2", d: "moderate" },
+            { q: "Find r of a sphere if volume is 36*pi.", a: "3", d: "moderate" },
+            { q: "Lateral area of a prism: Perimeter of base * \_\_\_.", a: "height", d: "moderate" },
+            { q: "Density of 5g/cm^3 and Volume of 10cm^3. Mass?", a: "50", d: "moderate" },
+            { q: "Volume of a sphere with r=1/2.", a: "1/6*pi", d: "moderate" },
+            { q: "Surface area of a cube is 54. Side length?", a: "3", d: "hard" },
+            { q: "Volume of a cone with d=4 and h=6.", a: "8*pi", d: "hard" },
+            { q: "Scale factor is 3:4. Surface area ratio?", a: "9:16", d: "hard" },
+            { q: "A cylinder has h=5 and V=80*pi. Find r.", a: "4", d: "hard" },
+            { q: "Volume of a triangular prism: base legs 3,4 and height 10.", a: "60", d: "hard" }
+        ]
+    },
+    {
+        id: "U9-F-606",
+        title: "Unit 9: Volume and Surface Area",
+        note: "Volume and Surface Area properties.",
+        questions: [
+            { q: "Is volume 2D or 3D?", a: "3D", d: "easy" },
+            { q: "Radius of a sphere is half of the \_\_\_.", a: "diameter", d: "easy" },
+            { q: "A square pyramid has how many faces?", a: "5", d: "easy" },
+            { q: "Find the volume of a rectangular prism: 10x2x5.", a: "100", d: "easy" },
+            { q: "Volume of a cone formula: 1/3 * B * \_\_\_.", a: "h", d: "easy" },
+            { q: "Volume of a cylinder with r=5 and h=4.", a: "100*pi", d: "moderate" },
+            { q: "Surface area of a sphere with r=10.", a: "400*pi", d: "moderate" },
+            { q: "Volume of a sphere with r=3.", a: "36*pi", d: "moderate" },
+            { q: "A pyramid has B=30 and h=6. Volume?", a: "60", d: "moderate" },
+            { q: "If scale factor is 5, surface area ratio is \_\_\_.", a: "25", d: "moderate" },
+            { q: "Find the surface area of a cube with side 1.", a: "6", d: "moderate" },
+            { q: "How many vertices does a cube have?", a: "8", d: "moderate" },
+            { q: "Volume of a cone with r=2 and h=9.", a: "12*pi", d: "moderate" },
+            { q: "Lateral area of a cylinder with r=3 and h=2.", a: "12*pi", d: "moderate" },
+            { q: "Volume of a sphere with d=2.", a: "4/3*pi", d: "moderate" },
+            { q: "Find the volume of a cube with surface area 24.", a: "8", d: "hard" },
+            { q: "If volume ratio is 8:27, scale factor is \_\_\_.", a: "2:3", d: "hard" },
+            { q: "A cone has V=12*pi and h=9. Find r.", a: "2", d: "hard" },
+            { q: "Volume of a cylinder with r=1/2 and h=4.", a: "pi", d: "hard" },
+            { q: "Surface area of a sphere with r=0.5.", a: "pi", d: "hard" }
+        ]
+    },
+    {
+        id: "U9-G-707",
+        title: "Unit 9: Volume and Surface Area",
+        note: "Focus on Volume relations.",
+        questions: [
+            { q: "One-third Bh is the volume for a \_\_\_.", a: "pyramid", d: "easy" },
+            { q: "B in volume formulas stands for \_\_\_ Area.", a: "Base", d: "easy" },
+            { q: "Surface area of a sphere with r=0?", a: "0", d: "easy" },
+            { q: "Volume of a 2x2x2 cube?", a: "8", d: "easy" },
+            { q: "A party hat is usually what shape?", a: "cone", d: "easy" },
+            { q: "Volume of a cylinder with r=10, h=10.", a: "1000*pi", d: "moderate" },
+            { q: "Surface area of a sphere with d=4.", a: "16*pi", d: "moderate" },
+            { q: "How many faces on a triangular prism?", a: "5", d: "moderate" },
+            { q: "Volume of a cone with r=3, h=3.", a: "9*pi", d: "moderate" },
+            { q: "If height of a cylinder doubles, volume \_\_\_.", a: "doubles", d: "moderate" },
+            { q: "Volume of a sphere with r=1.5.", a: "4.5*pi", d: "moderate" },
+            { q: "Find mass if V=20 and Density=0.5.", a: "10", d: "moderate" },
+            { q: "Lateral area of a cone: pi * r * \_\_\_.", a: "l", d: "moderate" },
+            { q: "Volume of a pyramid: B=12, h=5.", a: "20", d: "moderate" },
+            { q: "Is a hemisphere exactly half a sphere?", a: "yes", d: "moderate" },
+            { q: "Find the volume of a sphere with surface area 36*pi.", a: "36*pi", d: "hard" },
+            { q: "Scale factor is 1:10. Volume ratio?", a: "1:1000", d: "hard" },
+            { q: "A cylinder has r=5 and h=5. Volume?", a: "125*pi", d: "hard" },
+            { q: "Volume of a cone with d=10 and h=6.", a: "50*pi", d: "hard" },
+            { q: "Total surface area of a cube with side 0.5.", a: "1.5", d: "hard" }
+        ]
+    },
+    {
+        id: "U9-H-808",
+        title: "Unit 9: Volume and Surface Area",
+        note: "3D dimensions and density.",
+        questions: [
+            { q: "Volume of sphere formula?", a: "4/3*pi*r^3", d: "easy" },
+            { q: "Prism volume formula?", a: "B*h", d: "easy" },
+            { q: "Number of bases in a pyramid?", a: "1", d: "easy" },
+            { q: "Volume of 1x2x3 prism?", a: "6", d: "easy" },
+            { q: "Surface area is measured in units \_\_\_.", a: "squared", d: "easy" },
+            { q: "Volume of a cylinder: r=2, h=5.", a: "20*pi", d: "moderate" },
+            { q: "Surface area of a sphere: r=6.", a: "144*pi", d: "moderate" },
+            { q: "Volume of a cone: r=4, h=3.", a: "16*pi", d: "moderate" },
+            { q: "If the radius of a cone doubles, volume is multiplied by \_\_\_.", a: "4", d: "moderate" },
+            { q: "How many edges in a triangular pyramid?", a: "6", d: "moderate" },
+            { q: "Find the volume of a sphere with r=9.", a: "972*pi", d: "moderate" },
+            { q: "Mass/Volume = \_\_\_.", a: "density", d: "moderate" },
+            { q: "Volume of a square pyramid: side=4, h=6.", a: "32", d: "moderate" },
+            { q: "Lateral area of a cylinder with r=1, h=10.", a: "20*pi", d: "moderate" },
+            { q: "Does a cube have all equal edges?", a: "yes", d: "moderate" },
+            { q: "Find r of a sphere if V = 4000/3 * pi.", a: "10", d: "hard" },
+            { q: "Scale factor is 2:3. Surface area ratio?", a: "4:9", d: "hard" },
+            { q: "Find the volume of a cone with d=8 and slant height 5. (Hint: find h first)", a: "16*pi", d: "hard" },
+            { q: "Volume of a cylinder with r=x and h=x.", a: "pi*x^3", d: "hard" },
+            { q: "A cube has a volume of 8. Surface area?", a: "24", d: "hard" }
+        ]
+    },
+    {
+        id: "U9-I-909",
+        title: "Unit 9: Volume and Surface Area",
+        note: "Surface Area and Volume mix.",
+        questions: [
+            { q: "A brick is what geometric shape?", a: "rectangular prism", d: "easy" },
+            { q: "Formula for area of a circle (base of cylinder)?", a: "pi*r^2", d: "easy" },
+            { q: "A cube has side 2. Volume?", a: "8", d: "easy" },
+            { q: "Volume of cone is 1/3 of a \_\_\_ with same B and h.", a: "cylinder", d: "easy" },
+            { q: "Surface area of sphere: r=0.5?", a: "pi", d: "easy" },
+            { q: "Volume of cylinder: r=3, h=4.", a: "36*pi", d: "moderate" },
+            { q: "Surface area of sphere: r=3.", a: "36*pi", d: "moderate" },
+            { q: "Volume of pyramid: B=15, h=10.", a: "50", d: "moderate" },
+            { q: "If scale factor is 4, volume ratio is \_\_\_.", a: "64", d: "moderate" },
+            { q: "Volume of cone: r=10, h=3.", a: "100*pi", d: "moderate" },
+            { q: "How many vertices in a square pyramid?", a: "5", d: "moderate" },
+            { q: "Find mass if density=10 and volume=5.", a: "50", d: "moderate" },
+            { q: "Volume of sphere with r=2.", a: "32/3*pi", d: "moderate" },
+            { q: "Total surface area of a cube with side 4.", a: "96", d: "moderate" },
+            { q: "A cylinder has d=2 and h=5. Volume?", a: "5*pi", d: "moderate" },
+            { q: "Find the height of a cone if V=21*pi and r=3.", a: "7", d: "hard" },
+            { q: "Scale factor is 1/2. Surface area is multiplied by \_\_\_.", a: "1/4", d: "hard" },
+            { q: "Volume of a cylinder with r=5 and h=10.", a: "250*pi", d: "hard" },
+            { q: "Surface area of a sphere with diameter 12.", a: "144*pi", d: "hard" },
+            { q: "Find the volume of a cube with side 0.1.", a: "0.001", d: "hard" }
+        ]
+    },
+    {
+        id: "U9-J-010",
+        title: "Unit 9: Volume and Surface Area",
+        note: "Final Volume Assessment.",
+        questions: [
+            { q: "Volume of sphere with r=1?", a: "4/3*pi", d: "easy" },
+            { q: "Rectangular prism volume: 5x1x2.", a: "10", d: "easy" },
+            { q: "Does a cylinder have edges?", a: "no", d: "easy" },
+            { q: "Volume of a pyramid: 1/3 * B * \_\_\_.", a: "h", d: "easy" },
+            { q: "Surface area of cube with side 1?", a: "6", d: "easy" },
+            { q: "Volume of cylinder: r=1, h=1.", a: "pi", d: "moderate" },
+            { q: "Surface area of sphere: r=4.", a: "64*pi", d: "moderate" },
+            { q: "Volume of cone: r=3, h=1.", a: "3*pi", d: "moderate" },
+            { q: "If r triples for a sphere, volume is multiplied by \_\_\_.", a: "27", d: "moderate" },
+            { q: "How many faces in a triangular prism?", a: "5", d: "moderate" },
+            { q: "Volume of sphere: d=4.", a: "32/3*pi", d: "moderate" },
+            { q: "Find V: rectangular prism 2.5x2x4.", a: "20", d: "moderate" },
+            { q: "Lateral area of cone: r=5, l=10.", a: "50*pi", d: "moderate" },
+            { q: "Mass if V=100 and Density=0.1.", a: "10", d: "moderate" },
+            { q: "Volume of pyramid with B=45 and h=2.", a: "30", d: "moderate" },
+            { q: "Volume ratio is 1:125. Scale factor?", a: "1:5", d: "hard" },
+            { q: "Surface area ratio is 4:9. Volume ratio?", a: "8:27", d: "hard" },
+            { q: "Volume of a cylinder with r=3 and h=3.", a: "27*pi", d: "hard" },
+            { q: "Volume of a cone with r=6 and h=6.", a: "72*pi", d: "hard" },
+            { q: "Find r of sphere if surface area is pi.", a: "0.5", d: "hard" }
+        ]
+    }
+];
+
+    let currentTest;
+
+    function init() {
+        if (testBank.length === 0) {
+            document.getElementById('quiz-container').innerHTML = "<p style='text-align:center; color:#94a3b8;'>No tests found. Please populate the testBank array in the code.</p>";
+            return;
+        }
+
+        // 1. Randomly Select Test
+        currentTest = testBank[Math.floor(Math.random() * testBank.length)];
+        
+        // 2. Set Metadata
+        document.getElementById('unit-title').innerText = currentTest.title || "Algebra Assessment";
+        
+        // 3. Render Questions
+        const container = document.getElementById('quiz-container');
+        container.innerHTML = currentTest.questions.map((q, i) => `
+            <div class="question-card" id="card-${i}">
+                <span class="difficulty ${q.d}">${q.d}</span>
+                <div class="q-text"><b>${i+1}.</b> ${(window.MA_FMT && MA_FMT.mathify) ? MA_FMT.mathify(q.q) : q.q}</div>
+                <div class="format-hint">${(window.MA_FMT && MA_FMT.answerFormatHint) ? MA_FMT.answerFormatHint(q.a) : "Type your answer below."}</div>
+                <input type="text" id="ans-${i}" autocomplete="off" placeholder="Type plain (x^2, sqrt(2), 1/2) or LaTeX (\\frac{1}{2}) — preview below" data-ma-format spellcheck="false">
+            </div>
+        `).join('');
+        
+        if(window.MathJax) MathJax.typeset();
+    }
+
+    function gradeTest() {
+        let score = 0;
+        const total = currentTest.questions.length;
+
+        currentTest.questions.forEach((q, i) => {
+            const input = document.getElementById(`ans-${i}`);
+            const _raw = input ? input.value : "";
+            // Grading is case-insensitive: normalizeAnswer() lower-cases both sides.
+            const userAns = (window.MA_FMT && MA_FMT.normalizeAnswer) ? MA_FMT.normalizeAnswer(_raw) : _raw.trim().toLowerCase();
+            const correctAns = (window.MA_FMT && MA_FMT.normalizeAnswer) ? MA_FMT.normalizeAnswer(q.a) : String(q.a).trim().toLowerCase();
+            const card = document.getElementById(`card-${i}`);
+            const isCorrect = userAns === correctAns;
+
+            if(isCorrect) {
+                score++;
+                card.style.borderColor = "var(--accent)";
+            } else {
+                card.style.borderColor = "var(--error)";
+            }
+
+            // Lock the field and reveal the correct answer beneath each question.
+            if (input) input.disabled = true;
+            if (card && !card.querySelector('.answer-reveal')) {
+                const shown = (window.MA_FMT && MA_FMT.mathify) ? MA_FMT.mathify(String(q.a)) : String(q.a);
+                const reveal = document.createElement('div');
+                reveal.className = 'answer-reveal';
+                reveal.style.cssText = 'margin-top:14px;padding:10px 14px;border-radius:10px;font-weight:600;font-size:0.9rem;line-height:1.5;border:1px solid ' +
+                    (isCorrect
+                        ? 'rgba(45,212,191,0.35);background:rgba(45,212,191,0.10);color:var(--accent);'
+                        : 'rgba(244,63,94,0.35);background:rgba(244,63,94,0.10);color:#fda4af;');
+                reveal.innerHTML = isCorrect
+                    ? '<b>\u2713 Correct.</b> Answer: ' + shown
+                    : '<b>\u2717 Correct answer:</b> ' + shown;
+                card.appendChild(reveal);
+                if (window.MA_FMT && MA_FMT.typeset) MA_FMT.typeset(reveal);
+                else if (window.MathJax && MathJax.typeset) { try { MathJax.typeset([reveal]); } catch(e){} }
+            }
+        });
+
+        const percentage = Math.round((score / total) * 100);
+        handleAnimations(percentage);
+    }
+
+    function handleAnimations(score) {
+        const scoreVal = document.getElementById('score-val');
+        const feedbackMsg = document.getElementById('feedback-msg');
+        const submitBtn = document.getElementById('submit-btn');
+
+        submitBtn.style.display = "none";
+        scoreVal.innerText = `${score}%`;
+        feedbackMsg.classList.add('show-feedback');
+
+        // Logic-based Animations
+        if (score === 100) {
+            // PERFECT SCORE: Confetti Storm
+            feedbackMsg.innerText = "PERFECT! You've mastered this unit! 🏆";
+            feedbackMsg.style.color = "var(--accent)";
+            
+            const duration = 3 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#2dd4bf', '#ffffff'] });
+                confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#2dd4bf', '#ffffff'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+
+        } else if (score >= 80) {
+            // GREAT SCORE: Standard Confetti Burst
+            feedbackMsg.innerText = "Awesome job! You're nearly there. 🌟";
+            feedbackMsg.style.color = "var(--accent)";
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+
+        } else if (score >= 60) {
+            // PASSING: Pulse effect
+            feedbackMsg.innerText = "Good effort. Review the marked red questions! 👍";
+            feedbackMsg.style.color = "var(--warning)";
+
+        } else {
+            // NEEDS WORK: Shake animation
+            feedbackMsg.innerText = "Don't give up! Review the foundations and try again. 💪";
+            feedbackMsg.style.color = "var(--error)";
+            document.getElementById('animation-zone').classList.add('shake');
+        }
+
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    // Initialize on load
+    window.onload = init;
+</script>
+
+</body>
+</html>
+
+

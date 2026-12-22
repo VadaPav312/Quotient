@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculus Unit 1 Practice Test | MathAssist</title>
+  <script src="../profile.js"></script>
+  <script src="../math-format.js" defer></script>
+  <script src="../test-shell.js" defer></script>
+  <link rel="stylesheet" href="../shared-test.css">
+  <style>#ma-version-hint{text-align:center;color:#94a3b8;font-size:.85rem;margin-bottom:.8rem}</style>
+</head>
+<body>
+  <header>
+    <a href="../index.html" class="logo"><span class="logo-text">MathAssist</span></a>
+    <nav><a href="../tests.html" class="ma-quit-test" id="ma-quit-test">Quit Test</a></nav>
+  </header>
+
+  <div class="container">
+    <div class="test-info">
+      <h1 id="unit-title">Limits & Continuity</h1>
+      <p id="test-id" data-course="Calculus" data-unit="1">Calculus · Unit 1 · Version :</p>
+    </div>
+    <div id="quiz-container"></div>
+    <button id="submit-btn">Finish &amp; Grade</button>
+    <div id="animation-zone">
+      <div id="score-val" class="score-display"></div>
+      <div id="feedback-msg" class="feedback-text"></div>
+    </div>
+  </div>
+
+  <script>
+    const testBank = [
+ {
+  "id": "Test Version A-01",
+  "title": "Limits & Continuity",
+  "questions": [
+   {
+    "q": "Evaluate $\\lim_{x\\to 2} (2x -7)$.",
+    "a": "-3",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 1} \\dfrac{x^2 - 1}{x - 1}$.",
+    "a": "2",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\sin x}{x}$.",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{1 - \\cos x}{x}$.",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{2x^3 + x}{4x^3}$ as a decimal.",
+    "a": "0.5",
+    "d": "easy"
+   },
+   {
+    "q": "Is $f(x) = x^2$ continuous at $x = 1$? Answer \"yes\" or \"no\".",
+    "a": "yes",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 1} \\left(\\dfrac{x^2}{4}  + 5\\right)$.",
+    "a": "5.25",
+    "d": "moderate"
+   },
+   {
+    "q": "Does $\\lim_{x\\to 0} \\frac{|x|}{x}$ exist? Answer \"yes\" or \"DNE\".",
+    "a": "DNE",
+    "d": "moderate"
+   },
+   {
+    "q": "By the squeeze theorem, $\\lim_{x\\to 0} x^2 \\sin(1/x) = ?$",
+    "a": "0",
+    "d": "moderate"
+   },
+   {
+    "q": "A function has a removable discontinuity (hole) at $x = 5$. The one-sided limits there both equal $4$. For $f$ to be continuous, $f(5)$ would need to equal what?",
+    "a": "4",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 4} \\dfrac{x^3 - 64}{x - 4}$ (factor $x^3 - c^3$ first).",
+    "a": "48",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{5x^2 + 3x}{2x^3 - 1}$.",
+    "a": "0",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{3x^2 + x}{2x^2 - 7}$ as a decimal.",
+    "a": "1.5",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 4} \\dfrac{\\sqrt{x} - 2}{x - 4}$ (rationalize — the answer is a fraction).",
+    "a": "1/4",
+    "d": "moderate"
+   },
+   {
+    "q": "Use the IVT: $f(x) = x^2 - 4$ changes sign between $x = 0$ and $x = 3$. A root lies at $x = ?$ (integer).",
+    "a": "2",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\tan x}{x}$.",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "For what value of $k$ is $f(x) = \\begin{cases} kx + 2 & x < 1 \\\\ 3x & x \\ge 1 \\\\ \\end{cases}$ continuous at $x = 1$?",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\left(\\sqrt{x^2 + x} - x\\right)$ (rationalize — decimal).",
+    "a": "0.5",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\sin(2x)}{x}$.",
+    "a": "2",
+    "d": "hard"
+   },
+   {
+    "q": "A jump discontinuity: $f(x) = \\lfloor x \\rfloor$ at $x = 2$. $\\lim_{x\\to 2^-} f(x) = ?$",
+    "a": "1",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version B-02",
+  "title": "Limits & Continuity",
+  "questions": [
+   {
+    "q": "Evaluate $\\lim_{x\\to 1} (1x +1)$.",
+    "a": "2",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 3} \\dfrac{x^2 - 9}{x - 3}$.",
+    "a": "6",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\sin x}{x}$.",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{1 - \\cos x}{x}$.",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{2x^3 + x}{4x^3}$ as a decimal.",
+    "a": "0.5",
+    "d": "easy"
+   },
+   {
+    "q": "Is $f(x) = x^2$ continuous at $x = 4$? Answer \"yes\" or \"no\".",
+    "a": "yes",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 2} \\left(\\dfrac{x^2}{5}  + 1\\right)$.",
+    "a": "1.8",
+    "d": "moderate"
+   },
+   {
+    "q": "Does $\\lim_{x\\to 0} \\frac{|x|}{x}$ exist? Answer \"yes\" or \"DNE\".",
+    "a": "DNE",
+    "d": "moderate"
+   },
+   {
+    "q": "By the squeeze theorem, $\\lim_{x\\to 0} x^2 \\sin(1/x) = ?$",
+    "a": "0",
+    "d": "moderate"
+   },
+   {
+    "q": "A function has a removable discontinuity (hole) at $x = 4$. The one-sided limits there both equal $4$. For $f$ to be continuous, $f(4)$ would need to equal what?",
+    "a": "4",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 2} \\dfrac{x^3 - 8}{x - 2}$ (factor $x^3 - c^3$ first).",
+    "a": "12",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{5x^2 + 3x}{2x^3 - 1}$.",
+    "a": "0",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{2x^2 + x}{3x^2 - 7}$ as a decimal.",
+    "a": "0.667",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 4} \\dfrac{\\sqrt{x} - 2}{x - 4}$ (rationalize — the answer is a fraction).",
+    "a": "1/4",
+    "d": "moderate"
+   },
+   {
+    "q": "Use the IVT: $f(x) = x^2 - 1$ changes sign between $x = 0$ and $x = 2$. A root lies at $x = ?$ (integer).",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\tan x}{x}$.",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "For what value of $k$ is $f(x) = \\begin{cases} kx + 2 & x < 1 \\\\ 3x & x \\ge 1 \\\\ \\end{cases}$ continuous at $x = 1$?",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\left(\\sqrt{x^2 + x} - x\\right)$ (rationalize — decimal).",
+    "a": "0.5",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\sin(4x)}{x}$.",
+    "a": "4",
+    "d": "hard"
+   },
+   {
+    "q": "A jump discontinuity: $f(x) = \\lfloor x \\rfloor$ at $x = 2$. $\\lim_{x\\to 2^-} f(x) = ?$",
+    "a": "1",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version C-03",
+  "title": "Limits & Continuity",
+  "questions": [
+   {
+    "q": "Evaluate $\\lim_{x\\to 2} (-2x -5)$.",
+    "a": "-9",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 5} \\dfrac{x^2 - 25}{x - 5}$.",
+    "a": "10",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\sin x}{x}$.",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{1 - \\cos x}{x}$.",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{2x^3 + x}{4x^3}$ as a decimal.",
+    "a": "0.5",
+    "d": "easy"
+   },
+   {
+    "q": "Is $f(x) = x^2$ continuous at $x = 2$? Answer \"yes\" or \"no\".",
+    "a": "yes",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 2} \\left(\\dfrac{x^2}{6}  + 2\\right)$.",
+    "a": "2.667",
+    "d": "moderate"
+   },
+   {
+    "q": "Does $\\lim_{x\\to 0} \\frac{|x|}{x}$ exist? Answer \"yes\" or \"DNE\".",
+    "a": "DNE",
+    "d": "moderate"
+   },
+   {
+    "q": "By the squeeze theorem, $\\lim_{x\\to 0} x^2 \\sin(1/x) = ?$",
+    "a": "0",
+    "d": "moderate"
+   },
+   {
+    "q": "A function has a removable discontinuity (hole) at $x = 3$. The one-sided limits there both equal $4$. For $f$ to be continuous, $f(3)$ would need to equal what?",
+    "a": "4",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 3} \\dfrac{x^3 - 27}{x - 3}$ (factor $x^3 - c^3$ first).",
+    "a": "27",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{5x^2 + 3x}{2x^3 - 1}$.",
+    "a": "0",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{5x^2 + x}{2x^2 - 7}$ as a decimal.",
+    "a": "2.5",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 4} \\dfrac{\\sqrt{x} - 2}{x - 4}$ (rationalize — the answer is a fraction).",
+    "a": "1/4",
+    "d": "moderate"
+   },
+   {
+    "q": "Use the IVT: $f(x) = x^2 - 16$ changes sign between $x = 0$ and $x = 5$. A root lies at $x = ?$ (integer).",
+    "a": "4",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\tan x}{x}$.",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "For what value of $k$ is $f(x) = \\begin{cases} kx + 2 & x < 1 \\\\ 3x & x \\ge 1 \\\\ \\end{cases}$ continuous at $x = 1$?",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\left(\\sqrt{x^2 + x} - x\\right)$ (rationalize — decimal).",
+    "a": "0.5",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\sin(3x)}{x}$.",
+    "a": "3",
+    "d": "hard"
+   },
+   {
+    "q": "A jump discontinuity: $f(x) = \\lfloor x \\rfloor$ at $x = 2$. $\\lim_{x\\to 2^-} f(x) = ?$",
+    "a": "1",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version D-04",
+  "title": "Limits & Continuity",
+  "questions": [
+   {
+    "q": "Evaluate $\\lim_{x\\to 4} (-3x +0)$.",
+    "a": "-12",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 2} \\dfrac{x^2 - 4}{x - 2}$.",
+    "a": "4",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\sin x}{x}$.",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{1 - \\cos x}{x}$.",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{2x^3 + x}{4x^3}$ as a decimal.",
+    "a": "0.5",
+    "d": "easy"
+   },
+   {
+    "q": "Is $f(x) = x^2$ continuous at $x = 3$? Answer \"yes\" or \"no\".",
+    "a": "yes",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 3} \\left(\\dfrac{x^2}{2}  - 6\\right)$.",
+    "a": "-1.5",
+    "d": "moderate"
+   },
+   {
+    "q": "Does $\\lim_{x\\to 0} \\frac{|x|}{x}$ exist? Answer \"yes\" or \"DNE\".",
+    "a": "DNE",
+    "d": "moderate"
+   },
+   {
+    "q": "By the squeeze theorem, $\\lim_{x\\to 0} x^2 \\sin(1/x) = ?$",
+    "a": "0",
+    "d": "moderate"
+   },
+   {
+    "q": "A function has a removable discontinuity (hole) at $x = 2$. The one-sided limits there both equal $4$. For $f$ to be continuous, $f(2)$ would need to equal what?",
+    "a": "4",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 3} \\dfrac{x^3 - 27}{x - 3}$ (factor $x^3 - c^3$ first).",
+    "a": "27",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{5x^2 + 3x}{2x^3 - 1}$.",
+    "a": "0",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{3x^2 + x}{5x^2 - 7}$ as a decimal.",
+    "a": "0.6",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 4} \\dfrac{\\sqrt{x} - 2}{x - 4}$ (rationalize — the answer is a fraction).",
+    "a": "1/4",
+    "d": "moderate"
+   },
+   {
+    "q": "Use the IVT: $f(x) = x^2 - 9$ changes sign between $x = 0$ and $x = 4$. A root lies at $x = ?$ (integer).",
+    "a": "3",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\tan x}{x}$.",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "For what value of $k$ is $f(x) = \\begin{cases} kx + 2 & x < 1 \\\\ 3x & x \\ge 1 \\\\ \\end{cases}$ continuous at $x = 1$?",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\left(\\sqrt{x^2 + x} - x\\right)$ (rationalize — decimal).",
+    "a": "0.5",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\sin(3x)}{x}$.",
+    "a": "3",
+    "d": "hard"
+   },
+   {
+    "q": "A jump discontinuity: $f(x) = \\lfloor x \\rfloor$ at $x = 2$. $\\lim_{x\\to 2^-} f(x) = ?$",
+    "a": "1",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version E-05",
+  "title": "Limits & Continuity",
+  "questions": [
+   {
+    "q": "Evaluate $\\lim_{x\\to 4} (1x +3)$.",
+    "a": "7",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 4} \\dfrac{x^2 - 16}{x - 4}$.",
+    "a": "8",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\sin x}{x}$.",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{1 - \\cos x}{x}$.",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{2x^3 + x}{4x^3}$ as a decimal.",
+    "a": "0.5",
+    "d": "easy"
+   },
+   {
+    "q": "Is $f(x) = x^2$ continuous at $x = 1$? Answer \"yes\" or \"no\".",
+    "a": "yes",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 4} \\left(\\dfrac{x^2}{4}  + 1\\right)$.",
+    "a": "5",
+    "d": "moderate"
+   },
+   {
+    "q": "Does $\\lim_{x\\to 0} \\frac{|x|}{x}$ exist? Answer \"yes\" or \"DNE\".",
+    "a": "DNE",
+    "d": "moderate"
+   },
+   {
+    "q": "By the squeeze theorem, $\\lim_{x\\to 0} x^2 \\sin(1/x) = ?$",
+    "a": "0",
+    "d": "moderate"
+   },
+   {
+    "q": "A function has a removable discontinuity (hole) at $x = 4$. The one-sided limits there both equal $4$. For $f$ to be continuous, $f(4)$ would need to equal what?",
+    "a": "4",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 2} \\dfrac{x^3 - 8}{x - 2}$ (factor $x^3 - c^3$ first).",
+    "a": "12",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{5x^2 + 3x}{2x^3 - 1}$.",
+    "a": "0",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{4x^2 + x}{2x^2 - 7}$ as a decimal.",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 4} \\dfrac{\\sqrt{x} - 2}{x - 4}$ (rationalize — the answer is a fraction).",
+    "a": "1/4",
+    "d": "moderate"
+   },
+   {
+    "q": "Use the IVT: $f(x) = x^2 - 25$ changes sign between $x = 0$ and $x = 6$. A root lies at $x = ?$ (integer).",
+    "a": "5",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\tan x}{x}$.",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "For what value of $k$ is $f(x) = \\begin{cases} kx + 2 & x < 1 \\\\ 3x & x \\ge 1 \\\\ \\end{cases}$ continuous at $x = 1$?",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\left(\\sqrt{x^2 + x} - x\\right)$ (rationalize — decimal).",
+    "a": "0.5",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\sin(2x)}{x}$.",
+    "a": "2",
+    "d": "hard"
+   },
+   {
+    "q": "A jump discontinuity: $f(x) = \\lfloor x \\rfloor$ at $x = 2$. $\\lim_{x\\to 2^-} f(x) = ?$",
+    "a": "1",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version F-06",
+  "title": "Limits & Continuity",
+  "questions": [
+   {
+    "q": "Evaluate $\\lim_{x\\to 4} (3x -4)$.",
+    "a": "8",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 2} \\dfrac{x^2 - 4}{x - 2}$.",
+    "a": "4",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\sin x}{x}$.",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{1 - \\cos x}{x}$.",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{2x^3 + x}{4x^3}$ as a decimal.",
+    "a": "0.5",
+    "d": "easy"
+   },
+   {
+    "q": "Is $f(x) = x^2$ continuous at $x = 4$? Answer \"yes\" or \"no\".",
+    "a": "yes",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 4} \\left(\\dfrac{x^2}{2}  + 5\\right)$.",
+    "a": "13",
+    "d": "moderate"
+   },
+   {
+    "q": "Does $\\lim_{x\\to 0} \\frac{|x|}{x}$ exist? Answer \"yes\" or \"DNE\".",
+    "a": "DNE",
+    "d": "moderate"
+   },
+   {
+    "q": "By the squeeze theorem, $\\lim_{x\\to 0} x^2 \\sin(1/x) = ?$",
+    "a": "0",
+    "d": "moderate"
+   },
+   {
+    "q": "A function has a removable discontinuity (hole) at $x = 4$. The one-sided limits there both equal $4$. For $f$ to be continuous, $f(4)$ would need to equal what?",
+    "a": "4",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 2} \\dfrac{x^3 - 8}{x - 2}$ (factor $x^3 - c^3$ first).",
+    "a": "12",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{5x^2 + 3x}{2x^3 - 1}$.",
+    "a": "0",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{5x^2 + x}{5x^2 - 7}$ as a decimal.",
+    "a": "1",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 4} \\dfrac{\\sqrt{x} - 2}{x - 4}$ (rationalize — the answer is a fraction).",
+    "a": "1/4",
+    "d": "moderate"
+   },
+   {
+    "q": "Use the IVT: $f(x) = x^2 - 25$ changes sign between $x = 0$ and $x = 6$. A root lies at $x = ?$ (integer).",
+    "a": "5",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\tan x}{x}$.",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "For what value of $k$ is $f(x) = \\begin{cases} kx + 2 & x < 1 \\\\ 3x & x \\ge 1 \\\\ \\end{cases}$ continuous at $x = 1$?",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\left(\\sqrt{x^2 + x} - x\\right)$ (rationalize — decimal).",
+    "a": "0.5",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\sin(2x)}{x}$.",
+    "a": "2",
+    "d": "hard"
+   },
+   {
+    "q": "A jump discontinuity: $f(x) = \\lfloor x \\rfloor$ at $x = 2$. $\\lim_{x\\to 2^-} f(x) = ?$",
+    "a": "1",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version G-07",
+  "title": "Limits & Continuity",
+  "questions": [
+   {
+    "q": "Evaluate $\\lim_{x\\to 5} (3x +5)$.",
+    "a": "20",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 5} \\dfrac{x^2 - 25}{x - 5}$.",
+    "a": "10",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\sin x}{x}$.",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{1 - \\cos x}{x}$.",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{2x^3 + x}{4x^3}$ as a decimal.",
+    "a": "0.5",
+    "d": "easy"
+   },
+   {
+    "q": "Is $f(x) = x^2$ continuous at $x = 1$? Answer \"yes\" or \"no\".",
+    "a": "yes",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 3} \\left(\\dfrac{x^2}{4}  - 5\\right)$.",
+    "a": "-2.75",
+    "d": "moderate"
+   },
+   {
+    "q": "Does $\\lim_{x\\to 0} \\frac{|x|}{x}$ exist? Answer \"yes\" or \"DNE\".",
+    "a": "DNE",
+    "d": "moderate"
+   },
+   {
+    "q": "By the squeeze theorem, $\\lim_{x\\to 0} x^2 \\sin(1/x) = ?$",
+    "a": "0",
+    "d": "moderate"
+   },
+   {
+    "q": "A function has a removable discontinuity (hole) at $x = 3$. The one-sided limits there both equal $4$. For $f$ to be continuous, $f(3)$ would need to equal what?",
+    "a": "4",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 3} \\dfrac{x^3 - 27}{x - 3}$ (factor $x^3 - c^3$ first).",
+    "a": "27",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{5x^2 + 3x}{2x^3 - 1}$.",
+    "a": "0",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{4x^2 + x}{3x^2 - 7}$ as a decimal.",
+    "a": "1.333",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 4} \\dfrac{\\sqrt{x} - 2}{x - 4}$ (rationalize — the answer is a fraction).",
+    "a": "1/4",
+    "d": "moderate"
+   },
+   {
+    "q": "Use the IVT: $f(x) = x^2 - 1$ changes sign between $x = 0$ and $x = 2$. A root lies at $x = ?$ (integer).",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\tan x}{x}$.",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "For what value of $k$ is $f(x) = \\begin{cases} kx + 2 & x < 1 \\\\ 3x & x \\ge 1 \\\\ \\end{cases}$ continuous at $x = 1$?",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\left(\\sqrt{x^2 + x} - x\\right)$ (rationalize — decimal).",
+    "a": "0.5",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\sin(4x)}{x}$.",
+    "a": "4",
+    "d": "hard"
+   },
+   {
+    "q": "A jump discontinuity: $f(x) = \\lfloor x \\rfloor$ at $x = 2$. $\\lim_{x\\to 2^-} f(x) = ?$",
+    "a": "1",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version H-08",
+  "title": "Limits & Continuity",
+  "questions": [
+   {
+    "q": "Evaluate $\\lim_{x\\to 4} (4x -1)$.",
+    "a": "15",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 1} \\dfrac{x^2 - 1}{x - 1}$.",
+    "a": "2",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\sin x}{x}$.",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{1 - \\cos x}{x}$.",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{2x^3 + x}{4x^3}$ as a decimal.",
+    "a": "0.5",
+    "d": "easy"
+   },
+   {
+    "q": "Is $f(x) = x^2$ continuous at $x = 2$? Answer \"yes\" or \"no\".",
+    "a": "yes",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 4} \\left(\\dfrac{x^2}{3}  + 6\\right)$.",
+    "a": "11.333",
+    "d": "moderate"
+   },
+   {
+    "q": "Does $\\lim_{x\\to 0} \\frac{|x|}{x}$ exist? Answer \"yes\" or \"DNE\".",
+    "a": "DNE",
+    "d": "moderate"
+   },
+   {
+    "q": "By the squeeze theorem, $\\lim_{x\\to 0} x^2 \\sin(1/x) = ?$",
+    "a": "0",
+    "d": "moderate"
+   },
+   {
+    "q": "A function has a removable discontinuity (hole) at $x = 3$. The one-sided limits there both equal $4$. For $f$ to be continuous, $f(3)$ would need to equal what?",
+    "a": "4",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 2} \\dfrac{x^3 - 8}{x - 2}$ (factor $x^3 - c^3$ first).",
+    "a": "12",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{5x^2 + 3x}{2x^3 - 1}$.",
+    "a": "0",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{2x^2 + x}{4x^2 - 7}$ as a decimal.",
+    "a": "0.5",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 4} \\dfrac{\\sqrt{x} - 2}{x - 4}$ (rationalize — the answer is a fraction).",
+    "a": "1/4",
+    "d": "moderate"
+   },
+   {
+    "q": "Use the IVT: $f(x) = x^2 - 25$ changes sign between $x = 0$ and $x = 6$. A root lies at $x = ?$ (integer).",
+    "a": "5",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\tan x}{x}$.",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "For what value of $k$ is $f(x) = \\begin{cases} kx + 2 & x < 1 \\\\ 3x & x \\ge 1 \\\\ \\end{cases}$ continuous at $x = 1$?",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\left(\\sqrt{x^2 + x} - x\\right)$ (rationalize — decimal).",
+    "a": "0.5",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\sin(3x)}{x}$.",
+    "a": "3",
+    "d": "hard"
+   },
+   {
+    "q": "A jump discontinuity: $f(x) = \\lfloor x \\rfloor$ at $x = 2$. $\\lim_{x\\to 2^-} f(x) = ?$",
+    "a": "1",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version I-09",
+  "title": "Limits & Continuity",
+  "questions": [
+   {
+    "q": "Evaluate $\\lim_{x\\to 3} (-2x +7)$.",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 5} \\dfrac{x^2 - 25}{x - 5}$.",
+    "a": "10",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\sin x}{x}$.",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{1 - \\cos x}{x}$.",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{2x^3 + x}{4x^3}$ as a decimal.",
+    "a": "0.5",
+    "d": "easy"
+   },
+   {
+    "q": "Is $f(x) = x^2$ continuous at $x = 3$? Answer \"yes\" or \"no\".",
+    "a": "yes",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 2} \\left(\\dfrac{x^2}{6}  + 8\\right)$.",
+    "a": "8.667",
+    "d": "moderate"
+   },
+   {
+    "q": "Does $\\lim_{x\\to 0} \\frac{|x|}{x}$ exist? Answer \"yes\" or \"DNE\".",
+    "a": "DNE",
+    "d": "moderate"
+   },
+   {
+    "q": "By the squeeze theorem, $\\lim_{x\\to 0} x^2 \\sin(1/x) = ?$",
+    "a": "0",
+    "d": "moderate"
+   },
+   {
+    "q": "A function has a removable discontinuity (hole) at $x = 3$. The one-sided limits there both equal $4$. For $f$ to be continuous, $f(3)$ would need to equal what?",
+    "a": "4",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 3} \\dfrac{x^3 - 27}{x - 3}$ (factor $x^3 - c^3$ first).",
+    "a": "27",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{5x^2 + 3x}{2x^3 - 1}$.",
+    "a": "0",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{2x^2 + x}{5x^2 - 7}$ as a decimal.",
+    "a": "0.4",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 4} \\dfrac{\\sqrt{x} - 2}{x - 4}$ (rationalize — the answer is a fraction).",
+    "a": "1/4",
+    "d": "moderate"
+   },
+   {
+    "q": "Use the IVT: $f(x) = x^2 - 9$ changes sign between $x = 0$ and $x = 4$. A root lies at $x = ?$ (integer).",
+    "a": "3",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\tan x}{x}$.",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "For what value of $k$ is $f(x) = \\begin{cases} kx + 2 & x < 1 \\\\ 3x & x \\ge 1 \\\\ \\end{cases}$ continuous at $x = 1$?",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\left(\\sqrt{x^2 + x} - x\\right)$ (rationalize — decimal).",
+    "a": "0.5",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\sin(3x)}{x}$.",
+    "a": "3",
+    "d": "hard"
+   },
+   {
+    "q": "A jump discontinuity: $f(x) = \\lfloor x \\rfloor$ at $x = 2$. $\\lim_{x\\to 2^-} f(x) = ?$",
+    "a": "1",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version J-010",
+  "title": "Limits & Continuity",
+  "questions": [
+   {
+    "q": "Evaluate $\\lim_{x\\to 4} (1x +8)$.",
+    "a": "12",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 3} \\dfrac{x^2 - 9}{x - 3}$.",
+    "a": "6",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\sin x}{x}$.",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{1 - \\cos x}{x}$.",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{2x^3 + x}{4x^3}$ as a decimal.",
+    "a": "0.5",
+    "d": "easy"
+   },
+   {
+    "q": "Is $f(x) = x^2$ continuous at $x = 4$? Answer \"yes\" or \"no\".",
+    "a": "yes",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 2} \\left(\\dfrac{x^2}{3}  - 6\\right)$.",
+    "a": "-4.667",
+    "d": "moderate"
+   },
+   {
+    "q": "Does $\\lim_{x\\to 0} \\frac{|x|}{x}$ exist? Answer \"yes\" or \"DNE\".",
+    "a": "DNE",
+    "d": "moderate"
+   },
+   {
+    "q": "By the squeeze theorem, $\\lim_{x\\to 0} x^2 \\sin(1/x) = ?$",
+    "a": "0",
+    "d": "moderate"
+   },
+   {
+    "q": "A function has a removable discontinuity (hole) at $x = 4$. The one-sided limits there both equal $4$. For $f$ to be continuous, $f(4)$ would need to equal what?",
+    "a": "4",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 4} \\dfrac{x^3 - 64}{x - 4}$ (factor $x^3 - c^3$ first).",
+    "a": "48",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{5x^2 + 3x}{2x^3 - 1}$.",
+    "a": "0",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\dfrac{2x^2 + x}{2x^2 - 7}$ as a decimal.",
+    "a": "1",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 4} \\dfrac{\\sqrt{x} - 2}{x - 4}$ (rationalize — the answer is a fraction).",
+    "a": "1/4",
+    "d": "moderate"
+   },
+   {
+    "q": "Use the IVT: $f(x) = x^2 - 9$ changes sign between $x = 0$ and $x = 4$. A root lies at $x = ?$ (integer).",
+    "a": "3",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\tan x}{x}$.",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "For what value of $k$ is $f(x) = \\begin{cases} kx + 2 & x < 1 \\\\ 3x & x \\ge 1 \\\\ \\end{cases}$ continuous at $x = 1$?",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to \\infty} \\left(\\sqrt{x^2 + x} - x\\right)$ (rationalize — decimal).",
+    "a": "0.5",
+    "d": "hard"
+   },
+   {
+    "q": "Evaluate $\\lim_{x\\to 0} \\dfrac{\\sin(4x)}{x}$.",
+    "a": "4",
+    "d": "hard"
+   },
+   {
+    "q": "A jump discontinuity: $f(x) = \\lfloor x \\rfloor$ at $x = 2$. $\\lim_{x\\to 2^-} f(x) = ?$",
+    "a": "1",
+    "d": "hard"
+   }
+  ]
+ }
+];
+  </script>
+</body>
+</html>

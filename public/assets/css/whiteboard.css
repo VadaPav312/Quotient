@@ -1,0 +1,89 @@
+.wb { position: relative; background: var(--bg); }
+.wb-stage { position: relative; flex: 1; min-width: 0; overflow: hidden; touch-action: none; }
+#board { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
+.wb-stage[data-tool="hand"] #board, .wb-stage.panning #board { cursor: grab; }
+.wb-stage.grabbing #board { cursor: grabbing; }
+.wb-stage[data-tool="eraser"] #board { cursor: cell; }
+.wb-marks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.wb-marks rect { fill: none; stroke-width: 2; rx: 8; }
+.wb-marks .m-error { stroke: var(--bad); fill: rgba(220, 38, 38, .06); }
+.wb-marks .m-warning { stroke: var(--warn); fill: rgba(217, 119, 6, .06); stroke-dasharray: 6 5; }
+.wb-marks .m-ok { stroke: var(--good); opacity: .0; }
+.wb-marks .m-active { stroke-width: 3; }
+.wb-marks text { font: 600 12px var(--font); }
+.wb-marks .tag { fill: var(--bad); }
+.wb-marks .tag.warning { fill: var(--warn); }
+
+.floating { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-pop); border-radius: 14px; }
+.wb-tools { position: absolute; left: 16px; top: 50%; translate: 0 -50%; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; z-index: 4; }
+.wb-tools > button { width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: var(--ink-2); display: grid; place-items: center; cursor: pointer; transition: background .15s, color .15s; }
+.wb-tools > button svg { width: 19px; height: 19px; }
+.wb-tools > button:hover { background: var(--sunken); color: var(--ink); }
+.wb-tools > button.on { background: var(--ink); color: var(--bg); }
+.wb-sep { width: 24px; height: 1px; background: var(--line); margin: 4px 0; }
+.wb-colors, .wb-sizes { display: flex; flex-direction: column; gap: 6px; padding: 2px 0; align-items: center; }
+.wb-colors button { width: 22px; height: 22px; border-radius: 50%; border: 0; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); transition: transform .15s var(--ease); }
+.wb-colors button.on { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
+.wb-sizes button { width: 30px; height: 26px; border: 0; background: transparent; border-radius: 7px; display: grid; place-items: center; cursor: pointer; }
+.wb-sizes button i { display: block; border-radius: 50%; background: var(--ink-2); }
+.wb-sizes button.on { background: var(--sunken); }
+.wb-sizes button.on i { background: var(--ink); }
+
+.wb-problem { position: absolute; top: 16px; left: 50%; translate: -50% 0; width: min(640px, calc(100% - 340px)); padding: 10px 14px 12px; z-index: 4; }
+.wb-problem-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2px; }
+.wb-problem-row .btn { height: 26px; padding: 0 8px; }
+.wb-problem-view { font-size: 16px; min-height: 24px; }
+.wb-problem-view:empty::before { content: 'No problem set — the AI will read it from your work.'; color: var(--ink-4); font-size: 14px; }
+.wb-problem .textarea { margin-top: 6px; font-size: 14px; min-height: 0; }
+
+.wb-bottom { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; z-index: 4; pointer-events: none; }
+.wb-group { pointer-events: auto; display: flex; align-items: center; gap: 2px; padding: 4px; }
+.wb-group .btn-sm { height: 32px; }
+.wb-group .btn.on { background: var(--sunken); color: var(--ink); }
+.wb-sep-h { width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
+.page-btn { min-width: 32px; }
+.page-btn.on { background: var(--ink) !important; color: var(--bg) !important; }
+.wb-check { position: absolute; right: 20px; top: 16px; z-index: 5; box-shadow: var(--shadow-pop); }
+.wb-check .loader { border-color: rgba(255,255,255,.35); border-top-color: #fff; }
+
+.wb-panel { width: 380px; flex: none; border-left: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; }
+.wb-panel-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+.wb-panel-head h2 { font-size: 17px; }
+.wb-panel-body { flex: 1; padding: 18px; }
+.verdict { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 12px; margin-bottom: 16px; }
+.verdict .v-icon { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; color: #fff; }
+.verdict .v-icon svg { width: 18px; height: 18px; stroke-width: 2.4; }
+.verdict h3 { font-size: 16px; margin-bottom: 2px; }
+.verdict p { font-size: 14px; color: var(--ink-2); }
+.verdict.correct { background: var(--good-soft); } .verdict.correct .v-icon { background: var(--good); }
+.verdict.mistakes { background: var(--bad-soft); } .verdict.mistakes .v-icon { background: var(--bad); }
+.verdict.incomplete, .verdict.unreadable { background: var(--warn-soft); } .verdict.incomplete .v-icon, .verdict.unreadable .v-icon { background: var(--warn); }
+.wb-lines { display: flex; flex-direction: column; gap: 8px; }
+.wb-line { border: 1px solid var(--line); border-radius: 11px; padding: 10px 12px; cursor: pointer; transition: border-color .15s, background .15s; position: relative; }
+.wb-line:hover, .wb-line.active { border-color: var(--ink-3); }
+.wb-line .l-top { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+.wb-line .dot { width: 8px; height: 8px; border-radius: 50%; }
+.wb-line.ok .dot { background: var(--good); } .wb-line.error .dot { background: var(--bad); } .wb-line.warning .dot { background: var(--warn); }
+.wb-line.ok .l-top { color: var(--good); } .wb-line.error .l-top { color: var(--bad); } .wb-line.warning .l-top { color: var(--warn); }
+.wb-line .l-work { font-size: 15px; margin-bottom: 2px; }
+.wb-line .l-comment { font-size: 13.5px; color: var(--ink-2); }
+.wb-line.error { background: color-mix(in srgb, var(--bad-soft) 45%, transparent); }
+.answer-box { margin-top: 16px; padding: 12px 14px; border-radius: 11px; background: var(--sunken); font-size: 14.5px; }
+.scan-line { position: absolute; left: 0; right: 0; height: 120px; pointer-events: none; z-index: 3; background: linear-gradient(to bottom, transparent, rgba(44, 70, 245, .10) 85%, rgba(44, 70, 245, .55) 100%); border-bottom: 2px solid var(--accent); }
+
+@media (max-width: 900px) {
+  .wb-panel { position: absolute; inset: auto 0 0 0; width: 100%; height: 62%; border-left: 0; border-top: 1px solid var(--line); z-index: 10; box-shadow: var(--shadow-pop); }
+  .wb-problem { width: calc(100% - 32px); top: 70px; }
+  .wb-check { top: 12px; right: 12px; }
+  .wb-tools { top: auto; bottom: 74px; translate: none; flex-direction: row; left: 50%; translate: -50% 0; max-width: calc(100% - 24px); overflow-x: auto; }
+  .wb-tools .wb-sep { width: 1px; height: 24px; margin: 0 4px; }
+  .wb-colors, .wb-sizes { flex-direction: row; }
+  .wb-tools > button { width: 36px; height: 36px; }
+}
+@media (max-width: 900px) {
+  .wb-tools { left: 12px; right: 12px; translate: none; max-width: none; justify-content: flex-start; scrollbar-width: none; }
+  .wb-tools::-webkit-scrollbar { display: none; }
+  .wb-tools > * { flex: none; }
+  .wb-bottom { left: 12px; right: 12px; bottom: 12px; }
+  .wb-bottom .wb-group:last-child { display: none; }
+}

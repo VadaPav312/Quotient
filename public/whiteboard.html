@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Whiteboard · Quotient</title>
+  <meta name="description" content="Work problems out by hand, then let the AI check every line for mistakes.">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <link rel="stylesheet" href="/assets/css/whiteboard.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js"></script>
+  <script type="module" src="/assets/js/pages/whiteboard.js"></script>
+</head>
+<body>
+<main class="app-shell wb">
+  <section class="wb-stage" id="stage">
+    <canvas id="board"></canvas>
+    <svg class="wb-marks" id="marks"></svg>
+
+    <div class="wb-problem floating" id="problem-card">
+      <div class="wb-problem-row">
+        <span class="eyebrow">Problem</span>
+        <button class="btn btn-ghost btn-sm" id="problem-edit">Edit</button>
+      </div>
+      <div class="wb-problem-view rich" id="problem-view"></div>
+      <textarea class="textarea" id="problem-input" rows="2" placeholder="Optional: type the problem (use $...$ for math), or leave empty and the AI will read it from the board." hidden></textarea>
+    </div>
+
+    <div class="wb-tools floating" id="tools" role="toolbar" aria-label="Drawing tools">
+      <button data-tool="pen" class="on" title="Pen (P)"></button>
+      <button data-tool="marker" title="Highlighter (H)"></button>
+      <button data-tool="eraser" title="Eraser (E)"></button>
+      <button data-tool="line" title="Line (L)"></button>
+      <button data-tool="rect" title="Rectangle (R)"></button>
+      <button data-tool="circle" title="Ellipse (O)"></button>
+      <button data-tool="hand" title="Pan (Space)"></button>
+      <span class="wb-sep"></span>
+      <div class="wb-colors" id="colors"></div>
+      <span class="wb-sep"></span>
+      <div class="wb-sizes" id="sizes"></div>
+    </div>
+
+    <div class="wb-bottom">
+      <div class="wb-group floating">
+        <button class="btn btn-ghost btn-icon btn-sm" id="undo" title="Undo (⌘Z)"></button>
+        <button class="btn btn-ghost btn-icon btn-sm" id="redo" title="Redo (⇧⌘Z)"></button>
+        <span class="wb-sep-h"></span>
+        <button class="btn btn-ghost btn-icon btn-sm" id="grid" title="Toggle grid"></button>
+        <button class="btn btn-ghost btn-icon btn-sm" id="clear" title="Clear page"></button>
+        <button class="btn btn-ghost btn-icon btn-sm" id="save" title="Download PNG"></button>
+      </div>
+      <div class="wb-group floating" id="pages"></div>
+      <div class="wb-group floating">
+        <button class="btn btn-ghost btn-sm" id="zoom-out" aria-label="Zoom out">−</button>
+        <button class="btn btn-ghost btn-sm mono" id="zoom-reset" style="min-width:58px">100%</button>
+        <button class="btn btn-ghost btn-sm" id="zoom-in" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+
+    <button class="btn btn-accent btn-lg wb-check" id="check"></button>
+  </section>
+
+  <aside class="wb-panel" id="panel" hidden>
+    <div class="wb-panel-head">
+      <h2>Work check</h2>
+      <button class="btn btn-ghost btn-icon btn-sm" id="panel-close" aria-label="Close"></button>
+    </div>
+    <div class="wb-panel-body scroll-y" id="panel-body"></div>
+  </aside>
+</main>
+</body>
+</html>

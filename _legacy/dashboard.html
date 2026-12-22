@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MathAssist | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="profile.js"></script>
+  <script src="curriculum.js"></script>
+  <script src="math-format.js" defer></script>
+  <style>
+    :root {
+      --bg: #0f172a; --bg-2: #0b1223; --card: #111a32; --accent: #2dd4bf; --accent-2: #f59e0b; --accent-3: #8b5cf6;
+      --success: #34d399; --danger: #f87171; --gold: #fbbf24;
+      --text: #e2e8f0; --muted: #94a3b8;
+      --border: rgba(255,255,255,.08); --border-2: rgba(255,255,255,.14);
+      --shadow: 0 20px 60px rgba(0,0,0,.45); --nav-bg: rgba(15,23,42,.75);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text); min-height: 100vh; overflow-x: hidden;
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(45,212,191,.13), transparent 34%),
+        radial-gradient(circle at 84% 8%, rgba(245,158,11,.10), transparent 32%),
+        radial-gradient(circle at 50% 96%, rgba(139,92,246,.10), transparent 40%),
+        linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 100%);
+    }
+    a { color: inherit; text-decoration: none; }
+    main { max-width: 1200px; margin: 0 auto; padding: 1.4rem 5vw 6rem; position: relative; z-index: 2; }
+
+    /* Greeting */
+    .greet {
+      display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1.1fr); gap: 22px;
+      padding: 26px 28px; margin-bottom: 20px; border-radius: 24px;
+      background: linear-gradient(135deg, rgba(17,26,50,.9), rgba(11,18,35,.85));
+      border: 1px solid var(--border-2); box-shadow: var(--shadow); position: relative; overflow: hidden;
+    }
+    .greet::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-3), var(--accent-2)); }
+    .greet h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.6rem,3vw,2.2rem); letter-spacing: -.01em;
+      background: linear-gradient(120deg, #fff, #94a3b8 80%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+    .greet h1 .grad { background: linear-gradient(120deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .greet p { color: var(--muted); margin-top: 8px; }
+    .level-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px; font-weight: 700; font-size: .8rem; margin-top: 12px;
+      background: linear-gradient(135deg, rgba(245,158,11,.18), rgba(139,92,246,.12)); border: 1px solid rgba(245,158,11,.3); color: var(--accent-2); }
+    .level-pill svg { width: 14px; height: 14px; }
+    .greet-r { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+    .xp-meta { font-size: .78rem; color: var(--muted); display: flex; gap: 8px; align-items: baseline; }
+    .xp-meta b { color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+    .xp-bar { height: 11px; border-radius: 999px; background: rgba(255,255,255,.07); overflow: hidden; border: 1px solid var(--border); }
+    .xp-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); box-shadow: 0 0 14px rgba(45,212,191,.45); transition: width .9s cubic-bezier(.16,1,.3,1); }
+    .greet-actions { display: flex; gap: 8px; margin-top: 6px; }
+    .greet-actions button { padding: 8px 14px; border-radius: 10px; font-family: inherit; font-weight: 700; font-size: .78rem; cursor: pointer; }
+    .gbtn { background: linear-gradient(135deg, var(--accent), #14b8a6); border: none; color: #04121b; }
+    .gbtn.ghost { background: rgba(255,255,255,.04); border: 1px solid var(--border); color: var(--muted); }
+
+    /* Tiles */
+    .tiles { display: grid; gap: 14px; margin-bottom: 20px; grid-template-columns: repeat(4, minmax(0,1fr)); }
+    .tile { padding: 18px; border-radius: 18px; background: linear-gradient(135deg, rgba(17,26,50,.7), rgba(11,18,35,.55)); border: 1px solid var(--border); position: relative; transition: transform .25s ease, border-color .25s ease; }
+    .tile:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .tile .lbl { font-size: .68rem; letter-spacing: 1.5px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .tile .num { font-family: 'Space Grotesk', sans-serif; font-size: 1.85rem; font-weight: 700; margin-top: 6px; }
+    .tile .num .accent { color: var(--accent); } .tile .num .warn { color: var(--accent-2); } .tile .num .gold { color: var(--gold); }
+    .tile .sub { color: var(--muted); font-size: .8rem; margin-top: 6px; }
+    .tile .ico { position: absolute; right: 14px; top: 14px; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: rgba(255,255,255,.04); border: 1px solid var(--border); color: var(--accent); }
+    .tile .ico svg { width: 16px; height: 16px; }
+
+    .row { display: grid; gap: 20px; margin-bottom: 20px; grid-template-columns: minmax(0,2fr) minmax(0,1fr); }
+    .panel { padding: 22px 24px; border-radius: 22px; background: linear-gradient(155deg, rgba(17,26,50,.85), rgba(11,18,35,.6)); border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .panel h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; margin-bottom: 14px; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .panel h3 .pill { font-size: .68rem; padding: 3px 9px; border-radius: 999px; background: rgba(45,212,191,.1); color: var(--accent); font-weight: 700; letter-spacing: 1px; border: 1px solid rgba(45,212,191,.25); }
+
+    /* Continue learning */
+    .resume { display: flex; flex-direction: column; gap: 12px; }
+    .resume-card { display: flex; align-items: center; gap: 14px; padding: 15px 16px; border-radius: 16px; border: 1px solid var(--border); background: rgba(255,255,255,.03); transition: all .2s ease; }
+    .resume-card:hover { border-color: var(--rc, var(--accent)); transform: translateX(3px); background: color-mix(in srgb, var(--rc, var(--accent)) 7%, transparent); }
+    .resume-badge { width: 46px; height: 46px; border-radius: 13px; flex-shrink: 0; display: grid; place-items: center; font-family: 'Space Grotesk', sans-serif; font-weight: 800; color: #04121b; background: linear-gradient(135deg, var(--rc, var(--accent)), rgba(255,255,255,.1)); }
+    .resume-info { flex: 1; min-width: 0; }
+    .resume-info .t { font-weight: 700; color: #fff; font-size: .96rem; }
+    .resume-info .d { color: var(--muted); font-size: .8rem; margin-top: 2px; }
+    .resume-info .mini { height: 6px; border-radius: 999px; background: rgba(255,255,255,.06); overflow: hidden; margin-top: 8px; }
+    .resume-info .mini i { display: block; height: 100%; background: linear-gradient(90deg, var(--rc, var(--accent)), var(--accent-2)); width: 0; transition: width .8s ease; }
+    .resume-card .go { color: var(--rc, var(--accent)); font-weight: 800; flex-shrink: 0; }
+
+    /* Heatmap */
+    .heat { display: grid; grid-template-columns: repeat(15, 1fr); gap: 4px; }
+    .heat span { aspect-ratio: 1/1; border-radius: 4px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.03); transition: transform .2s ease; }
+    .heat span:hover { transform: scale(1.18); }
+    .heat span[data-l="1"] { background: rgba(45,212,191,.20); }
+    .heat span[data-l="2"] { background: rgba(45,212,191,.38); }
+    .heat span[data-l="3"] { background: rgba(45,212,191,.58); }
+    .heat span[data-l="4"] { background: rgba(45,212,191,.88); box-shadow: 0 0 8px rgba(45,212,191,.4); }
+    .legend { display: flex; gap: 6px; align-items: center; font-size: .72rem; color: var(--muted); margin-top: 10px; justify-content: flex-end; }
+    .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+    /* Ring */
+    .ring-wrap { display: flex; gap: 18px; align-items: center; padding: 8px 0; }
+    .ring { width: 100px; height: 100px; flex-shrink: 0; }
+    .ring circle.bg { fill: none; stroke: rgba(255,255,255,.06); stroke-width: 11; }
+    .ring circle.fg { fill: none; stroke-width: 11; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dasharray .9s cubic-bezier(.16,1,.3,1); stroke: url(#ringGrad); }
+    .ring text { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; fill: #fff; }
+    .ring-info .t { font-weight: 700; color: #fff; font-size: 1.05rem; margin-bottom: 4px; }
+    .ring-info .d { color: var(--muted); font-size: .85rem; line-height: 1.5; }
+
+    /* Actions / quick tools */
+    .actions { display: grid; gap: 12px; }
+    .action { padding: 15px 16px; border-radius: 14px; background: rgba(255,255,255,.03); border: 1px solid var(--border); display: flex; align-items: center; gap: 14px; transition: all .2s ease; }
+    .action:hover { background: rgba(45,212,191,.06); border-color: var(--accent); transform: translateX(3px); }
+    .action .ico { width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0; background: linear-gradient(135deg, var(--accent), #14b8a6); display: grid; place-items: center; color: #04121b; }
+    .action .ico svg { width: 20px; height: 20px; }
+    .action.warn .ico { background: linear-gradient(135deg, var(--accent-2), #d97706); }
+    .action.purple .ico { background: linear-gradient(135deg, var(--accent-3), #7c3aed); }
+    .action .info { flex: 1; } .action .info .t { font-weight: 700; color: #fff; font-size: .95rem; margin-bottom: 2px; } .action .info .d { color: var(--muted); font-size: .82rem; }
+    .action .arrow { color: var(--muted); } .action:hover .arrow { color: var(--accent); }
+
+    /* Mastery / achievements / sessions */
+    .mastery-list { display: flex; flex-direction: column; gap: 10px; }
+    .mast { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,.02); }
+    .mast .head { display: flex; justify-content: space-between; font-size: .85rem; margin-bottom: 6px; gap: 10px; }
+    .mast .head span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mast .head b { font-family: 'JetBrains Mono', monospace; color: var(--accent); flex-shrink: 0; }
+    .mast .bar { height: 6px; background: rgba(255,255,255,.05); border-radius: 999px; overflow: hidden; }
+    .mast .fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .8s ease; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { padding: 9px 14px; border-radius: 999px; font-size: .82rem; background: linear-gradient(135deg, rgba(245,158,11,.1), rgba(139,92,246,.05)); border: 1px solid rgba(245,158,11,.25); display: inline-flex; align-items: center; gap: 6px; color: #fff; }
+    .chip.muted { background: rgba(255,255,255,.02); border-color: var(--border); color: var(--muted); }
+    .chip .em { font-size: 1rem; }
+    .sess { padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .sess .meta b { color: #fff; font-size: .92rem; } .sess .meta span { display: block; color: var(--muted); font-size: .73rem; margin-top: 2px; }
+    .sess .score { font-family: 'JetBrains Mono', monospace; padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: .8rem; background: rgba(45,212,191,.1); color: var(--accent); }
+    .empty { padding: 24px 16px; text-align: center; border-radius: 14px; border: 1px dashed var(--border); color: var(--muted); font-size: .9rem; }
+
+    @media (max-width: 950px) { .tiles { grid-template-columns: repeat(2, minmax(0,1fr)); } .row { grid-template-columns: 1fr; } .greet { grid-template-columns: 1fr; } }
+    @media (max-width: 540px) { .heat { grid-template-columns: repeat(10, 1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="greet">
+      <div>
+        <h1>Welcome back, <span class="grad" id="greetName">friend</span>.</h1>
+        <p id="greetLine">Here's where you left off — and a few next steps.</p>
+        <div class="level-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15 8.5 22 9 17 13.5 18.5 21 12 17.5 5.5 21 7 13.5 2 9 9 8.5 12 2"/></svg>
+          <span>Level <b id="lvlNum">1</b> · <span id="lvlTitle">Foundations</span></span>
+        </div>
+      </div>
+      <div class="greet-r">
+        <div class="xp-meta"><span>XP</span><b id="xpCur">0</b><span>/</span><b id="xpNext">120</b></div>
+        <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+        <div class="xp-meta">Need <b id="xpToGo">120</b> XP for Level <b id="nextLvl">2</b></div>
+        <div class="greet-actions">
+          <button class="gbtn" id="tourBtn">Take a tour</button>
+          <button class="gbtn ghost" id="signOutBtn">Sign Out</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tiles">
+      <div class="tile">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div class="lbl">Streak</div>
+        <div class="num"><span class="warn" id="streakNum">0</span> 🔥</div>
+        <div class="sub">Best: <span id="bestStreak">0</span> days</div>
+      </div>
+      <div class="tile">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="lbl">Accuracy</div>
+        <div class="num"><span class="accent" id="accNum">—</span></div>
+        <div class="sub"><span id="probSolved">0</span> problems solved</div>
+      </div>
+      <div class="tile">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <div class="lbl">Units mastered</div>
+        <div class="num"><span class="gold" id="unitsDone">0</span> <span style="font-size:1rem;color:var(--muted)">/ <span id="unitsTotal">36</span></span></div>
+        <div class="sub"><span id="starsTotal">0</span> ⭐ earned</div>
+      </div>
+      <div class="tile">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div class="lbl">Practice Time</div>
+        <div class="num"><span id="ptime">0:00</span></div>
+        <div class="sub">Lifetime</div>
+      </div>
+    </section>
+
+    <div class="row">
+      <div class="panel">
+        <h3>Continue learning <span class="pill">RESUME</span></h3>
+        <div class="resume" id="resume"></div>
+      </div>
+      <div class="panel">
+        <h3>Daily goal <span class="pill">TODAY</span></h3>
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 100 100">
+            <defs><linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#2dd4bf"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs>
+            <circle class="bg" cx="50" cy="50" r="40"/>
+            <circle class="fg" id="ringFg" cx="50" cy="50" r="40"/>
+            <text x="50" y="55" text-anchor="middle" id="ringPct">0%</text>
+          </svg>
+          <div class="ring-info">
+            <div class="t" id="ringT">0 / 15 minutes</div>
+            <div class="d" id="ringD">Keep learning to make progress.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="panel">
+        <h3>Activity (last 90 days) <span class="pill">HEATMAP</span></h3>
+        <div class="heat" id="heat"></div>
+        <div class="legend">Less
+          <i style="background:rgba(255,255,255,.04)"></i>
+          <i style="background:rgba(45,212,191,.20)"></i>
+          <i style="background:rgba(45,212,191,.38)"></i>
+          <i style="background:rgba(45,212,191,.58)"></i>
+          <i style="background:rgba(45,212,191,.88);box-shadow:0 0 8px rgba(45,212,191,.4)"></i>
+        More</div>
+      </div>
+      <div class="panel">
+        <h3>Quick tools</h3>
+        <div class="actions">
+          <a class="action" href="learn.html"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><div class="info"><div class="t">Learn</div><div class="d">Step-by-step lessons & XP.</div></div><span class="arrow">→</span></a>
+          <a class="action warn" href="challenge.html"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15 8.5 22 9 17 13.5 18.5 21 12 17.5 5.5 21 7 13.5 2 9 9 8.5 12 2"/></svg></div><div class="info"><div class="t">Daily Challenge</div><div class="d">A single tough problem, every day.</div></div><span class="arrow">→</span></a>
+          <a class="action" href="tests.html"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div class="info"><div class="t">Practice Tests</div><div class="d">Full-length exams for every unit.</div></div><span class="arrow">→</span></a>
+          <a class="action" href="library.html"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><div class="info"><div class="t">Resource Library</div><div class="d">Concept guides + formulas.</div></div><span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="panel">
+        <h3>Topic mastery</h3>
+        <div id="masteryList" class="mastery-list"></div>
+      </div>
+      <div class="panel">
+        <h3>Achievements</h3>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="panel">
+        <h3>Recent practice sessions</h3>
+        <div id="sessionsBox"></div>
+      </div>
+      <div class="panel">
+        <h3>Tip of the day</h3>
+        <div id="tipBox" style="font-size:.96rem;line-height:1.65;color:#cbd5e1;padding:14px 16px;border-radius:12px;background:rgba(45,212,191,.05);border:1px solid rgba(45,212,191,.18);"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    if (!window.MA || !window.MA.auth.isAuthenticated()) { location.href = 'login.html'; }
+
+    var u = window.MA.user, p = u.profile, MAp = window.MA.profile, C = window.MA_CURRICULUM;
+    var today = window.MA.todayStr();
+
+    // Greeting
+    document.getElementById('greetName').textContent = p.displayName || 'friend';
+    var hour = new Date().getHours();
+    document.getElementById('greetLine').textContent =
+      hour < 5 ? 'Burning the midnight oil — go you.' :
+      hour < 12 ? "Good morning. A great time for a lesson." :
+      hour < 18 ? 'Good afternoon. Slot in a quick set?' : 'Good evening. Wind down with a short lesson.';
+    document.getElementById('lvlNum').textContent = p.level || 1;
+    var titles = ['Foundations','Building','Stretching','Advanced','Expert','Mastery'];
+    document.getElementById('lvlTitle').textContent = titles[Math.min(titles.length - 1, (p.level || 1) - 1)];
+
+    // XP bar
+    var lvl = p.level || 1;
+    var curBase = Math.ceil(30 * Math.pow(lvl, 2));
+    var nextBase = Math.ceil(30 * Math.pow(lvl + 1, 2));
+    var cur = p.xp || 0;
+    document.getElementById('xpCur').textContent = cur;
+    document.getElementById('xpNext').textContent = nextBase;
+    document.getElementById('xpToGo').textContent = Math.max(0, nextBase - cur);
+    document.getElementById('nextLvl').textContent = lvl + 1;
+    var xpPct = Math.max(0, Math.min(100, ((cur - curBase) / (nextBase - curBase)) * 100));
+    requestAnimationFrame(function () { document.getElementById('xpFill').style.width = xpPct + '%'; });
+
+    // Tiles
+    document.getElementById('streakNum').textContent = p.streak || 0;
+    document.getElementById('bestStreak').textContent = p.bestStreak || 0;
+    document.getElementById('accNum').textContent = MAp.accuracy() + '%';
+    document.getElementById('probSolved').textContent = p.problemsSolved || 0;
+    document.getElementById('ptime').textContent = window.MA.format.time(p.timeSpent || 0);
+    var totalUnits = C ? C.totalUnits() : 36, unitsDone = 0, starsTotal = 0;
+    if (p.learn) Object.keys(p.learn).forEach(function (k) { if (p.learn[k].completed) unitsDone++; starsTotal += (p.learn[k].stars || 0); });
+    document.getElementById('unitsDone').textContent = unitsDone;
+    document.getElementById('unitsTotal').textContent = totalUnits;
+    document.getElementById('starsTotal').textContent = starsTotal;
+
+    // Continue learning — next unit per course
+    var resume = document.getElementById('resume');
+    if (C) {
+      var cards = C.courses.map(function (course) {
+        var prog = MAp.courseProgress(course.id, course.units.length);
+        var next = null, prevDone = true;
+        for (var i = 0; i < course.units.length; i++) {
+          var up = MAp.getUnit(course.id, course.units[i].id);
+          var unlocked = (i === 0) || prevDone;
+          if (unlocked && !up.completed) { next = course.units[i]; break; }
+          prevDone = up.completed;
+        }
+        var done = !next;
+        var unit = next || course.units[course.units.length - 1];
+        return '<a class="resume-card" style="--rc:' + course.color + '" href="lesson.html?course=' + course.id + '&unit=' + unit.id + '">' +
+          '<div class="resume-badge">' + course.short + '</div>' +
+          '<div class="resume-info">' +
+            '<div class="t">' + (done ? course.name + ' — complete! 🎉' : 'Unit ' + unit.id + ': ' + escapeHtml(unit.name)) + '</div>' +
+            '<div class="d">' + course.name + ' · ' + prog.done + '/' + prog.total + ' units · ' + prog.stars + ' ⭐</div>' +
+            '<div class="mini"><i data-w="' + prog.pct + '"></i></div>' +
+          '</div>' +
+          '<span class="go">' + (done ? 'Review' : 'Resume →') + '</span></a>';
+      });
+      resume.innerHTML = cards.join('');
+      requestAnimationFrame(function () { resume.querySelectorAll('.mini i').forEach(function (el) { el.style.width = el.dataset.w + '%'; }); });
+    } else {
+      resume.innerHTML = '<div class="empty">Curriculum unavailable.</div>';
+    }
+
+    // Daily goal ring
+    var todayMin = (p.activityDays && p.activityDays[today]) || 0;
+    var goalMin = (p.goals && p.goals.daily) || 15;
+    var ringPct = Math.min(100, Math.round((todayMin / goalMin) * 100));
+    var circ = 2 * Math.PI * 40, ringFg = document.getElementById('ringFg');
+    ringFg.setAttribute('stroke-dasharray', '0 ' + circ);
+    requestAnimationFrame(function () { ringFg.setAttribute('stroke-dasharray', (ringPct / 100 * circ) + ' ' + circ); });
+    document.getElementById('ringPct').textContent = ringPct + '%';
+    document.getElementById('ringT').textContent = todayMin + ' / ' + goalMin + ' minutes';
+    document.getElementById('ringD').textContent = ringPct >= 100 ? "You hit today's goal — keep it going." : (goalMin - todayMin) + ' min to go. A lesson or two does it.';
+
+    // Heatmap
+    var heat = document.getElementById('heat');
+    MAp.last90Days().forEach(function (d) {
+      var m = d.minutes, l = m <= 0 ? 0 : m < 5 ? 1 : m < 15 ? 2 : m < 30 ? 3 : 4;
+      var sp = document.createElement('span'); sp.dataset.l = String(l); sp.title = d.date + ': ' + m + ' min'; heat.appendChild(sp);
+    });
+
+    // Topic mastery
+    var mastery = document.getElementById('masteryList');
+    var tmKeys = Object.keys(p.topicMastery || {});
+    if (!tmKeys.length) {
+      mastery.innerHTML = '<div class="empty">Finish a lesson or practice set to build your mastery map.</div>';
+    } else {
+      tmKeys.sort(function (a, b) { return p.topicMastery[b].solved - p.topicMastery[a].solved; }).slice(0, 8).forEach(function (k) {
+        var t = p.topicMastery[k], acc = Math.round((t.correct / Math.max(1, t.solved)) * 100);
+        var div = document.createElement('div'); div.className = 'mast';
+        div.innerHTML = '<div class="head"><span>' + escapeHtml(k) + '</span><b>' + acc + '% · ' + t.solved + '</b></div><div class="bar"><div class="fill"></div></div>';
+        mastery.appendChild(div);
+        requestAnimationFrame(function () { div.querySelector('.fill').style.width = acc + '%'; });
+      });
+    }
+
+    // Achievements
+    var chips = document.getElementById('chips');
+    var all = [
+      { key: 'first', label: 'First Step', em: '👣', test: function () { return p.problemsSolved >= 1; } },
+      { key: 'lesson1', label: 'First Lesson', em: '📘', test: function () { return unitsDone >= 1; } },
+      { key: 'streak3', label: '3-day streak', em: '🔥', test: function () { return (p.bestStreak || 0) >= 3; } },
+      { key: 'streak7', label: 'Week Warrior', em: '🌟', test: function () { return (p.bestStreak || 0) >= 7; } },
+      { key: 'units5', label: '5 Units Mastered', em: '🎯', test: function () { return unitsDone >= 5; } },
+      { key: 'course1', label: 'Course Crusher', em: '🏆', test: function () { return C && C.courses.some(function (c) { return MAp.courseProgress(c.id, c.units.length).pct === 100; }); } },
+      { key: 'lvl5', label: 'Level 5', em: '⭐', test: function () { return (p.level || 1) >= 5; } },
+      { key: 'stars30', label: 'Star Collector', em: '✨', test: function () { return starsTotal >= 30; } }
+    ];
+    var earned = all.filter(function (a) { return a.test(); });
+    chips.innerHTML = earned.length ? earned.map(function (a) { return '<span class="chip"><span class="em">' + a.em + '</span>' + a.label + '</span>'; }).join('')
+      : '<span class="chip muted">Finish your first lesson to earn a badge.</span>';
+    earned.forEach(function (a) { MAp.addAchievement(a.key, a.label, '', a.em); });
+
+    // Sessions
+    var sessions = JSON.parse(localStorage.getItem(window.MA.legacyKey) || '[]');
+    var box = document.getElementById('sessionsBox');
+    box.innerHTML = !sessions.length ? '<div class="empty">No saved practice sessions yet.</div>' :
+      sessions.slice(0, 6).map(function (s) {
+        var correct = Object.values(s.results || {}).filter(function (r) { return r.status === 'ok'; }).length;
+        var date = new Date(s.createdAt).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        return '<div class="sess"><div class="meta"><b>' + escapeHtml(s.topic) + '</b><span>' + s.difficulty + ' · ' + date + '</span></div><span class="score">' + correct + '/' + s.problems.length + '</span></div>';
+      }).join('');
+
+    // Tip of the day
+    var tips = [
+      'Try restating a word problem in your own words before reaching for variables.',
+      'Always sanity-check your answer by plugging it back in.',
+      'When solving an equation, do the same thing to both sides — then ask: what cancels?',
+      'Drawing a picture solves half of geometry problems before you write anything.',
+      'Factor first, then expand. Cleaner working = fewer errors.',
+      'A short daily lesson beats a once-a-week cram every time.',
+      'Stuck? Try a small concrete number for the variable to spot the pattern.'
+    ];
+    document.getElementById('tipBox').textContent = tips[Math.abs([].reduce.call(today, function (a, c) { return a + c.charCodeAt(0); }, 0)) % tips.length];
+
+    // Buttons
+    document.getElementById('signOutBtn').addEventListener('click', function () { if (confirm('Sign out of MathAssist?')) { window.MA.auth.signOut(); location.href = 'login.html'; } });
+    document.getElementById('tourBtn').addEventListener('click', runTour);
+    function runTour() {
+      window.MA.tour([
+        { title: 'Your dashboard', body: 'Streaks, accuracy, units mastered, and time — all update automatically.' },
+        { title: 'Continue learning', body: 'Jump straight back into the next unlocked unit in each course.' },
+        { title: 'Daily goal ring', body: 'Fill the ring each day to protect your streak.' },
+        { title: 'Quick tools', body: 'Learn, Daily Challenge, Practice Tests, and the Library are one click away.' }
+      ]);
+    }
+    if (!p.toursSeen || !p.toursSeen.dashboard) {
+      setTimeout(function () { window.MA.tour([
+        { title: 'Welcome to your dashboard', body: 'A 20-second tour.' },
+        { title: 'Tiles tell the story', body: 'Streak, accuracy, units mastered, and time.' },
+        { title: 'Continue learning', body: 'Pick up the next unit in any course instantly.' }
+      ], function () { p.toursSeen = p.toursSeen || {}; p.toursSeen.dashboard = true; window.MA.persistUser(); }); }, 600);
+    }
+
+    MAp.pingActive(0);
+    function escapeHtml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  </script>
+</body>
+</html>

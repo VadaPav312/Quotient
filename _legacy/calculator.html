@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MathAssist | Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="profile.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a; --card: #111a32; --accent: #2dd4bf; --accent-2: #f59e0b; --accent-3: #8b5cf6;
+      --success: #34d399; --danger: #f87171; --text: #e2e8f0; --muted: #94a3b8;
+      --border: rgba(255,255,255,.08); --border-2: rgba(255,255,255,.14);
+      --shadow: 0 20px 60px rgba(0,0,0,.45); --nav-bg: rgba(15,23,42,.75);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text);
+      min-height: 100vh; overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(45,212,191,.12), transparent 35%),
+        radial-gradient(circle at 80% 90%, rgba(139,92,246,.10), transparent 40%),
+        linear-gradient(180deg, #0b1223 0%, #0f172a 100%);
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(20px); background: var(--nav-bg);
+      border-bottom: 1px solid rgba(255,255,255,.05);
+      padding: 14px 6vw; display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { display: flex; gap: 10px; align-items: center; }
+    .logo-icon { width: 28px; height: 28px; border-radius: 6px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 20px rgba(45,212,191,.3); }
+    .logo-text { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.3rem;
+      background: linear-gradient(to right, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; }
+    nav a { padding: 10px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03); font-weight: 600; font-size: .82rem; color: var(--text); transition: all .2s ease; }
+    nav a.active, nav a:hover { border-color: var(--accent); color: var(--accent); }
+
+    main { max-width: 1240px; margin: 0 auto; padding: 1.6rem 6vw 5rem; }
+
+    .hero { text-align: center; padding: 1.5rem 0 2rem; }
+    .hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2rem, 4vw, 2.6rem);
+      background: linear-gradient(120deg, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--muted); margin-top: 8px; }
+
+    .layout {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 22px;
+    }
+
+    .panel {
+      background: linear-gradient(155deg, rgba(17,26,50,.9), rgba(11,18,35,.7));
+      border: 1px solid var(--border); border-radius: 22px; padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .panel h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; color: #fff; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .pill { font-size: .68rem; padding: 3px 9px; border-radius: 999px; background: rgba(45,212,191,.1); color: var(--accent); font-weight: 700; letter-spacing: 1px; border: 1px solid rgba(45,212,191,.25); }
+
+    /* Calculator */
+    .display {
+      background: rgba(0,0,0,.45); border-radius: 14px; padding: 14px 16px;
+      min-height: 110px; display: flex; flex-direction: column; justify-content: flex-end;
+      border: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .display .expr {
+      font-family: 'JetBrains Mono', monospace; color: var(--muted);
+      font-size: .92rem; min-height: 22px; word-break: break-all;
+    }
+    .display .result {
+      font-family: 'Space Grotesk', sans-serif; color: #fff;
+      font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; line-height: 1.1;
+      word-break: break-all;
+    }
+    .display.error .result { color: var(--danger); }
+
+    .modebar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      margin-bottom: 12px;
+    }
+    .modebar button {
+      padding: 8px 6px; border-radius: 10px; cursor: pointer;
+      background: rgba(255,255,255,.04); border: 1px solid var(--border); color: var(--muted);
+      font-weight: 700; font-size: .72rem; letter-spacing: 1px; font-family: inherit;
+      transition: all .2s ease;
+    }
+    .modebar button.on { background: rgba(45,212,191,.12); border-color: var(--accent); color: var(--accent); }
+
+    .keypad {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+    }
+    .key {
+      padding: 14px 8px; border-radius: 12px; cursor: pointer;
+      background: rgba(255,255,255,.04); border: 1px solid var(--border);
+      color: var(--text); font-weight: 700; font-size: 1rem;
+      transition: all .15s ease;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .key:hover { background: rgba(45,212,191,.08); border-color: var(--accent); transform: translateY(-1px); }
+    .key:active { transform: translateY(1px); }
+    .key.fn { background: rgba(139,92,246,.08); border-color: rgba(139,92,246,.25); color: var(--accent-3); font-size: .82rem; }
+    .key.fn:hover { background: rgba(139,92,246,.15); border-color: var(--accent-3); }
+    .key.op { background: rgba(245,158,11,.08); border-color: rgba(245,158,11,.25); color: var(--accent-2); }
+    .key.op:hover { background: rgba(245,158,11,.18); border-color: var(--accent-2); }
+    .key.eq { background: linear-gradient(135deg, var(--accent), #14b8a6); color: #020617; border: none; }
+    .key.eq:hover { box-shadow: 0 8px 18px rgba(45,212,191,.4); }
+    .key.del { background: rgba(248,113,113,.08); border-color: rgba(248,113,113,.25); color: var(--danger); }
+
+    /* Grapher */
+    .graph-form {
+      display: flex; gap: 6px; margin-bottom: 12px;
+    }
+    .graph-form input {
+      flex: 1; padding: 12px 14px; border-radius: 12px;
+      background: rgba(15,23,42,.7); border: 1px solid var(--border); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: .92rem;
+      outline: none; transition: all .2s ease;
+    }
+    .graph-form input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(45,212,191,.15); }
+    .graph-form button {
+      padding: 0 18px; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: .85rem; font-family: inherit;
+      background: linear-gradient(135deg, var(--accent), #14b8a6); color: #020617; border: none;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .graph-form button:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(45,212,191,.3); }
+
+    .graph-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .graph-chip {
+      display: inline-flex; gap: 6px; align-items: center; padding: 6px 12px; border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 600;
+    }
+    .graph-chip button { background: none; border: none; color: inherit; cursor: pointer; opacity: .65; padding: 0 0 0 2px; font-size: 1rem; line-height: 1; }
+    .graph-chip button:hover { opacity: 1; }
+
+    canvas {
+      display: block; width: 100%; height: 360px; max-height: 50vh;
+      border-radius: 14px; background: rgba(0,0,0,.4); border: 1px solid var(--border);
+    }
+    @media (max-width: 900px) { canvas { height: 280px; } }
+
+    .grapher-controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .grapher-controls label { display: flex; flex-direction: column; gap: 4px; font-size: .72rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; font-weight: 700; }
+    .grapher-controls input { padding: 8px 10px; border-radius: 10px; background: rgba(15,23,42,.7); border: 1px solid var(--border); color: #fff; font-family: 'JetBrains Mono', monospace; outline: none; }
+    .grapher-controls input:focus { border-color: var(--accent); }
+
+    .history-list { display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow-y: auto; padding-right: 4px; }
+    .history-list::-webkit-scrollbar { width: 6px; }
+    .history-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); border-radius: 6px; }
+    .hist {
+      padding: 10px 14px; border-radius: 10px; background: rgba(255,255,255,.03); border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: .85rem; cursor: pointer; transition: all .2s ease;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .hist:hover { background: rgba(45,212,191,.06); border-color: var(--accent); }
+    .hist .e { color: var(--muted); }
+    .hist .r { color: var(--accent); font-weight: 700; }
+
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+    @media (max-width: 540px) {
+      header nav a:nth-child(n+5) { display: none; }
+      .keypad { grid-template-columns: repeat(4, 1fr); }
+      .grapher-controls { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+  <script src="math-format.js" defer></script>
+</head>
+<body class="ma-no-shared-header">
+  <header>
+    <a href="index.html" class="logo">
+      <div class="logo-icon"></div>
+      <span class="logo-text">MathAssist</span>
+    </a>
+    <nav id="primaryNav">
+      <a href="index.html">Home</a>
+      <a href="learn.html">Learn</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="library.html">Library</a>
+      <a href="calculator.html" class="active">Calculator</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Calculator</h1>
+      <p>Scientific functions and a quick grapher. Use it as a scratchpad while you practice.</p>
+    </div>
+
+    <div class="layout">
+      <section class="panel" id="calcPanel">
+        <h2>Scientific calculator <span class="pill">RAD by default</span></h2>
+        <div class="display" id="display">
+          <div class="expr" id="dispExpr">&nbsp;</div>
+          <div class="result" id="dispResult">0</div>
+        </div>
+
+        <div class="modebar">
+          <button id="modeRad" class="on">RAD</button>
+          <button id="modeDeg">DEG</button>
+          <button id="memToggle">M: <span id="memVal">0</span></button>
+        </div>
+
+        <div class="keypad" id="keypad">
+          <!-- Row 1 -->
+          <button class="key fn" data-k="sin(">sin</button>
+          <button class="key fn" data-k="cos(">cos</button>
+          <button class="key fn" data-k="tan(">tan</button>
+          <button class="key fn" data-k="log(">log</button>
+          <button class="key fn" data-k="ln(">ln</button>
+
+          <!-- Row 2 -->
+          <button class="key fn" data-k="asin(">sin⁻¹</button>
+          <button class="key fn" data-k="acos(">cos⁻¹</button>
+          <button class="key fn" data-k="atan(">tan⁻¹</button>
+          <button class="key fn" data-k="exp(">eˣ</button>
+          <button class="key fn" data-k="sqrt(">√</button>
+
+          <!-- Row 3 -->
+          <button class="key fn" data-k="pi">π</button>
+          <button class="key fn" data-k="e">e</button>
+          <button class="key fn" data-k="^">xʸ</button>
+          <button class="key fn" data-k="(">(</button>
+          <button class="key fn" data-k=")">)</button>
+
+          <!-- Row 4 -->
+          <button class="key" data-k="7">7</button>
+          <button class="key" data-k="8">8</button>
+          <button class="key" data-k="9">9</button>
+          <button class="key op" data-k="/">÷</button>
+          <button class="key del" data-action="back">⌫</button>
+
+          <!-- Row 5 -->
+          <button class="key" data-k="4">4</button>
+          <button class="key" data-k="5">5</button>
+          <button class="key" data-k="6">6</button>
+          <button class="key op" data-k="*">×</button>
+          <button class="key del" data-action="clear">C</button>
+
+          <!-- Row 6 -->
+          <button class="key" data-k="1">1</button>
+          <button class="key" data-k="2">2</button>
+          <button class="key" data-k="3">3</button>
+          <button class="key op" data-k="-">−</button>
+          <button class="key fn" data-k="ans">Ans</button>
+
+          <!-- Row 7 -->
+          <button class="key" data-k="0">0</button>
+          <button class="key" data-k=".">.</button>
+          <button class="key fn" data-k="!">x!</button>
+          <button class="key op" data-k="+">+</button>
+          <button class="key eq" data-action="eq">=</button>
+        </div>
+
+        <h2 style="margin-top: 22px;">History</h2>
+        <div class="history-list" id="histList"></div>
+      </section>
+
+      <section class="panel" id="graphPanel">
+        <h2>Grapher <span class="pill">y = f(x)</span></h2>
+        <form class="graph-form" id="graphForm">
+          <input id="graphExpr" placeholder="e.g. sin(x), x^2 - 4*x, 2*x+3" autocomplete="off">
+          <button type="submit">Plot</button>
+        </form>
+        <div class="graph-list" id="graphList"></div>
+        <canvas id="graphCanvas" width="900" height="600"></canvas>
+        <div class="grapher-controls">
+          <label>X min<input id="xMin" type="number" value="-10" step="any"></label>
+          <label>X max<input id="xMax" type="number" value="10" step="any"></label>
+          <label>Y min<input id="yMin" type="number" value="-10" step="any"></label>
+          <label>Y max<input id="yMax" type="number" value="10" step="any"></label>
+        </div>
+        <p style="font-size:.78rem;color:var(--muted);margin-top:10px;line-height:1.55;">
+          Use <code>x</code> as the variable. Functions: <code>sin, cos, tan, log, ln, exp, sqrt, abs</code>. Constants: <code>pi, e</code>.
+          Drag on the canvas to pan; scroll to zoom.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    if (window.MA) window.MA.injectUserBadge('header nav');
+
+    // ─────────────────── Expression evaluator ───────────────────
+    // A safe-ish recursive descent parser. No eval(). Supports +-*/^, parens,
+    // sin/cos/tan/asin/acos/atan/log/ln/exp/sqrt/abs, factorial !, pi, e, x.
+    const Eval = (() => {
+      let s = '', i = 0, mode = 'rad';
+      function peek() { return s[i]; }
+      function step() { return s[i++]; }
+      function ws() { while (s[i] === ' ') i++; }
+
+      function expr() { let v = term(); ws(); while (s[i] === '+' || s[i] === '-') { const op = step(); const r = term(); v = op === '+' ? v + r : v - r; ws(); } return v; }
+      function term() { let v = unary(); ws(); while (s[i] === '*' || s[i] === '/') { const op = step(); const r = unary(); v = op === '*' ? v * r : v / r; ws(); } return v; }
+      function unary() {
+        ws();
+        if (s[i] === '-') { i++; return -unary(); }
+        if (s[i] === '+') { i++; return unary(); }
+        let v = pow();
+        ws();
+        while (s[i] === '!') { i++; v = factorial(v); ws(); }
+        return v;
+      }
+      function pow() {
+        let v = atom(); ws();
+        if (s[i] === '^') { i++; const r = unary(); return Math.pow(v, r); }
+        return v;
+      }
+      function atom() {
+        ws();
+        if (s[i] === '(') { i++; const v = expr(); if (s[i] === ')') i++; return v; }
+        if (/[0-9.]/.test(s[i])) {
+          let n = '';
+          while (/[0-9.]/.test(s[i])) n += s[i++];
+          return parseFloat(n);
+        }
+        if (/[a-z]/i.test(s[i])) {
+          let id = '';
+          while (/[a-z]/i.test(s[i])) id += s[i++].toLowerCase();
+          if (id === 'pi') return Math.PI;
+          if (id === 'e') return Math.E;
+          if (id === 'x') return Eval.xVal;
+          if (id === 'ans') return Eval.ans;
+          // function call
+          if (s[i] === '(') {
+            i++;
+            const a = expr();
+            if (s[i] === ')') i++;
+            return applyFn(id, a);
+          }
+          throw new Error('Unknown identifier: ' + id);
+        }
+        throw new Error('Unexpected: "' + (s[i] || 'end') + '"');
+      }
+      function applyFn(name, x) {
+        const t = (mode === 'deg') ? (x * Math.PI / 180) : x;
+        const inv = (y) => (mode === 'deg') ? (y * 180 / Math.PI) : y;
+        switch (name) {
+          case 'sin': return Math.sin(t);
+          case 'cos': return Math.cos(t);
+          case 'tan': return Math.tan(t);
+          case 'asin': return inv(Math.asin(x));
+          case 'acos': return inv(Math.acos(x));
+          case 'atan': return inv(Math.atan(x));
+          case 'log': return Math.log10(x);
+          case 'ln': return Math.log(x);
+          case 'exp': return Math.exp(x);
+          case 'sqrt': return Math.sqrt(x);
+          case 'abs': return Math.abs(x);
+          case 'floor': return Math.floor(x);
+          case 'ceil': return Math.ceil(x);
+          case 'round': return Math.round(x);
+          default: throw new Error('Unknown function: ' + name);
+        }
+      }
+      function factorial(n) {
+        if (!Number.isFinite(n) || n < 0 || n % 1 !== 0) return NaN;
+        if (n > 170) return Infinity;
+        let r = 1; for (let k = 2; k <= n; k++) r *= k; return r;
+      }
+
+      const api = {
+        ans: 0,
+        xVal: 0,
+        setMode(m) { mode = m; },
+        getMode() { return mode; },
+        evaluate(text, x) {
+          s = String(text || '').replace(/\s+/g, ''); i = 0;
+          api.xVal = (typeof x === 'number') ? x : 0;
+          const v = expr();
+          if (i < s.length) throw new Error('Unexpected trailing input "' + s.slice(i) + '"');
+          return v;
+        }
+      };
+      return api;
+    })();
+
+    // ─────────────────── Calculator UI ───────────────────
+    const display = document.getElementById('display');
+    const exprEl = document.getElementById('dispExpr');
+    const resEl = document.getElementById('dispResult');
+    const histList = document.getElementById('histList');
+    let buffer = '';
+    let history = [];
+
+    function setBuffer(b) { buffer = b; exprEl.textContent = b || ' '; }
+    function setResult(v, err) {
+      display.classList.toggle('error', !!err);
+      resEl.textContent = err ? 'Error' : formatNumber(v);
+    }
+    function formatNumber(n) {
+      if (typeof n !== 'number' || !Number.isFinite(n)) return String(n);
+      if (Math.abs(n) > 1e15 || (Math.abs(n) < 1e-6 && n !== 0)) return n.toExponential(8);
+      return parseFloat(n.toFixed(10)).toString();
+    }
+    function evaluateNow() {
+      try {
+        const v = Eval.evaluate(buffer);
+        setResult(v); Eval.ans = v;
+        return v;
+      } catch (e) {
+        setResult(null, true);
+        return null;
+      }
+    }
+    function commit() {
+      const v = evaluateNow();
+      if (v == null) return;
+      history.unshift({ expr: buffer, result: v });
+      history = history.slice(0, 12);
+      renderHistory();
+      setBuffer(formatNumber(v));
+    }
+    function renderHistory() {
+      histList.innerHTML = history.map((h, i) => `<div class="hist" data-idx="${i}">
+        <span class="e">${escapeHtml(h.expr)}</span><span class="r">${formatNumber(h.result)}</span></div>`).join('');
+    }
+    function escapeHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+
+    document.getElementById('keypad').addEventListener('click', (e) => {
+      const btn = e.target.closest('button'); if (!btn) return;
+      if (btn.dataset.action === 'eq') { commit(); return; }
+      if (btn.dataset.action === 'back') { setBuffer(buffer.slice(0, -1)); evaluateNow(); return; }
+      if (btn.dataset.action === 'clear') { setBuffer(''); setResult(0); return; }
+      const k = btn.dataset.k;
+      if (k === 'ans') { setBuffer(buffer + Eval.ans); evaluateNow(); return; }
+      setBuffer(buffer + k);
+      evaluateNow();
+    });
+
+    histList.addEventListener('click', (e) => {
+      const h = e.target.closest('.hist');
+      if (!h) return;
+      const idx = +h.dataset.idx;
+      setBuffer(buffer + (history[idx] && history[idx].result));
+      evaluateNow();
+    });
+
+    document.getElementById('modeRad').addEventListener('click', () => { Eval.setMode('rad'); document.getElementById('modeRad').classList.add('on'); document.getElementById('modeDeg').classList.remove('on'); evaluateNow(); });
+    document.getElementById('modeDeg').addEventListener('click', () => { Eval.setMode('deg'); document.getElementById('modeDeg').classList.add('on'); document.getElementById('modeRad').classList.remove('on'); evaluateNow(); });
+
+    let memory = 0;
+    document.getElementById('memToggle').addEventListener('click', () => {
+      // cycle: store -> recall -> clear
+      const r = parseFloat(resEl.textContent);
+      if (!isNaN(r)) memory = r;
+      document.getElementById('memVal').textContent = formatNumber(memory);
+    });
+
+    // keyboard
+    document.addEventListener('keydown', (e) => {
+      if (e.target.matches('input, textarea')) return;
+      const allowed = '0123456789.+-*/^()';
+      if (allowed.includes(e.key)) { setBuffer(buffer + e.key); evaluateNow(); e.preventDefault(); }
+      else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); commit(); }
+      else if (e.key === 'Backspace') { setBuffer(buffer.slice(0, -1)); evaluateNow(); }
+      else if (e.key === 'Escape') { setBuffer(''); setResult(0); }
+    });
+
+    setResult(0);
+
+    // ─────────────────── Grapher ───────────────────
+    const canvas = document.getElementById('graphCanvas');
+    const ctx = canvas.getContext('2d');
+    const colors = ['#2dd4bf', '#f59e0b', '#8b5cf6', '#34d399', '#f87171', '#60a5fa'];
+    let curves = [];
+    let view = { xmin: -10, xmax: 10, ymin: -10, ymax: 10 };
+
+    function syncViewInputs() {
+      ['xMin', 'xMax', 'yMin', 'yMax'].forEach(id => {
+        const k = id.toLowerCase();
+        document.getElementById(id).value = view[k];
+      });
+    }
+    ['xMin', 'xMax', 'yMin', 'yMax'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => {
+        view = {
+          xmin: +document.getElementById('xMin').value,
+          xmax: +document.getElementById('xMax').value,
+          ymin: +document.getElementById('yMin').value,
+          ymax: +document.getElementById('yMax').value
+        };
+        draw();
+      });
+    });
+    syncViewInputs();
+
+    function plot(rawExpr) {
+      const expr = String(rawExpr || '').trim();
+      if (!expr) return;
+      // sanity: try evaluating at x=0 to surface parse errors
+      try { Eval.evaluate(expr, 0); }
+      catch (e) { window.MA && window.MA.toast('Could not parse: ' + e.message, 'error'); return; }
+      curves.push({ expr, color: colors[curves.length % colors.length] });
+      renderCurves();
+      draw();
+    }
+    function renderCurves() {
+      document.getElementById('graphList').innerHTML = curves.map((c, i) =>
+        `<span class="graph-chip" style="background:${c.color}1a;border:1px solid ${c.color}66;color:${c.color};">y = ${escapeHtml(c.expr)}<button data-rm="${i}">×</button></span>`
+      ).join('');
+    }
+    document.getElementById('graphList').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-rm]'); if (!b) return;
+      curves.splice(+b.dataset.rm, 1); renderCurves(); draw();
+    });
+    document.getElementById('graphForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      plot(document.getElementById('graphExpr').value);
+      document.getElementById('graphExpr').value = '';
+    });
+
+    function resizeCanvas() {
+      const r = canvas.getBoundingClientRect();
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const w = Math.max(200, Math.round(r.width * dpr));
+      const h = Math.max(160, Math.round(r.height * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w; canvas.height = h;
+      }
+    }
+
+    function draw() {
+      resizeCanvas();
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      // background grid
+      ctx.fillStyle = 'rgba(255,255,255,0.02)';
+      ctx.fillRect(0, 0, w, h);
+
+      const xToPx = (x) => ((x - view.xmin) / (view.xmax - view.xmin)) * w;
+      const yToPx = (y) => h - ((y - view.ymin) / (view.ymax - view.ymin)) * h;
+
+      const dpr = window.devicePixelRatio || 1;
+      // grid lines
+      ctx.strokeStyle = 'rgba(255,255,255,0.06)'; ctx.lineWidth = 1 * dpr;
+      const niceStepX = niceStep((view.xmax - view.xmin) / 10);
+      const niceStepY = niceStep((view.ymax - view.ymin) / 10);
+      for (let x = Math.ceil(view.xmin / niceStepX) * niceStepX; x <= view.xmax; x += niceStepX) {
+        const px = xToPx(x);
+        ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, h); ctx.stroke();
+      }
+      for (let y = Math.ceil(view.ymin / niceStepY) * niceStepY; y <= view.ymax; y += niceStepY) {
+        const py = yToPx(y);
+        ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(w, py); ctx.stroke();
+      }
+
+      // axes
+      ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 1.5 * dpr;
+      const py0 = yToPx(0); const px0 = xToPx(0);
+      ctx.beginPath(); ctx.moveTo(0, py0); ctx.lineTo(w, py0); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(px0, 0); ctx.lineTo(px0, h); ctx.stroke();
+
+      // axis labels (sparse)
+      ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.font = `${12 * dpr}px JetBrains Mono`;
+      for (let x = Math.ceil(view.xmin / niceStepX) * niceStepX; x <= view.xmax; x += niceStepX) {
+        if (Math.abs(x) < niceStepX / 2) continue;
+        ctx.fillText(formatNumber(x), xToPx(x) + 3 * dpr, py0 - 4 * dpr);
+      }
+      for (let y = Math.ceil(view.ymin / niceStepY) * niceStepY; y <= view.ymax; y += niceStepY) {
+        if (Math.abs(y) < niceStepY / 2) continue;
+        ctx.fillText(formatNumber(y), px0 + 4 * dpr, yToPx(y) - 4 * dpr);
+      }
+
+      // curves — clip to a margin around the visible y-range so steep
+      // functions don't draw near-vertical streaks across the whole canvas
+      const yClip = (view.ymax - view.ymin) * 1.5;
+      const yLo = view.ymin - yClip;
+      const yHi = view.ymax + yClip;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, w, h);
+      ctx.clip();
+      ctx.lineWidth = 2 * (window.devicePixelRatio || 1);
+
+      curves.forEach(c => {
+        ctx.strokeStyle = c.color;
+        ctx.beginPath();
+        let prev = null;
+        const samples = Math.min(2000, Math.max(200, w / 2));
+        const dx = (view.xmax - view.xmin) / samples;
+        for (let s = 0; s <= samples; s++) {
+          const x = view.xmin + s * dx;
+          let y = NaN;
+          try { y = Eval.evaluate(c.expr, x); } catch (e) {}
+          // skip non-finite or way-off-range points
+          if (!Number.isFinite(y) || y < yLo || y > yHi) { prev = null; continue; }
+          const px = xToPx(x), pyy = yToPx(y);
+          // discontinuity guard — break if the change is more than half the canvas height
+          if (prev && Math.abs(prev[1] - pyy) > h * 0.45) { prev = null; }
+          if (!prev) ctx.moveTo(px, pyy); else ctx.lineTo(px, pyy);
+          prev = [px, pyy];
+        }
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+    // redraw on viewport resize
+    window.addEventListener('resize', () => requestAnimationFrame(draw));
+    function niceStep(raw) {
+      if (raw <= 0) return 1;
+      const exp = Math.floor(Math.log10(raw));
+      const f = raw / Math.pow(10, exp);
+      const nf = f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10;
+      return nf * Math.pow(10, exp);
+    }
+
+    // panning + zoom
+    let dragging = null;
+    canvas.addEventListener('mousedown', (e) => {
+      const r = canvas.getBoundingClientRect();
+      dragging = { x: e.clientX - r.left, y: e.clientY - r.top };
+    });
+    window.addEventListener('mouseup', () => { dragging = null; });
+    window.addEventListener('mousemove', (e) => {
+      if (!dragging) return;
+      const r = canvas.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const dx = (x - dragging.x) / canvas.width * (view.xmax - view.xmin);
+      const dy = (y - dragging.y) / canvas.height * (view.ymax - view.ymin);
+      view.xmin -= dx; view.xmax -= dx;
+      view.ymin += dy; view.ymax += dy;
+      dragging.x = x; dragging.y = y;
+      syncViewInputs(); draw();
+    });
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 0.85 : 1.15;
+      const r = canvas.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const px = view.xmin + (x / canvas.width) * (view.xmax - view.xmin);
+      const py = view.ymin + (1 - y / canvas.height) * (view.ymax - view.ymin);
+      view.xmin = px + (view.xmin - px) * factor;
+      view.xmax = px + (view.xmax - px) * factor;
+      view.ymin = py + (view.ymin - py) * factor;
+      view.ymax = py + (view.ymax - py) * factor;
+      syncViewInputs(); draw();
+    }, { passive: false });
+
+    // initial demo curve
+    plot('sin(x)');
+    plot('x^2 / 6 - 3');
+  </script>
+</body>
+</html>

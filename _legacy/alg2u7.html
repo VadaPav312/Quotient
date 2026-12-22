@@ -1,0 +1,614 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algebra 2 | Professional Assessment Template</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>window.MathJax = { tex: { inlineMath: [['$', '$']] } };</script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="profile.js"></script>
+    <script src="math-format.js" defer></script>
+
+    <style>
+    :root {
+        --bg: #0f172a;
+        --card: #111a32;
+        --accent: #2dd4bf;
+        --accent-2: #f59e0b;
+        --error: #f43f5e;
+        --warning: #f59e0b;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --border: rgba(255, 255, 255, 0.08);
+        --nav-bg: rgba(15, 23, 42, 0.7);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background-color: var(--bg);
+        background-image: 
+            radial-gradient(circle at 20% 20%, rgba(45, 212, 191, 0.12), transparent 35%),
+            radial-gradient(circle at 80% 10%, rgba(245, 158, 11, 0.12), transparent 32%),
+            linear-gradient(180deg, #0b1223 0%, #0f172a 100%);
+        color: var(--text);
+        min-height: 100vh;
+        padding-top: 80px;
+    }
+
+    /* --- HEADER & LOGO --- */
+    header {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        z-index: 1000;
+        backdrop-filter: blur(12px);
+        background: var(--nav-bg);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 14px 6vw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+    }
+
+    .logo-icon { 
+        width: 28px; 
+        height: 28px; 
+        background: linear-gradient(135deg, var(--accent), var(--accent-2)); 
+        border-radius: 6px; 
+        flex-shrink: 0;
+    }
+
+    .logo-text {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 1.3rem;
+        background: linear-gradient(to right, #ffffff, #94a3b8);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent; /* Fixes the background-clip error */
+    }
+
+    nav { display: flex; gap: 12px; }
+
+    nav a {
+        padding: 10px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 220ms ease;
+    }
+
+    nav a:hover {
+        border-color: rgba(45, 212, 191, 0.6);
+        background: rgba(45, 212, 191, 0.08);
+        color: var(--accent);
+    }
+
+    /* --- CONTENT LAYOUT --- */
+    .container { max-width: 800px; margin: 2rem auto; padding: 0 1.5rem; }
+
+    .test-info { text-align: center; margin-bottom: 3rem; }
+    
+    h1 { 
+        font-family: 'Space Grotesk', sans-serif; 
+        font-size: clamp(2rem, 4vw, 2.8rem); 
+        margin: 0; 
+        background: linear-gradient(to bottom, #ffffff, #94a3b8);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        display: inline-block;
+    }
+
+    .question-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .difficulty {
+        font-size: 0.65rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 6px;
+        margin-bottom: 12px;
+        display: inline-block;
+    }
+
+    .easy { background: rgba(45, 212, 191, 0.15); color: var(--accent); }
+    .moderate { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+    .hard { background: rgba(244, 63, 94, 0.15); color: var(--error); }
+
+    input {
+        width: 100%;
+        background: rgba(15, 23, 42, 0.6);
+        border: 1px solid var(--border);
+        padding: 15px;
+        border-radius: 12px;
+        color: white;
+        font-size: 1rem;
+        margin-top: 15px;
+        outline: none;
+        transition: border-color 0.3s;
+    }
+
+    input:focus { border-color: var(--accent); }
+
+    #submit-btn {
+        background: var(--accent);
+        color: #020617;
+        border: none;
+        padding: 1.2rem;
+        border-radius: 15px;
+        font-weight: 800;
+        cursor: pointer;
+        width: 100%;
+        font-size: 1.1rem;
+        transition: 0.3s;
+        margin-top: 20px;
+    }
+
+    #submit-btn:hover { 
+        transform: translateY(-2px); 
+        box-shadow: 0 8px 20px rgba(45, 212, 191, 0.3); 
+    }
+
+    #animation-zone {
+        text-align: center;
+        margin-top: 3rem;
+        padding: 2rem;
+    }
+
+    .score-display { 
+        font-size: 4rem; 
+        font-weight: 800; 
+        font-family: 'Space Grotesk', sans-serif; 
+        color: var(--accent);
+    }
+    
+    .feedback-text { 
+        font-size: 1.2rem; 
+        font-weight: 600; 
+        color: var(--muted);
+        margin-top: 10px;
+    }
+</style>
+
+<header>
+    <a href="index.html" class="logo">
+        <div class="logo-icon"></div>
+        <span class="logo-text">MathAssist</span>
+    </a>
+    <nav><a href="tests.html" class="ma-quit-test">Quit Test</a></nav>
+</header>
+
+<div class="container">
+    <div class="test-info">
+        <h1 id="unit-title">Assessment Template</h1>
+        <p id="test-id" style="color: var(--muted); font-weight: 600; margin-top: 10px;"></p>
+    </div>
+
+    <div id="quiz-container">
+        </div>
+
+    <button id="submit-btn" onclick="gradeTest()">Finish & Grade</button>
+
+    <div id="animation-zone">
+        <div id="score-val" class="score-display"></div>
+        <div id="feedback-msg" class="feedback-text"></div>
+    </div>
+</div>
+
+<script>
+    /** * DATA STRUCTURE
+     * Paste your 10 test objects inside this array.
+     */
+    const testBank = [
+    {
+        id: "AL2-U7-701",
+        title: "7.1: Growth vs. Decay Identification",
+        questions: [
+            { q: "Is y = 3(1.05)^x growth or decay?", a: "Growth", d: "easy" },
+            { q: "Is y = 10(0.8)^x growth or decay?", a: "Decay", d: "easy" },
+            { q: "In y = a(b)^x, what condition on 'b' results in growth?", a: "b > 1", d: "easy" },
+            { q: "In y = a(b)^x, what condition on 'b' results in decay?", a: "0 < b < 1", d: "easy" },
+            { q: "Identify the growth factor in y = 4(1.12)^x.", a: "1.12", d: "easy" },
+            { q: "Identify the decay factor in y = 100(0.95)^x.", a: "0.95", d: "easy" },
+            { q: "Find the initial value of f(x) = 25(3)^x.", a: "25", d: "easy" },
+            { q: "Find the y-intercept of f(x) = 0.5(4)^x.", a: "0.5", d: "easy" },
+            { q: "Does y = 5(1)^x represent exponential growth?", a: "No (Linear/Constant)", d: "moderate" },
+            { q: "Identify b for a 4% annual increase.", a: "1.04", d: "moderate" },
+            { q: "Identify b for a 12% annual decrease.", a: "0.88", d: "moderate" },
+            { q: "Is y = 2(3/2)^x growth or decay?", a: "Growth", d: "moderate" },
+            { q: "Is y = 8(4/5)^x growth or decay?", a: "Decay", d: "moderate" },
+            { q: "Find f(2) for f(x) = 10(3)^x.", a: "90", d: "moderate" },
+            { q: "Find f(0) for f(x) = 2(0.25)^x.", a: "2", d: "moderate" },
+            { q: "If a=10 and b=1.5, write the equation.", a: "y = 10(1.5)^x", d: "moderate" },
+            { q: "Find the decay rate for y = 5(0.75)^x.", a: "25%", d: "hard" },
+            { q: "Find the growth rate for y = 2(1.035)^x.", a: "3.5%", d: "hard" },
+            { q: "Is y = 2^(-x) growth or decay?", a: "Decay", d: "hard" },
+            { q: "Is y = 0.5^(-x) growth or decay?", a: "Growth", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U7-702",
+        title: "7.2: Basic Modeling & Word Problems",
+        questions: [
+            { q: "Write a model: Initial 100, growth 5%.", a: "y = 100(1.05)^x", d: "easy" },
+            { q: "Write a model: Initial 50, decay 10%.", a: "y = 50(0.9)^x", d: "easy" },
+            { q: "Pop: 1000, grows 2% annually. Model?", a: "y = 1000(1.02)^x", d: "easy" },
+            { q: "Car: \\$20,000, loses 15% value annually. Model?", a: "y = 20000(0.85)^x", d: "easy" },
+            { q: "Initial bacteria: 200, doubles every hour. Model?", a: "y = 200(2)^x", d: "easy" },
+            { q: "Initial item: \\$10, triples every year. Model?", a: "y = 10(3)^x", d: "moderate" },
+            { q: "A city of 5k loses 1% pop annually. Model?", a: "y = 5000(0.99)^x", d: "moderate" },
+            { q: "Value after 2 yrs: y = 100(1.1)^x.", a: "121", d: "moderate" },
+            { q: "Value after 3 yrs: y = 10(2)^x.", a: "80", d: "moderate" },
+            { q: "Find b if a pop grows from 100 to 110 in 1 yr.", a: "1.1", d: "moderate" },
+            { q: "Find b if a value drops from 100 to 90 in 1 yr.", a: "0.9", d: "moderate" },
+            { q: "Half-life model: y = initial * (___)^x.", a: "0.5", d: "moderate" },
+            { q: "A \\$300 bike loses 20% value. Value after 1 yr?", a: "240", d: "moderate" },
+            { q: "If y = 500(1.04)^t, find value at t=2.", a: "540.8", d: "moderate" },
+            { q: "If y = 100(0.5)^t, find value at t=3.", a: "12.5", d: "moderate" },
+            { q: "Double-time model: y = initial * (___)^x.", a: "2", d: "hard" },
+            { q: "Investment: \\$1,000, 6% growth. Value after 10 yrs?", a: "1790.85", d: "hard" },
+            { q: "Find initial value if y = a(1.1)^2 equals 121.", a: "100", d: "hard" },
+            { q: "Pop in 5 yrs: P = 50(1.2)^5. Approx value?", a: "124.4", d: "hard" },
+            { q: "Value at t=0 for y = 250(0.8)^t.", a: "250", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U7-703",
+        title: "7.3: The Natural Base 'e'",
+        questions: [
+            { q: "Approximate value of e?", a: "2.718", d: "easy" },
+            { q: "What is e^0?", a: "1", d: "easy" },
+            { q: "Is y = e^x growth or decay?", a: "Growth", d: "easy" },
+            { q: "Is y = e^(-x) growth or decay?", a: "Decay", d: "easy" },
+            { q: "Is y = 2e^x growth or decay?", a: "Growth", d: "easy" },
+            { q: "Simplify e^x * e^2.", a: "e^(x+2)", d: "moderate" },
+            { q: "Simplify (e^3)^x.", a: "e^(3x)", d: "moderate" },
+            { q: "Simplify e^5 / e^2.", a: "e^3", d: "moderate" },
+            { q: "In A = Pe^(rt), what does 'r' represent?", a: "Continuous rate", d: "moderate" },
+            { q: "Is y = 0.5e^x growth or decay?", a: "Growth", d: "moderate" },
+            { q: "Find value of e^1.", a: "2.718", d: "moderate" },
+            { q: "Simplify sqrt(e^4).", a: "e^2", d: "moderate" },
+            { q: "Is y = e^(0.5x) growth or decay?", a: "Growth", d: "moderate" },
+            { q: "Is y = e^(-2x) growth or decay?", a: "Decay", d: "moderate" },
+            { q: "Find f(0) for f(x) = 5e^(2x).", a: "5", d: "moderate" },
+            { q: "Rewrite 1/e^2 using negative exponents.", a: "e^-2", d: "hard" },
+            { q: "Simplify (2e^x)^2.", a: "4e^(2x)", d: "hard" },
+            { q: "Approximate e^2.", a: "7.389", d: "hard" },
+            { q: "Find the horizontal asymptote of y = e^x.", a: "y = 0", d: "hard" },
+            { q: "Does y = -e^x cross the x-axis?", a: "No", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U7-704",
+        title: "7.4: Discrete Compound Interest",
+        questions: [
+            { q: "Formula for interest compounded n times/year?", a: "A = P(1 + r/n)^(nt)", d: "easy" },
+            { q: "Value of n for 'monthly'?", a: "12", d: "easy" },
+            { q: "Value of n for 'quarterly'?", a: "4", d: "easy" },
+            { q: "Value of n for 'semi-annually'?", a: "2", d: "easy" },
+            { q: "Value of n for 'daily'?", a: "365", d: "easy" },
+            { q: "Convert 5% to decimal 'r'.", a: "0.05", d: "easy" },
+            { q: "If P=100, r=0.06, n=1, t=1, find A.", a: "106", d: "moderate" },
+            { q: "If P=500, r=0.1, n=2, t=1, find A.", a: "551.25", d: "moderate" },
+            { q: "What does 'P' stand for?", a: "Principal", d: "moderate" },
+            { q: "If compounded annually, n = ___?", a: "1", d: "moderate" },
+            { q: "Find A: P=1000, r=0.04, n=4, t=1.", a: "1040.60", d: "moderate" },
+            { q: "Total time in years if t = 18 months?", a: "1.5", d: "moderate" },
+            { q: "Find the multiplier (1+r/n) for 6% monthly.", a: "1.005", d: "moderate" },
+            { q: "Find the exponent (nt) for 5 yrs quarterly.", a: "20", d: "moderate" },
+            { q: "Does higher 'n' increase or decrease A?", a: "Increase", d: "moderate" },
+            { q: "Find A: P=200, r=0.12, n=12, t=1.", a: "225.37", d: "hard" },
+            { q: "Solve for P if A=110, r=0.1, n=1, t=1.", a: "100", d: "hard" },
+            { q: "Interest earned if P=1000 and A=1200?", a: "200", d: "hard" },
+            { q: "Calculate A: P=1, r=1.0, n=1, t=1.", a: "2", d: "hard" },
+            { q: "What happens to the formula as n -> infinity?", a: "Becomes Pe^(rt)", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U7-705",
+        title: "7.5: Continuous Compound Interest",
+        questions: [
+            { q: "Formula for continuous compounding?", a: "A = Pe^(rt)", d: "easy" },
+            { q: "What base is used for continuous interest?", a: "e", d: "easy" },
+            { q: "Find A: P=100, r=0.05, t=0.", a: "100", d: "easy" },
+            { q: "Is Pe^(rt) always growth for positive r?", a: "Yes", d: "easy" },
+            { q: "Find A: P=1000, r=0.07, t=1 (approx).", a: "1072.51", d: "moderate" },
+            { q: "Find A: P=500, r=0.03, t=2 (approx).", a: "530.92", d: "moderate" },
+            { q: "Continuous rate for 8% interest?", a: "0.08", d: "moderate" },
+            { q: "Find r if A=Pe^(0.04t).", a: "4%", d: "moderate" },
+            { q: "Find t if A=Pe^(r*0).", a: "0", d: "moderate" },
+            { q: "P=2000, r=0.05, t=10. Formula setup?", a: "2000e^(0.5)", d: "moderate" },
+            { q: "Does Pe^(rt) grow faster than P(1+r)^t?", a: "Yes", d: "moderate" },
+            { q: "Find A: P=1, r=1, t=1 (approx).", a: "2.718", d: "moderate" },
+            { q: "What is A if r=0?", a: "P", d: "moderate" },
+            { q: "Find A: P=100, r=0.1, t=1.", a: "110.52", d: "moderate" },
+            { q: "Continuous decay: r is ___?", a: "Negative", d: "moderate" },
+            { q: "Find P if A=1000, r=0.05, t=10 (approx).", a: "606.53", d: "hard" },
+            { q: "Solve for A: P=50, r=0.2, t=5.", a: "135.91", d: "hard" },
+            { q: "Find total interest: P=1000, A=1500.", a: "500", d: "hard" },
+            { q: "As t increases, does A grow linearly?", a: "No, exponentially", d: "hard" },
+            { q: "Double an investment: Solve 2P = Pe^(rt) for ___?", a: "rt = ln(2)", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U7-706",
+        title: "7.6: Transformations of Exponential Graphs",
+        questions: [
+            { q: "Shift of y=2^x + 3?", a: "Up 3", d: "easy" },
+            { q: "Shift of y=2^(x-4)?", a: "Right 4", d: "easy" },
+            { q: "Shift of y=2^(x+1) - 5?", a: "Left 1, Down 5", d: "easy" },
+            { q: "Transformation of y = -2^x?", a: "Reflection over x-axis", d: "easy" },
+            { q: "Transformation of y = 2^(-x)?", a: "Reflection over y-axis", d: "easy" },
+            { q: "Asymptote of y = 3^x + 2?", a: "y = 2", d: "moderate" },
+            { q: "Asymptote of y = 3^(x-5)?", a: "y = 0", d: "moderate" },
+            { q: "Y-intercept of y = 2^x + 1?", a: "2", d: "moderate" },
+            { q: "Y-intercept of y = 3^(x+1)?", a: "3", d: "moderate" },
+            { q: "Range of y = 2^x?", a: "y > 0", d: "moderate" },
+            { q: "Range of y = 2^x - 4?", a: "y > -4", d: "moderate" },
+            { q: "Domain of all exponential functions?", a: "All real numbers", d: "moderate" },
+            { q: "Is y = 5(2^x) a stretch or shrink?", a: "Stretch", d: "moderate" },
+            { q: "Is y = 0.2(2^x) a stretch or shrink?", a: "Shrink", d: "moderate" },
+            { q: "Asymptote of y = -2^x + 7?", a: "y = 7", d: "moderate" },
+            { q: "Does y = 2^x + 3 ever cross x-axis?", a: "No", d: "hard" },
+            { q: "Find y-intercept: y = 2^(x-1) + 3.", a: "3.5", d: "hard" },
+            { q: "Range of y = -2^x?", a: "y < 0", d: "hard" },
+            { q: "Shift for y = 4^(x+3) + 2.", a: "Left 3, Up 2", d: "hard" },
+            { q: "If y=2^x is reflected over y then x-axis?", a: "y = -2^(-x)", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U7-707",
+        title: "7.7: Solving Basic Exponential Equations",
+        questions: [
+            { q: "Solve 2^x = 8.", a: "3", d: "easy" },
+            { q: "Solve 3^x = 9.", a: "2", d: "easy" },
+            { q: "Solve 5^x = 125.", a: "3", d: "easy" },
+            { q: "Solve 10^x = 10000.", a: "4", d: "easy" },
+            { q: "Solve 2^x = 1/2.", a: "-1", d: "easy" },
+            { q: "Solve 4^x = 16.", a: "2", d: "moderate" },
+            { q: "Solve 9^x = 3.", a: "0.5", d: "moderate" },
+            { q: "Solve 2^(x+1) = 8.", a: "2", d: "moderate" },
+            { q: "Solve 3^(x-2) = 1.", a: "2", d: "moderate" },
+            { q: "Solve (1/2)^x = 4.", a: "-2", d: "moderate" },
+            { q: "Solve 2^x = sqrt(2).", a: "0.5", d: "moderate" },
+            { q: "Solve 5^(2x) = 25.", a: "1", d: "moderate" },
+            { q: "Solve e^x = e^5.", a: "5", d: "moderate" },
+            { q: "Solve 10^(x+3) = 100.", a: "-1", d: "moderate" },
+            { q: "Solve 8^x = 2.", a: "1/3", d: "moderate" },
+            { q: "Solve 27^x = 9.", a: "2/3", d: "hard" },
+            { q: "Solve 4^(x-1) = 8.", a: "2.5", d: "hard" },
+            { q: "Solve 125^x = 1/5.", a: "-1/3", d: "hard" },
+            { q: "Solve e^(2x-1) = e^3.", a: "2", d: "hard" },
+            { q: "Solve 2^(3x) = 64.", a: "2", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U7-708",
+        title: "7.8: Half-Life & Decay Models",
+        questions: [
+            { q: "Base for half-life problems?", a: "0.5", d: "easy" },
+            { q: "Initial: 100g, half-life: 10 yrs. Amt after 10 yrs?", a: "50g", d: "easy" },
+            { q: "Initial: 80g, half-life: 5 days. Amt after 10 days?", a: "20g", d: "easy" },
+            { q: "Model: y = 50(0.5)^(t/h). What is 'h'?", a: "Half-life duration", d: "easy" },
+            { q: "Amt remaining after 3 half-lives if initial is 100?", a: "12.5", d: "easy" },
+            { q: "Fraction remaining after 2 half-lives?", a: "1/4", d: "moderate" },
+            { q: "Initial: 1000, half-life: 1 yr. Amt after 3 yrs?", a: "125", d: "moderate" },
+            { q: "If h=20, exponent is (t/___)?", a: "20", d: "moderate" },
+            { q: "Initial: 60, h=4, t=4. Find y.", a: "30", d: "moderate" },
+            { q: "Initial: 400, h=2, t=6. Find y.", a: "50", d: "moderate" },
+            { q: "Percent remaining after 1 half-life?", a: "50%", d: "moderate" },
+            { q: "Is half-life growth or decay?", a: "Decay", d: "moderate" },
+            { q: "If y = 100(0.5)^(t/5), find value at t=10.", a: "25", d: "moderate" },
+            { q: "Carbon-14 half-life (approx)?", a: "5730 years", d: "moderate" },
+            { q: "Initial: 1, after 4 half-lives amt is ___?", a: "0.0625", d: "moderate" },
+            { q: "Solve for t: 50 = 100(0.5)^(t/8).", a: "8", d: "hard" },
+            { q: "Initial: 200, t=12, h=4. Find y.", a: "25", d: "hard" },
+            { q: "If 1/8 remains, how many half-lives passed?", a: "3", d: "hard" },
+            { q: "Amt remaining: y = 10(0.5)^(t/2). Find f(1).", a: "7.07", d: "hard" },
+            { q: "If h=1, model is y = a(0.5)^t.", a: "True", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U7-709",
+        title: "7.9: Logistic Growth & Limits",
+        questions: [
+            { q: "Does logistic growth have a limit?", a: "Yes", d: "easy" },
+            { q: "The maximum limit is called the ___ capacity.", a: "Carrying", d: "easy" },
+            { q: "Shape of a logistic curve?", a: "S-shape", d: "easy" },
+            { q: "As t -> inf, logistic growth approaches ___?", a: "Carrying capacity", d: "easy" },
+            { q: "Is initial logistic growth exponential?", a: "Yes", d: "easy" },
+            { q: "In f(t) = c / (1 + ae^-bt), what is the limit?", a: "c", d: "moderate" },
+            { q: "Find limit: f(t) = 100 / (1 + 2e^-t).", a: "100", d: "moderate" },
+            { q: "Find f(0) for f(t) = 10 / (1 + 1e^0).", a: "5", d: "moderate" },
+            { q: "Does logistic growth stay exponential forever?", a: "No", d: "moderate" },
+            { q: "Why does growth slow down in logistic models?", a: "Limited resources", d: "moderate" },
+            { q: "Limit of y = 500 / (1 + 4e^-0.5t)?", a: "500", d: "moderate" },
+            { q: "Find y-intercept: y = 20 / (1 + 3).", a: "5", d: "moderate" },
+            { q: "As t increases, does e^-t get larger or smaller?", a: "Smaller", d: "moderate" },
+            { q: "Point where growth rate is highest?", a: "Inflection point", d: "moderate" },
+            { q: "Is the horizontal asymptote y=c or x=c?", a: "y=c", d: "moderate" },
+            { q: "Calculate f(0) for y = 1000 / (1 + 9).", a: "100", d: "hard" },
+            { q: "If c=5000, can the pop reach 6000?", a: "No", d: "hard" },
+            { q: "Find c: y = 300 / (1 + e^-2t).", a: "300", d: "hard" },
+            { q: "Logistic models are used for ___ growth.", a: "Population", d: "hard" },
+            { q: "Does a logistic curve have two asymptotes?", a: "Yes (y=0 and y=c)", d: "hard" }
+        ]
+    },
+    {
+        id: "AL2-U7-710",
+        title: "7.10: Regression & Data Analysis",
+        questions: [
+            { q: "Type of regression for y = ab^x?", a: "Exponential", d: "easy" },
+            { q: "If r^2 = 0.99, is the fit good?", a: "Yes", d: "easy" },
+            { q: "Can exponential regression have negative y-values?", a: "No", d: "easy" },
+            { q: "Calculator command for exp regression?", a: "ExpReg", d: "easy" },
+            { q: "If b=1.00, is there exponential growth?", a: "No", d: "easy" },
+            { q: "Data: (0,1), (1,2), (2,4). Find the model.", a: "y = 1(2)^x", d: "moderate" },
+            { q: "Data: (0,10), (1,5), (2,2.5). Find the model.", a: "y = 10(0.5)^x", d: "moderate" },
+            { q: "If x is years since 2000, what is x for 2010?", a: "10", d: "moderate" },
+            { q: "Predict y at x=3 for y = 2(3)^x.", a: "54", d: "moderate" },
+            { q: "Does a linear fit have a constant ratio?", a: "No (Constant difference)", d: "moderate" },
+            { q: "Does exponential data have a constant ratio?", a: "Yes", d: "moderate" },
+            { q: "Ratio for 2, 6, 18, 54?", a: "3", d: "moderate" },
+            { q: "Ratio for 100, 10, 1, 0.1?", a: "0.1", d: "moderate" },
+            { q: "If y = 5.1(1.2)^x, find y when x=0.", a: "5.1", d: "moderate" },
+            { q: "Best fit for pop growth: Linear or Exp?", a: "Exp", d: "moderate" },
+            { q: "Data: (1,6), (2,12). Find b.", a: "2", d: "hard" },
+            { q: "Data: (1,4), (3,16). Find b.", a: "2", d: "hard" },
+            { q: "Find a if (1, 10) is on y = a(2)^x.", a: "5", d: "hard" },
+            { q: "Extrapolation means predicting ___ the data.", a: "Outside", d: "hard" },
+            { q: "Interpolation means predicting ___ the data.", a: "Inside", d: "hard" }
+        ]
+    }
+];
+
+    let currentTest;
+
+    function init() {
+        if (testBank.length === 0) {
+            document.getElementById('quiz-container').innerHTML = "<p style='text-align:center; color:#94a3b8;'>No tests found. Please populate the testBank array in the code.</p>";
+            return;
+        }
+
+        // 1. Randomly Select Test
+        currentTest = testBank[Math.floor(Math.random() * testBank.length)];
+        
+        // 2. Set Metadata
+        document.getElementById('unit-title').innerText = currentTest.title || "Algebra Assessment";
+        
+        // 3. Render Questions
+        const container = document.getElementById('quiz-container');
+        container.innerHTML = currentTest.questions.map((q, i) => `
+            <div class="question-card" id="card-${i}">
+                <span class="difficulty ${q.d}">${q.d}</span>
+                <div class="q-text"><b>${i+1}.</b> ${(window.MA_FMT && MA_FMT.mathify) ? MA_FMT.mathify(q.q) : q.q}</div>
+                <div class="format-hint">${(window.MA_FMT && MA_FMT.answerFormatHint) ? MA_FMT.answerFormatHint(q.a) : "Type your answer below."}</div>
+                <input type="text" id="ans-${i}" autocomplete="off" placeholder="Type plain (x^2, sqrt(2), 1/2) or LaTeX (\\frac{1}{2}) — preview below" data-ma-format spellcheck="false">
+            </div>
+        `).join('');
+        
+        if(window.MathJax) MathJax.typeset();
+    }
+
+    function gradeTest() {
+        let score = 0;
+        const total = currentTest.questions.length;
+
+        currentTest.questions.forEach((q, i) => {
+            const input = document.getElementById(`ans-${i}`);
+            const _raw = input ? input.value : "";
+            // Grading is case-insensitive: normalizeAnswer() lower-cases both sides.
+            const userAns = (window.MA_FMT && MA_FMT.normalizeAnswer) ? MA_FMT.normalizeAnswer(_raw) : _raw.trim().toLowerCase();
+            const correctAns = (window.MA_FMT && MA_FMT.normalizeAnswer) ? MA_FMT.normalizeAnswer(q.a) : String(q.a).trim().toLowerCase();
+            const card = document.getElementById(`card-${i}`);
+            const isCorrect = userAns === correctAns;
+
+            if(isCorrect) {
+                score++;
+                card.style.borderColor = "var(--accent)";
+            } else {
+                card.style.borderColor = "var(--error)";
+            }
+
+            // Lock the field and reveal the correct answer beneath each question.
+            if (input) input.disabled = true;
+            if (card && !card.querySelector('.answer-reveal')) {
+                const shown = (window.MA_FMT && MA_FMT.mathify) ? MA_FMT.mathify(String(q.a)) : String(q.a);
+                const reveal = document.createElement('div');
+                reveal.className = 'answer-reveal';
+                reveal.style.cssText = 'margin-top:14px;padding:10px 14px;border-radius:10px;font-weight:600;font-size:0.9rem;line-height:1.5;border:1px solid ' +
+                    (isCorrect
+                        ? 'rgba(45,212,191,0.35);background:rgba(45,212,191,0.10);color:var(--accent);'
+                        : 'rgba(244,63,94,0.35);background:rgba(244,63,94,0.10);color:#fda4af;');
+                reveal.innerHTML = isCorrect
+                    ? '<b>\u2713 Correct.</b> Answer: ' + shown
+                    : '<b>\u2717 Correct answer:</b> ' + shown;
+                card.appendChild(reveal);
+                if (window.MA_FMT && MA_FMT.typeset) MA_FMT.typeset(reveal);
+                else if (window.MathJax && MathJax.typeset) { try { MathJax.typeset([reveal]); } catch(e){} }
+            }
+        });
+
+        const percentage = Math.round((score / total) * 100);
+        handleAnimations(percentage);
+    }
+
+    function handleAnimations(score) {
+        const scoreVal = document.getElementById('score-val');
+        const feedbackMsg = document.getElementById('feedback-msg');
+        const submitBtn = document.getElementById('submit-btn');
+
+        submitBtn.style.display = "none";
+        scoreVal.innerText = `${score}%`;
+        feedbackMsg.classList.add('show-feedback');
+
+        // Logic-based Animations
+        if (score === 100) {
+            // PERFECT SCORE: Confetti Storm
+            feedbackMsg.innerText = "PERFECT! You've mastered this unit! 🏆";
+            feedbackMsg.style.color = "var(--accent)";
+            
+            const duration = 3 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#2dd4bf', '#ffffff'] });
+                confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#2dd4bf', '#ffffff'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+
+        } else if (score >= 80) {
+            // GREAT SCORE: Standard Confetti Burst
+            feedbackMsg.innerText = "Awesome job! You're nearly there. 🌟";
+            feedbackMsg.style.color = "var(--accent)";
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+
+        } else if (score >= 60) {
+            // PASSING: Pulse effect
+            feedbackMsg.innerText = "Good effort. Review the marked red questions! 👍";
+            feedbackMsg.style.color = "var(--warning)";
+
+        } else {
+            // NEEDS WORK: Shake animation
+            feedbackMsg.innerText = "Don't give up! Review the foundations and try again. 💪";
+            feedbackMsg.style.color = "var(--error)";
+            document.getElementById('animation-zone').classList.add('shake');
+        }
+
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    // Initialize on load
+    window.onload = init;
+</script>
+
+</body>
+</html>
+
+

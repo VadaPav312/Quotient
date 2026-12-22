@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice · Quotient</title>
+  <meta name="description" content="Paste a problem and get unlimited practice like it, with step-by-step solutions. Plus a 1,260-problem bank.">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <link rel="stylesheet" href="/assets/css/practice.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjs@14.9.1/lib/browser/math.js"></script>
+  <script type="module" src="/assets/js/pages/practice.js"></script>
+</head>
+<body>
+<main class="app-shell practice">
+  <aside class="chat" id="chat">
+    <div class="chat-head">
+      <div>
+        <h1 class="chat-title">Problem generator</h1>
+        <p class="faint" style="font-size:13px">Paste problems or name a topic. Ask how to solve anything.</p>
+      </div>
+      <button class="btn btn-ghost btn-icon btn-sm" id="chat-clear" title="New conversation"></button>
+    </div>
+    <div class="chat-log scroll-y" id="chat-log"></div>
+    <div class="chat-compose">
+      <div class="chat-opts">
+        <label class="mini-field">Count
+          <select class="select select-sm" id="opt-count"><option>3</option><option selected>5</option><option>8</option><option>10</option></select>
+        </label>
+        <label class="mini-field">Difficulty
+          <select class="select select-sm" id="opt-diff"><option value="">Same as mine</option><option value="easy">Easier</option><option value="hard">Harder</option><option value="mixed">Mixed</option></select>
+        </label>
+      </div>
+      <form class="composer" id="composer">
+        <textarea id="chat-input" rows="1" placeholder="e.g. 5 problems like d/dx sin(3x²)"></textarea>
+        <button class="btn btn-primary btn-icon" id="send" type="submit" aria-label="Send"></button>
+      </form>
+    </div>
+  </aside>
+
+  <section class="work scroll-y" id="work">
+    <div class="work-head">
+      <div class="seg" id="mode-seg">
+        <button data-value="ai" class="on">AI set</button>
+        <button data-value="bank">Problem bank</button>
+      </div>
+      <div class="row" id="bank-picks" hidden>
+        <select class="select" id="bank-course" style="width:auto"></select>
+        <select class="select" id="bank-topic" style="width:auto;max-width:280px"></select>
+      </div>
+      <div class="spacer"></div>
+      <span class="faint mono" id="score"></span>
+    </div>
+    <div class="work-body" id="work-body"></div>
+  </section>
+</main>
+</body>
+</html>

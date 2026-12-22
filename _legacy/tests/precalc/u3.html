@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Precalculus Unit 3 Practice Test | MathAssist</title>
+  <script src="../profile.js"></script>
+  <script src="../math-format.js" defer></script>
+  <script src="../test-shell.js" defer></script>
+  <link rel="stylesheet" href="../shared-test.css">
+  <style>#ma-version-hint{text-align:center;color:#94a3b8;font-size:.85rem;margin-bottom:.8rem}</style>
+</head>
+<body>
+  <header>
+    <a href="../index.html" class="logo"><span class="logo-text">MathAssist</span></a>
+    <nav><a href="../tests.html" class="ma-quit-test" id="ma-quit-test">Quit Test</a></nav>
+  </header>
+
+  <div class="container">
+    <div class="test-info">
+      <h1 id="unit-title">Trigonometric Functions</h1>
+      <p id="test-id" data-course="Precalculus" data-unit="3">Precalculus · Unit 3 · Version :</p>
+    </div>
+    <div id="quiz-container"></div>
+    <button id="submit-btn">Finish &amp; Grade</button>
+    <div id="animation-zone">
+      <div id="score-val" class="score-display"></div>
+      <div id="feedback-msg" class="feedback-text"></div>
+    </div>
+  </div>
+
+  <script>
+    const testBank = [
+ {
+  "id": "Test Version A-01",
+  "title": "Trigonometric Functions",
+  "questions": [
+   {
+    "q": "Evaluate $\\sin\\left(pi/4\\right)$.",
+    "a": "sqrt(2)/2",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\cos\\left(pi/6\\right)$.",
+    "a": "sqrt(3)/2",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\tan\\left(\\frac{\\pi}{4}\\right)$.",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "Convert $45^\\circ$ to radians — answer like \"pi/3\".",
+    "a": "pi/4",
+    "d": "easy"
+   },
+   {
+    "q": "What is the amplitude of $y = 5\\sin(x)$?",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "What is the period of $y = \\sin(4x)$? Answer like \"2pi/3\" (reduced).",
+    "a": "2pi/4",
+    "d": "easy"
+   },
+   {
+    "q": "In Quadrant 2, which is positive — $\\sin$, $\\cos$, or $\\tan$? Answer \"sin\", \"cos\", \"tan\", or \"both\" (if two of them).",
+    "a": "sin",
+    "d": "moderate"
+   },
+   {
+    "q": "If $\\cos\\theta = \\frac{2}{5}$ with $\\theta$ in Quadrant I, find $\\sin\\theta$.",
+    "a": "0.917",
+    "d": "moderate"
+   },
+   {
+    "q": "A sine wave $y = A\\sin(Bx)$ has period $\\dfrac{2\\pi}{2}$. What is $B$?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "On $[0, 2\\pi)$, how many solutions does $\\cos x = 0$ have?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "If $\\sin\\theta = \\frac{3}{10}$ with $\\theta$ in Quadrant I, compute $\\cos\\theta$ (decimal to 3 places if irrational).",
+    "a": "0.954",
+    "d": "moderate"
+   },
+   {
+    "q": "What is the period of $y = \\cos(2x)$? Answer like \"pi\" or \"2pi/3\" (reduced).",
+    "a": "pi",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\tan\\left(\\frac{\\pi}{6}\\right)$ — answer \"sqrt(3)/3\" style or 1.",
+    "a": "sqrt(3)/3",
+    "d": "moderate"
+   },
+   {
+    "q": "What is the reference angle (in degrees, number only) of $39^\\circ$ if $39^\\circ$ lies in Quadrant II (i.e. $90 < 39 < 180$)?",
+    "a": "39",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert $240^\\circ$ to radians — answer like \"7pi/6\".",
+    "a": "4pi/3",
+    "d": "hard"
+   },
+   {
+    "q": "If $\\sin\\theta = \\frac{5}{9}$ with $\\theta$ in Quadrant II, find $\\cos\\theta$ (negative).",
+    "a": "-0.831",
+    "d": "hard"
+   },
+   {
+    "q": "The graph of $y = 3\\sin(x) -3$ has midline $y = ?$ — answer like \"y = 2\" or \"y = -2\".",
+    "a": "y = -3",
+    "d": "hard"
+   },
+   {
+    "q": "What is the period of $y = \\tan(4x)$, as a decimal to 3 places (e.g. 1.047)?",
+    "a": "0.785",
+    "d": "hard"
+   },
+   {
+    "q": "On $[0, 2\\pi)$, solve $\\cos x = -\\frac{1}{2}$. The two solutions are $\\frac{2\\pi}{3}$ and $\\frac{4\\pi}{3}$. Enter their SUM in pi-notation (e.g. \"2pi\").",
+    "a": "2pi",
+    "d": "hard"
+   },
+   {
+    "q": "Compute $\\cos\\theta - \\sin\\theta$ for $\\theta = pi/2$ (decimal, 3 places — may be negative or \"0\").",
+    "a": "-1",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version B-02",
+  "title": "Trigonometric Functions",
+  "questions": [
+   {
+    "q": "Evaluate $\\sin\\left(pi/6\\right)$.",
+    "a": "1/2",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\cos\\left(pi/4\\right)$.",
+    "a": "sqrt(2)/2",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\tan\\left(\\frac{\\pi}{4}\\right)$.",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "Convert $90^\\circ$ to radians — answer like \"pi/3\".",
+    "a": "pi/2",
+    "d": "easy"
+   },
+   {
+    "q": "What is the amplitude of $y = 3\\sin(x)$?",
+    "a": "3",
+    "d": "easy"
+   },
+   {
+    "q": "What is the period of $y = \\sin(1x)$? Answer like \"2pi/3\" (reduced).",
+    "a": "2pi",
+    "d": "easy"
+   },
+   {
+    "q": "In Quadrant 1, which is positive — $\\sin$, $\\cos$, or $\\tan$? Answer \"sin\", \"cos\", \"tan\", or \"both\" (if two of them).",
+    "a": "both",
+    "d": "moderate"
+   },
+   {
+    "q": "If $\\cos\\theta = \\frac{1}{6}$ with $\\theta$ in Quadrant I, find $\\sin\\theta$.",
+    "a": "0.986",
+    "d": "moderate"
+   },
+   {
+    "q": "A sine wave $y = A\\sin(Bx)$ has period $\\dfrac{2\\pi}{4}$. What is $B$?",
+    "a": "4",
+    "d": "moderate"
+   },
+   {
+    "q": "On $[0, 2\\pi)$, how many solutions does $\\cos x = 0$ have?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "If $\\sin\\theta = \\frac{7}{9}$ with $\\theta$ in Quadrant I, compute $\\cos\\theta$ (decimal to 3 places if irrational).",
+    "a": "0.629",
+    "d": "moderate"
+   },
+   {
+    "q": "What is the period of $y = \\cos(6x)$? Answer like \"pi\" or \"2pi/3\" (reduced).",
+    "a": "2pi/6",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\tan\\left(\\frac{\\pi}{6}\\right)$ — answer \"sqrt(3)/3\" style or 1.",
+    "a": "sqrt(3)/3",
+    "d": "moderate"
+   },
+   {
+    "q": "What is the reference angle (in degrees, number only) of $69^\\circ$ if $69^\\circ$ lies in Quadrant II (i.e. $90 < 69 < 180$)?",
+    "a": "69",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert $225^\\circ$ to radians — answer like \"7pi/6\".",
+    "a": "5pi/4",
+    "d": "hard"
+   },
+   {
+    "q": "If $\\sin\\theta = \\frac{8}{9}$ with $\\theta$ in Quadrant II, find $\\cos\\theta$ (negative).",
+    "a": "-0.458",
+    "d": "hard"
+   },
+   {
+    "q": "The graph of $y = 3\\sin(x) -2$ has midline $y = ?$ — answer like \"y = 2\" or \"y = -2\".",
+    "a": "y = -2",
+    "d": "hard"
+   },
+   {
+    "q": "What is the period of $y = \\tan(2x)$, as a decimal to 3 places (e.g. 1.047)?",
+    "a": "1.571",
+    "d": "hard"
+   },
+   {
+    "q": "On $[0, 2\\pi)$, solve $\\cos x = -\\frac{1}{2}$. The two solutions are $\\frac{2\\pi}{3}$ and $\\frac{4\\pi}{3}$. Enter their SUM in pi-notation (e.g. \"2pi\").",
+    "a": "2pi",
+    "d": "hard"
+   },
+   {
+    "q": "Compute $\\cos\\theta - \\sin\\theta$ for $\\theta = pi/3$ (decimal, 3 places — may be negative or \"0\").",
+    "a": "0.366",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version C-03",
+  "title": "Trigonometric Functions",
+  "questions": [
+   {
+    "q": "Evaluate $\\sin\\left(pi/3\\right)$.",
+    "a": "sqrt(3)/2",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\cos\\left(pi/3\\right)$.",
+    "a": "1/2",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\tan\\left(\\frac{\\pi}{4}\\right)$.",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "Convert $30^\\circ$ to radians — answer like \"pi/3\".",
+    "a": "pi/6",
+    "d": "easy"
+   },
+   {
+    "q": "What is the amplitude of $y = 4\\sin(x)$?",
+    "a": "4",
+    "d": "easy"
+   },
+   {
+    "q": "What is the period of $y = \\sin(6x)$? Answer like \"2pi/3\" (reduced).",
+    "a": "2pi/6",
+    "d": "easy"
+   },
+   {
+    "q": "In Quadrant 4, which is positive — $\\sin$, $\\cos$, or $\\tan$? Answer \"sin\", \"cos\", \"tan\", or \"both\" (if two of them).",
+    "a": "cos",
+    "d": "moderate"
+   },
+   {
+    "q": "If $\\cos\\theta = \\frac{7}{9}$ with $\\theta$ in Quadrant I, find $\\sin\\theta$.",
+    "a": "0.629",
+    "d": "moderate"
+   },
+   {
+    "q": "A sine wave $y = A\\sin(Bx)$ has period $\\dfrac{2\\pi}{3}$. What is $B$?",
+    "a": "3",
+    "d": "moderate"
+   },
+   {
+    "q": "On $[0, 2\\pi)$, how many solutions does $\\cos x = 0$ have?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "If $\\sin\\theta = \\frac{1}{9}$ with $\\theta$ in Quadrant I, compute $\\cos\\theta$ (decimal to 3 places if irrational).",
+    "a": "0.994",
+    "d": "moderate"
+   },
+   {
+    "q": "What is the period of $y = \\cos(4x)$? Answer like \"pi\" or \"2pi/3\" (reduced).",
+    "a": "2pi/4",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\tan\\left(\\frac{\\pi}{6}\\right)$ — answer \"sqrt(3)/3\" style or 1.",
+    "a": "sqrt(3)/3",
+    "d": "moderate"
+   },
+   {
+    "q": "What is the reference angle (in degrees, number only) of $36^\\circ$ if $36^\\circ$ lies in Quadrant II (i.e. $90 < 36 < 180$)?",
+    "a": "36",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert $330^\\circ$ to radians — answer like \"7pi/6\".",
+    "a": "11pi/6",
+    "d": "hard"
+   },
+   {
+    "q": "If $\\sin\\theta = \\frac{9}{11}$ with $\\theta$ in Quadrant II, find $\\cos\\theta$ (negative).",
+    "a": "-0.575",
+    "d": "hard"
+   },
+   {
+    "q": "The graph of $y = 3\\sin(x) -1$ has midline $y = ?$ — answer like \"y = 2\" or \"y = -2\".",
+    "a": "y = -1",
+    "d": "hard"
+   },
+   {
+    "q": "What is the period of $y = \\tan(3x)$, as a decimal to 3 places (e.g. 1.047)?",
+    "a": "1.047",
+    "d": "hard"
+   },
+   {
+    "q": "On $[0, 2\\pi)$, solve $\\cos x = -\\frac{1}{2}$. The two solutions are $\\frac{2\\pi}{3}$ and $\\frac{4\\pi}{3}$. Enter their SUM in pi-notation (e.g. \"2pi\").",
+    "a": "2pi",
+    "d": "hard"
+   },
+   {
+    "q": "Compute $\\cos\\theta - \\sin\\theta$ for $\\theta = pi/6$ (decimal, 3 places — may be negative or \"0\").",
+    "a": "-0.366",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version D-04",
+  "title": "Trigonometric Functions",
+  "questions": [
+   {
+    "q": "Evaluate $\\sin\\left(pi/6\\right)$.",
+    "a": "1/2",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\cos\\left(pi/6\\right)$.",
+    "a": "sqrt(3)/2",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\tan\\left(\\frac{\\pi}{4}\\right)$.",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "Convert $60^\\circ$ to radians — answer like \"pi/3\".",
+    "a": "pi/3",
+    "d": "easy"
+   },
+   {
+    "q": "What is the amplitude of $y = 2\\sin(x)$?",
+    "a": "2",
+    "d": "easy"
+   },
+   {
+    "q": "What is the period of $y = \\sin(3x)$? Answer like \"2pi/3\" (reduced).",
+    "a": "2pi/3",
+    "d": "easy"
+   },
+   {
+    "q": "In Quadrant 3, which is positive — $\\sin$, $\\cos$, or $\\tan$? Answer \"sin\", \"cos\", \"tan\", or \"both\" (if two of them).",
+    "a": "tan",
+    "d": "moderate"
+   },
+   {
+    "q": "If $\\cos\\theta = \\frac{2}{3}$ with $\\theta$ in Quadrant I, find $\\sin\\theta$.",
+    "a": "0.745",
+    "d": "moderate"
+   },
+   {
+    "q": "A sine wave $y = A\\sin(Bx)$ has period $\\dfrac{2\\pi}{6}$. What is $B$?",
+    "a": "6",
+    "d": "moderate"
+   },
+   {
+    "q": "On $[0, 2\\pi)$, how many solutions does $\\cos x = 0$ have?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "If $\\sin\\theta = \\frac{2}{3}$ with $\\theta$ in Quadrant I, compute $\\cos\\theta$ (decimal to 3 places if irrational).",
+    "a": "0.745",
+    "d": "moderate"
+   },
+   {
+    "q": "What is the period of $y = \\cos(3x)$? Answer like \"pi\" or \"2pi/3\" (reduced).",
+    "a": "2pi/3",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\tan\\left(\\frac{\\pi}{6}\\right)$ — answer \"sqrt(3)/3\" style or 1.",
+    "a": "sqrt(3)/3",
+    "d": "moderate"
+   },
+   {
+    "q": "What is the reference angle (in degrees, number only) of $114^\\circ$ if $114^\\circ$ lies in Quadrant II (i.e. $90 < 114 < 180$)?",
+    "a": "66",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert $300^\\circ$ to radians — answer like \"7pi/6\".",
+    "a": "5pi/3",
+    "d": "hard"
+   },
+   {
+    "q": "If $\\sin\\theta = \\frac{1}{2}$ with $\\theta$ in Quadrant II, find $\\cos\\theta$ (negative).",
+    "a": "-0.866",
+    "d": "hard"
+   },
+   {
+    "q": "The graph of $y = 3\\sin(x) -4$ has midline $y = ?$ — answer like \"y = 2\" or \"y = -2\".",
+    "a": "y = -4",
+    "d": "hard"
+   },
+   {
+    "q": "What is the period of $y = \\tan(2x)$, as a decimal to 3 places (e.g. 1.047)?",
+    "a": "1.571",
+    "d": "hard"
+   },
+   {
+    "q": "On $[0, 2\\pi)$, solve $\\cos x = -\\frac{1}{2}$. The two solutions are $\\frac{2\\pi}{3}$ and $\\frac{4\\pi}{3}$. Enter their SUM in pi-notation (e.g. \"2pi\").",
+    "a": "2pi",
+    "d": "hard"
+   },
+   {
+    "q": "Compute $\\cos\\theta - \\sin\\theta$ for $\\theta = pi/4$ (decimal, 3 places — may be negative or \"0\").",
+    "a": "0",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version E-05",
+  "title": "Trigonometric Functions",
+  "questions": [
+   {
+    "q": "Evaluate $\\sin\\left(pi/6\\right)$.",
+    "a": "1/2",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\cos\\left(pi/4\\right)$.",
+    "a": "sqrt(2)/2",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\tan\\left(\\frac{\\pi}{4}\\right)$.",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "Convert $30^\\circ$ to radians — answer like \"pi/3\".",
+    "a": "pi/6",
+    "d": "easy"
+   },
+   {
+    "q": "What is the amplitude of $y = 6\\sin(x)$?",
+    "a": "6",
+    "d": "easy"
+   },
+   {
+    "q": "What is the period of $y = \\sin(2x)$? Answer like \"2pi/3\" (reduced).",
+    "a": "pi",
+    "d": "easy"
+   },
+   {
+    "q": "In Quadrant 4, which is positive — $\\sin$, $\\cos$, or $\\tan$? Answer \"sin\", \"cos\", \"tan\", or \"both\" (if two of them).",
+    "a": "cos",
+    "d": "moderate"
+   },
+   {
+    "q": "If $\\cos\\theta = \\frac{1}{5}$ with $\\theta$ in Quadrant I, find $\\sin\\theta$.",
+    "a": "0.98",
+    "d": "moderate"
+   },
+   {
+    "q": "A sine wave $y = A\\sin(Bx)$ has period $\\dfrac{2\\pi}{5}$. What is $B$?",
+    "a": "5",
+    "d": "moderate"
+   },
+   {
+    "q": "On $[0, 2\\pi)$, how many solutions does $\\cos x = 0$ have?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "If $\\sin\\theta = \\frac{3}{4}$ with $\\theta$ in Quadrant I, compute $\\cos\\theta$ (decimal to 3 places if irrational).",
+    "a": "0.661",
+    "d": "moderate"
+   },
+   {
+    "q": "What is the period of $y = \\cos(4x)$? Answer like \"pi\" or \"2pi/3\" (reduced).",
+    "a": "2pi/4",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\tan\\left(\\frac{\\pi}{6}\\right)$ — answer \"sqrt(3)/3\" style or 1.",
+    "a": "sqrt(3)/3",
+    "d": "moderate"
+   },
+   {
+    "q": "What is the reference angle (in degrees, number only) of $40^\\circ$ if $40^\\circ$ lies in Quadrant II (i.e. $90 < 40 < 180$)?",
+    "a": "40",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert $210^\\circ$ to radians — answer like \"7pi/6\".",
+    "a": "7pi/6",
+    "d": "hard"
+   },
+   {
+    "q": "If $\\sin\\theta = \\frac{6}{7}$ with $\\theta$ in Quadrant II, find $\\cos\\theta$ (negative).",
+    "a": "-0.515",
+    "d": "hard"
+   },
+   {
+    "q": "The graph of $y = 3\\sin(x) -5$ has midline $y = ?$ — answer like \"y = 2\" or \"y = -2\".",
+    "a": "y = -5",
+    "d": "hard"
+   },
+   {
+    "q": "What is the period of $y = \\tan(3x)$, as a decimal to 3 places (e.g. 1.047)?",
+    "a": "1.047",
+    "d": "hard"
+   },
+   {
+    "q": "On $[0, 2\\pi)$, solve $\\cos x = -\\frac{1}{2}$. The two solutions are $\\frac{2\\pi}{3}$ and $\\frac{4\\pi}{3}$. Enter their SUM in pi-notation (e.g. \"2pi\").",
+    "a": "2pi",
+    "d": "hard"
+   },
+   {
+    "q": "Compute $\\cos\\theta - \\sin\\theta$ for $\\theta = pi/3$ (decimal, 3 places — may be negative or \"0\").",
+    "a": "0.366",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version F-06",
+  "title": "Trigonometric Functions",
+  "questions": [
+   {
+    "q": "Evaluate $\\sin\\left(pi/6\\right)$.",
+    "a": "1/2",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\cos\\left(pi/3\\right)$.",
+    "a": "1/2",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\tan\\left(\\frac{\\pi}{4}\\right)$.",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "Convert $60^\\circ$ to radians — answer like \"pi/3\".",
+    "a": "pi/3",
+    "d": "easy"
+   },
+   {
+    "q": "What is the amplitude of $y = 6\\sin(x)$?",
+    "a": "6",
+    "d": "easy"
+   },
+   {
+    "q": "What is the period of $y = \\sin(2x)$? Answer like \"2pi/3\" (reduced).",
+    "a": "pi",
+    "d": "easy"
+   },
+   {
+    "q": "In Quadrant 3, which is positive — $\\sin$, $\\cos$, or $\\tan$? Answer \"sin\", \"cos\", \"tan\", or \"both\" (if two of them).",
+    "a": "tan",
+    "d": "moderate"
+   },
+   {
+    "q": "If $\\cos\\theta = \\frac{4}{7}$ with $\\theta$ in Quadrant I, find $\\sin\\theta$.",
+    "a": "0.821",
+    "d": "moderate"
+   },
+   {
+    "q": "A sine wave $y = A\\sin(Bx)$ has period $\\dfrac{2\\pi}{2}$. What is $B$?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "On $[0, 2\\pi)$, how many solutions does $\\cos x = 0$ have?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "If $\\sin\\theta = \\frac{7}{11}$ with $\\theta$ in Quadrant I, compute $\\cos\\theta$ (decimal to 3 places if irrational).",
+    "a": "0.771",
+    "d": "moderate"
+   },
+   {
+    "q": "What is the period of $y = \\cos(4x)$? Answer like \"pi\" or \"2pi/3\" (reduced).",
+    "a": "2pi/4",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\tan\\left(\\frac{\\pi}{6}\\right)$ — answer \"sqrt(3)/3\" style or 1.",
+    "a": "sqrt(3)/3",
+    "d": "moderate"
+   },
+   {
+    "q": "What is the reference angle (in degrees, number only) of $43^\\circ$ if $43^\\circ$ lies in Quadrant II (i.e. $90 < 43 < 180$)?",
+    "a": "43",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert $315^\\circ$ to radians — answer like \"7pi/6\".",
+    "a": "7pi/4",
+    "d": "hard"
+   },
+   {
+    "q": "If $\\sin\\theta = \\frac{3}{8}$ with $\\theta$ in Quadrant II, find $\\cos\\theta$ (negative).",
+    "a": "-0.927",
+    "d": "hard"
+   },
+   {
+    "q": "The graph of $y = 3\\sin(x) -5$ has midline $y = ?$ — answer like \"y = 2\" or \"y = -2\".",
+    "a": "y = -5",
+    "d": "hard"
+   },
+   {
+    "q": "What is the period of $y = \\tan(4x)$, as a decimal to 3 places (e.g. 1.047)?",
+    "a": "0.785",
+    "d": "hard"
+   },
+   {
+    "q": "On $[0, 2\\pi)$, solve $\\cos x = -\\frac{1}{2}$. The two solutions are $\\frac{2\\pi}{3}$ and $\\frac{4\\pi}{3}$. Enter their SUM in pi-notation (e.g. \"2pi\").",
+    "a": "2pi",
+    "d": "hard"
+   },
+   {
+    "q": "Compute $\\cos\\theta - \\sin\\theta$ for $\\theta = pi/2$ (decimal, 3 places — may be negative or \"0\").",
+    "a": "-1",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version G-07",
+  "title": "Trigonometric Functions",
+  "questions": [
+   {
+    "q": "Evaluate $\\sin\\left(pi/4\\right)$.",
+    "a": "sqrt(2)/2",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\cos\\left(pi/6\\right)$.",
+    "a": "sqrt(3)/2",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\tan\\left(\\frac{\\pi}{4}\\right)$.",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "Convert $60^\\circ$ to radians — answer like \"pi/3\".",
+    "a": "pi/3",
+    "d": "easy"
+   },
+   {
+    "q": "What is the amplitude of $y = 4\\sin(x)$?",
+    "a": "4",
+    "d": "easy"
+   },
+   {
+    "q": "What is the period of $y = \\sin(3x)$? Answer like \"2pi/3\" (reduced).",
+    "a": "2pi/3",
+    "d": "easy"
+   },
+   {
+    "q": "In Quadrant 1, which is positive — $\\sin$, $\\cos$, or $\\tan$? Answer \"sin\", \"cos\", \"tan\", or \"both\" (if two of them).",
+    "a": "both",
+    "d": "moderate"
+   },
+   {
+    "q": "If $\\cos\\theta = \\frac{1}{2}$ with $\\theta$ in Quadrant I, find $\\sin\\theta$.",
+    "a": "0.866",
+    "d": "moderate"
+   },
+   {
+    "q": "A sine wave $y = A\\sin(Bx)$ has period $\\dfrac{2\\pi}{4}$. What is $B$?",
+    "a": "4",
+    "d": "moderate"
+   },
+   {
+    "q": "On $[0, 2\\pi)$, how many solutions does $\\cos x = 0$ have?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "If $\\sin\\theta = \\frac{1}{4}$ with $\\theta$ in Quadrant I, compute $\\cos\\theta$ (decimal to 3 places if irrational).",
+    "a": "0.968",
+    "d": "moderate"
+   },
+   {
+    "q": "What is the period of $y = \\cos(2x)$? Answer like \"pi\" or \"2pi/3\" (reduced).",
+    "a": "pi",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\tan\\left(\\frac{\\pi}{6}\\right)$ — answer \"sqrt(3)/3\" style or 1.",
+    "a": "sqrt(3)/3",
+    "d": "moderate"
+   },
+   {
+    "q": "What is the reference angle (in degrees, number only) of $61^\\circ$ if $61^\\circ$ lies in Quadrant II (i.e. $90 < 61 < 180$)?",
+    "a": "61",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert $330^\\circ$ to radians — answer like \"7pi/6\".",
+    "a": "11pi/6",
+    "d": "hard"
+   },
+   {
+    "q": "If $\\sin\\theta = \\frac{2}{3}$ with $\\theta$ in Quadrant II, find $\\cos\\theta$ (negative).",
+    "a": "-0.745",
+    "d": "hard"
+   },
+   {
+    "q": "The graph of $y = 3\\sin(x) -2$ has midline $y = ?$ — answer like \"y = 2\" or \"y = -2\".",
+    "a": "y = -2",
+    "d": "hard"
+   },
+   {
+    "q": "What is the period of $y = \\tan(2x)$, as a decimal to 3 places (e.g. 1.047)?",
+    "a": "1.571",
+    "d": "hard"
+   },
+   {
+    "q": "On $[0, 2\\pi)$, solve $\\cos x = -\\frac{1}{2}$. The two solutions are $\\frac{2\\pi}{3}$ and $\\frac{4\\pi}{3}$. Enter their SUM in pi-notation (e.g. \"2pi\").",
+    "a": "2pi",
+    "d": "hard"
+   },
+   {
+    "q": "Compute $\\cos\\theta - \\sin\\theta$ for $\\theta = pi/6$ (decimal, 3 places — may be negative or \"0\").",
+    "a": "-0.366",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version H-08",
+  "title": "Trigonometric Functions",
+  "questions": [
+   {
+    "q": "Evaluate $\\sin\\left(pi/4\\right)$.",
+    "a": "sqrt(2)/2",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\cos\\left(pi/6\\right)$.",
+    "a": "sqrt(3)/2",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\tan\\left(\\frac{\\pi}{4}\\right)$.",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "Convert $90^\\circ$ to radians — answer like \"pi/3\".",
+    "a": "pi/2",
+    "d": "easy"
+   },
+   {
+    "q": "What is the amplitude of $y = 4\\sin(x)$?",
+    "a": "4",
+    "d": "easy"
+   },
+   {
+    "q": "What is the period of $y = \\sin(3x)$? Answer like \"2pi/3\" (reduced).",
+    "a": "2pi/3",
+    "d": "easy"
+   },
+   {
+    "q": "In Quadrant 4, which is positive — $\\sin$, $\\cos$, or $\\tan$? Answer \"sin\", \"cos\", \"tan\", or \"both\" (if two of them).",
+    "a": "cos",
+    "d": "moderate"
+   },
+   {
+    "q": "If $\\cos\\theta = \\frac{4}{5}$ with $\\theta$ in Quadrant I, find $\\sin\\theta$.",
+    "a": "3/5",
+    "d": "moderate"
+   },
+   {
+    "q": "A sine wave $y = A\\sin(Bx)$ has period $\\dfrac{2\\pi}{5}$. What is $B$?",
+    "a": "5",
+    "d": "moderate"
+   },
+   {
+    "q": "On $[0, 2\\pi)$, how many solutions does $\\cos x = 0$ have?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "If $\\sin\\theta = \\frac{3}{5}$ with $\\theta$ in Quadrant I, compute $\\cos\\theta$ (decimal to 3 places if irrational).",
+    "a": "4/5",
+    "d": "moderate"
+   },
+   {
+    "q": "What is the period of $y = \\cos(3x)$? Answer like \"pi\" or \"2pi/3\" (reduced).",
+    "a": "2pi/3",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\tan\\left(\\frac{\\pi}{6}\\right)$ — answer \"sqrt(3)/3\" style or 1.",
+    "a": "sqrt(3)/3",
+    "d": "moderate"
+   },
+   {
+    "q": "What is the reference angle (in degrees, number only) of $90^\\circ$ if $90^\\circ$ lies in Quadrant II (i.e. $90 < 90 < 180$)?",
+    "a": "90",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert $225^\\circ$ to radians — answer like \"7pi/6\".",
+    "a": "5pi/4",
+    "d": "hard"
+   },
+   {
+    "q": "If $\\sin\\theta = \\frac{3}{13}$ with $\\theta$ in Quadrant II, find $\\cos\\theta$ (negative).",
+    "a": "-0.973",
+    "d": "hard"
+   },
+   {
+    "q": "The graph of $y = 3\\sin(x) -3$ has midline $y = ?$ — answer like \"y = 2\" or \"y = -2\".",
+    "a": "y = -3",
+    "d": "hard"
+   },
+   {
+    "q": "What is the period of $y = \\tan(3x)$, as a decimal to 3 places (e.g. 1.047)?",
+    "a": "1.047",
+    "d": "hard"
+   },
+   {
+    "q": "On $[0, 2\\pi)$, solve $\\cos x = -\\frac{1}{2}$. The two solutions are $\\frac{2\\pi}{3}$ and $\\frac{4\\pi}{3}$. Enter their SUM in pi-notation (e.g. \"2pi\").",
+    "a": "2pi",
+    "d": "hard"
+   },
+   {
+    "q": "Compute $\\cos\\theta - \\sin\\theta$ for $\\theta = pi/3$ (decimal, 3 places — may be negative or \"0\").",
+    "a": "0.366",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version I-09",
+  "title": "Trigonometric Functions",
+  "questions": [
+   {
+    "q": "Evaluate $\\sin\\left(pi/3\\right)$.",
+    "a": "sqrt(3)/2",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\cos\\left(pi/6\\right)$.",
+    "a": "sqrt(3)/2",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\tan\\left(\\frac{\\pi}{4}\\right)$.",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "Convert $45^\\circ$ to radians — answer like \"pi/3\".",
+    "a": "pi/4",
+    "d": "easy"
+   },
+   {
+    "q": "What is the amplitude of $y = 5\\sin(x)$?",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "What is the period of $y = \\sin(4x)$? Answer like \"2pi/3\" (reduced).",
+    "a": "2pi/4",
+    "d": "easy"
+   },
+   {
+    "q": "In Quadrant 3, which is positive — $\\sin$, $\\cos$, or $\\tan$? Answer \"sin\", \"cos\", \"tan\", or \"both\" (if two of them).",
+    "a": "tan",
+    "d": "moderate"
+   },
+   {
+    "q": "If $\\cos\\theta = \\frac{3}{7}$ with $\\theta$ in Quadrant I, find $\\sin\\theta$.",
+    "a": "0.904",
+    "d": "moderate"
+   },
+   {
+    "q": "A sine wave $y = A\\sin(Bx)$ has period $\\dfrac{2\\pi}{3}$. What is $B$?",
+    "a": "3",
+    "d": "moderate"
+   },
+   {
+    "q": "On $[0, 2\\pi)$, how many solutions does $\\cos x = 0$ have?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "If $\\sin\\theta = \\frac{8}{11}$ with $\\theta$ in Quadrant I, compute $\\cos\\theta$ (decimal to 3 places if irrational).",
+    "a": "0.686",
+    "d": "moderate"
+   },
+   {
+    "q": "What is the period of $y = \\cos(2x)$? Answer like \"pi\" or \"2pi/3\" (reduced).",
+    "a": "pi",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\tan\\left(\\frac{\\pi}{6}\\right)$ — answer \"sqrt(3)/3\" style or 1.",
+    "a": "sqrt(3)/3",
+    "d": "moderate"
+   },
+   {
+    "q": "What is the reference angle (in degrees, number only) of $51^\\circ$ if $51^\\circ$ lies in Quadrant II (i.e. $90 < 51 < 180$)?",
+    "a": "51",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert $240^\\circ$ to radians — answer like \"7pi/6\".",
+    "a": "4pi/3",
+    "d": "hard"
+   },
+   {
+    "q": "If $\\sin\\theta = \\frac{7}{12}$ with $\\theta$ in Quadrant II, find $\\cos\\theta$ (negative).",
+    "a": "-0.812",
+    "d": "hard"
+   },
+   {
+    "q": "The graph of $y = 3\\sin(x) -1$ has midline $y = ?$ — answer like \"y = 2\" or \"y = -2\".",
+    "a": "y = -1",
+    "d": "hard"
+   },
+   {
+    "q": "What is the period of $y = \\tan(4x)$, as a decimal to 3 places (e.g. 1.047)?",
+    "a": "0.785",
+    "d": "hard"
+   },
+   {
+    "q": "On $[0, 2\\pi)$, solve $\\cos x = -\\frac{1}{2}$. The two solutions are $\\frac{2\\pi}{3}$ and $\\frac{4\\pi}{3}$. Enter their SUM in pi-notation (e.g. \"2pi\").",
+    "a": "2pi",
+    "d": "hard"
+   },
+   {
+    "q": "Compute $\\cos\\theta - \\sin\\theta$ for $\\theta = pi/4$ (decimal, 3 places — may be negative or \"0\").",
+    "a": "0",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version J-010",
+  "title": "Trigonometric Functions",
+  "questions": [
+   {
+    "q": "Evaluate $\\sin\\left(pi/3\\right)$.",
+    "a": "sqrt(3)/2",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\cos\\left(pi/6\\right)$.",
+    "a": "sqrt(3)/2",
+    "d": "easy"
+   },
+   {
+    "q": "Evaluate $\\tan\\left(\\frac{\\pi}{4}\\right)$.",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "Convert $60^\\circ$ to radians — answer like \"pi/3\".",
+    "a": "pi/3",
+    "d": "easy"
+   },
+   {
+    "q": "What is the amplitude of $y = 3\\sin(x)$?",
+    "a": "3",
+    "d": "easy"
+   },
+   {
+    "q": "What is the period of $y = \\sin(4x)$? Answer like \"2pi/3\" (reduced).",
+    "a": "2pi/4",
+    "d": "easy"
+   },
+   {
+    "q": "In Quadrant 3, which is positive — $\\sin$, $\\cos$, or $\\tan$? Answer \"sin\", \"cos\", \"tan\", or \"both\" (if two of them).",
+    "a": "tan",
+    "d": "moderate"
+   },
+   {
+    "q": "If $\\cos\\theta = \\frac{5}{9}$ with $\\theta$ in Quadrant I, find $\\sin\\theta$.",
+    "a": "0.831",
+    "d": "moderate"
+   },
+   {
+    "q": "A sine wave $y = A\\sin(Bx)$ has period $\\dfrac{2\\pi}{4}$. What is $B$?",
+    "a": "4",
+    "d": "moderate"
+   },
+   {
+    "q": "On $[0, 2\\pi)$, how many solutions does $\\cos x = 0$ have?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "If $\\sin\\theta = \\frac{2}{9}$ with $\\theta$ in Quadrant I, compute $\\cos\\theta$ (decimal to 3 places if irrational).",
+    "a": "0.975",
+    "d": "moderate"
+   },
+   {
+    "q": "What is the period of $y = \\cos(3x)$? Answer like \"pi\" or \"2pi/3\" (reduced).",
+    "a": "2pi/3",
+    "d": "moderate"
+   },
+   {
+    "q": "Evaluate $\\tan\\left(\\frac{\\pi}{6}\\right)$ — answer \"sqrt(3)/3\" style or 1.",
+    "a": "sqrt(3)/3",
+    "d": "moderate"
+   },
+   {
+    "q": "What is the reference angle (in degrees, number only) of $76^\\circ$ if $76^\\circ$ lies in Quadrant II (i.e. $90 < 76 < 180$)?",
+    "a": "76",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert $300^\\circ$ to radians — answer like \"7pi/6\".",
+    "a": "5pi/3",
+    "d": "hard"
+   },
+   {
+    "q": "If $\\sin\\theta = \\frac{1}{3}$ with $\\theta$ in Quadrant II, find $\\cos\\theta$ (negative).",
+    "a": "-0.943",
+    "d": "hard"
+   },
+   {
+    "q": "The graph of $y = 3\\sin(x) -3$ has midline $y = ?$ — answer like \"y = 2\" or \"y = -2\".",
+    "a": "y = -3",
+    "d": "hard"
+   },
+   {
+    "q": "What is the period of $y = \\tan(2x)$, as a decimal to 3 places (e.g. 1.047)?",
+    "a": "1.571",
+    "d": "hard"
+   },
+   {
+    "q": "On $[0, 2\\pi)$, solve $\\cos x = -\\frac{1}{2}$. The two solutions are $\\frac{2\\pi}{3}$ and $\\frac{4\\pi}{3}$. Enter their SUM in pi-notation (e.g. \"2pi\").",
+    "a": "2pi",
+    "d": "hard"
+   },
+   {
+    "q": "Compute $\\cos\\theta - \\sin\\theta$ for $\\theta = pi/4$ (decimal, 3 places — may be negative or \"0\").",
+    "a": "0",
+    "d": "hard"
+   }
+  ]
+ }
+];
+  </script>
+</body>
+</html>

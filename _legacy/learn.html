@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MathAssist | Learn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="profile.js"></script>
+  <script src="curriculum.js"></script>
+  <script src="curriculum-precalc-calc.js"></script>
+  <script src="math-format.js" defer></script>
+  <style>
+    :root {
+      --bg: #0f172a; --bg-2: #0b1223; --card: #111a32; --accent: #2dd4bf; --accent-2: #f59e0b; --accent-3: #8b5cf6;
+      --success: #34d399; --danger: #f87171; --gold: #fbbf24;
+      --text: #e2e8f0; --muted: #94a3b8;
+      --border: rgba(255,255,255,.08); --border-2: rgba(255,255,255,.14);
+      --shadow: 0 20px 60px rgba(0,0,0,.45); --nav-bg: rgba(15,23,42,.75);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text); min-height: 100vh; overflow-x: hidden;
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(45,212,191,.13), transparent 34%),
+        radial-gradient(circle at 84% 8%, rgba(245,158,11,.10), transparent 32%),
+        radial-gradient(circle at 50% 96%, rgba(139,92,246,.10), transparent 40%),
+        linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 100%);
+    }
+    a { color: inherit; text-decoration: none; }
+    main { max-width: 980px; margin: 0 auto; padding: 1.4rem 5vw 6rem; position: relative; z-index: 2; }
+
+    .hero { text-align: center; padding: 1.6rem 0 1rem; }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif; font-size: clamp(2rem, 5vw, 2.9rem); letter-spacing: -.02em;
+      background: linear-gradient(120deg, #fff, #94a3b8 75%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+    }
+    .hero p { color: var(--muted); margin-top: 8px; max-width: 540px; margin-left: auto; margin-right: auto; }
+
+    /* Top stats */
+    .stats { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 14px 0 26px; }
+    .stat {
+      display: flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 14px;
+      background: linear-gradient(155deg, rgba(17,26,50,.85), rgba(11,18,35,.6));
+      border: 1px solid var(--border); font-weight: 700; font-size: .9rem;
+    }
+    .stat .em { font-size: 1.05rem; }
+    .stat b { font-family: 'JetBrains Mono', monospace; }
+    .stat.fire b { color: var(--accent-2); }
+    .stat.xp b { color: var(--accent); }
+    .stat.star b { color: var(--gold); }
+
+    /* ── HOME: subject cards ──────────────────────────────── */
+    .subjects { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 8px; }
+    .subject-card {
+      position: relative; cursor: pointer; text-align: left; overflow: hidden;
+      border-radius: 22px; padding: 1.5rem; border: 1px solid var(--border-2);
+      background: linear-gradient(160deg, color-mix(in srgb, var(--tc) 16%, rgba(17,26,50,.92)), rgba(11,18,35,.85));
+      box-shadow: var(--shadow); transition: transform .2s ease, border-color .2s ease;
+      animation: rise .5s cubic-bezier(.16,1,.3,1) backwards;
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    .subject-card:hover { transform: translateY(-5px); border-color: var(--tc); }
+    .subject-card::after {
+      content: ''; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px; border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--tc) 45%, transparent), transparent 70%); pointer-events: none;
+    }
+    .sc-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .sc-icon {
+      width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; flex-shrink: 0;
+      font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 1.3rem; color: #04121b;
+      background: linear-gradient(150deg, var(--tc), color-mix(in srgb, var(--tc) 55%, #0b1223));
+      box-shadow: 0 8px 22px color-mix(in srgb, var(--tc) 45%, transparent);
+    }
+    /* progress ring */
+    .ring { --p: 0; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
+      background: conic-gradient(var(--tc) calc(var(--p) * 1%), rgba(255,255,255,.08) 0); }
+    .ring i { width: 40px; height: 40px; border-radius: 50%; background: #0c1426; display: grid; place-items: center;
+      font-size: .72rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: #fff; font-style: normal; }
+    .subject-card h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.45rem; color: #fff; margin: 1.1rem 0 4px; }
+    .subject-card .sc-sub { color: var(--muted); font-size: .9rem; line-height: 1.5; min-height: 40px; }
+    .subject-card .sc-meta { display: flex; gap: 14px; margin-top: 14px; font-size: .82rem; color: var(--muted); font-weight: 600; }
+    .subject-card .sc-meta b { color: #fff; font-family: 'JetBrains Mono', monospace; }
+    .sc-cta { margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; font-weight: 800; color: var(--tc); font-size: .92rem; }
+    .sc-cta svg { width: 16px; height: 16px; transition: transform .2s ease; }
+    .subject-card:hover .sc-cta svg { transform: translateX(4px); }
+
+    /* ── shared back / subject header ─────────────────────── */
+    .back { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-weight: 700; font-size: .85rem; margin-bottom: 14px; cursor: pointer; transition: color .2s; }
+    .back:hover { color: var(--accent); }
+    .back svg { width: 16px; height: 16px; }
+
+    .subject-head { display: flex; align-items: center; gap: 16px; margin-bottom: 6px; flex-wrap: wrap; }
+    .subject-head .sh-icon {
+      width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; flex-shrink: 0;
+      font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 1.2rem; color: #04121b;
+      background: linear-gradient(150deg, var(--tc), color-mix(in srgb, var(--tc) 55%, #0b1223));
+    }
+    .subject-head h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.6rem, 4vw, 2.2rem); color: #fff; }
+    .subject-head p { color: var(--muted); font-size: .9rem; margin-top: 2px; }
+
+    .course-progress { margin: 16px 0 6px; padding: 14px 18px; border-radius: 16px;
+      background: linear-gradient(155deg, rgba(17,26,50,.8), rgba(11,18,35,.55)); border: 1px solid var(--border); }
+    .course-progress .top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+    .course-progress .top b { font-family: 'Space Grotesk', sans-serif; font-size: 1.02rem; color: #fff; }
+    .course-progress .top span { font-size: .82rem; color: var(--muted); }
+    .pbar { height: 9px; border-radius: 999px; background: rgba(255,255,255,.07); overflow: hidden; }
+    .pbar i { display: block; height: 100%; width: 0; border-radius: 999px;
+      background: linear-gradient(90deg, var(--tc, var(--accent)), var(--accent-2)); transition: width .8s cubic-bezier(.16,1,.3,1); }
+
+    /* ── placement prompt ─────────────────────────────────── */
+    .placement-card {
+      margin: 18px 0 6px; padding: 1.4rem 1.5rem; border-radius: 20px;
+      background: linear-gradient(150deg, color-mix(in srgb, var(--tc) 12%, rgba(17,26,50,.92)), rgba(11,18,35,.8));
+      border: 1px solid var(--border-2); box-shadow: var(--shadow);
+    }
+    .placement-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; color: #fff; display: flex; align-items: center; gap: 9px; }
+    .placement-card p { color: var(--muted); margin: 8px 0 16px; line-height: 1.55; font-size: .92rem; }
+    .placement-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { border: none; cursor: pointer; font-family: inherit; font-weight: 800; border-radius: 14px; padding: .85rem 1.3rem; font-size: .92rem; transition: transform .18s ease, box-shadow .18s ease; }
+    .btn:active { transform: translateY(2px); }
+    .btn-primary { background: linear-gradient(135deg, var(--tc, var(--accent)), color-mix(in srgb, var(--tc) 60%, #0b1223)); color: #04121b; box-shadow: 0 8px 0 color-mix(in srgb, var(--tc) 40%, #050a16); }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-ghost { background: rgba(255,255,255,.05); color: var(--text); border: 1px solid var(--border-2); }
+    .btn-ghost:hover { border-color: var(--tc); color: #fff; }
+    .placed-note { font-size: .82rem; color: var(--muted); margin: 14px 0 0; }
+    .placed-note a { color: var(--tc, var(--accent)); font-weight: 700; cursor: pointer; }
+
+    /* ── sections + path ──────────────────────────────────── */
+    .section { margin-top: 26px; }
+    .section-head {
+      display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 16px;
+      background: linear-gradient(120deg, color-mix(in srgb, var(--tc) 22%, rgba(17,26,50,.9)), rgba(11,18,35,.7));
+      border: 1px solid var(--border-2); position: sticky; top: 64px; z-index: 5; backdrop-filter: blur(8px);
+    }
+    .section-head .sec-num { font-family: 'JetBrains Mono', monospace; font-size: .7rem; font-weight: 700; letter-spacing: 1px;
+      color: #04121b; background: var(--tc); padding: 3px 8px; border-radius: 7px; }
+    .section-head h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; color: #fff; }
+    .section-head .sec-count { margin-left: auto; font-size: .78rem; color: var(--muted); font-weight: 600; }
+
+    .path { position: relative; padding: 18px 0 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .node-wrap { position: relative; width: 100%; display: flex; justify-content: center; }
+    .node-wrap[data-side="l"] { transform: translateX(-86px); }
+    .node-wrap[data-side="r"] { transform: translateX(86px); }
+    @media (max-width: 520px) {
+      .node-wrap[data-side="l"] { transform: translateX(-48px); }
+      .node-wrap[data-side="r"] { transform: translateX(48px); }
+    }
+    .node { position: relative; width: 92px; cursor: pointer; text-align: center; animation: pop .4s cubic-bezier(.16,1,.3,1) backwards; }
+    @keyframes pop { from { opacity: 0; transform: scale(.8) translateY(10px); } to { opacity: 1; transform: none; } }
+    .bubble {
+      width: 76px; height: 76px; margin: 0 auto; border-radius: 50%;
+      display: grid; place-items: center; position: relative;
+      font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 1.35rem; color: #04121b;
+      background: linear-gradient(160deg, var(--tc, var(--accent)), color-mix(in srgb, var(--tc, var(--accent)) 55%, #0b1223));
+      box-shadow: 0 8px 0 color-mix(in srgb, var(--tc, var(--accent)) 45%, #050a16), 0 14px 26px rgba(0,0,0,.4);
+      border: 3px solid rgba(255,255,255,.18); transition: transform .16s ease;
+    }
+    .node:hover .bubble { transform: translateY(-3px); }
+    .node:active .bubble { transform: translateY(3px); box-shadow: 0 3px 0 color-mix(in srgb, var(--tc, var(--accent)) 45%, #050a16), 0 8px 18px rgba(0,0,0,.4); }
+    .node.placed .bubble { background: linear-gradient(160deg, color-mix(in srgb, var(--tc) 70%, #0b1223), #1a2336); color: #fff; }
+    .node.locked .bubble {
+      background: linear-gradient(160deg, #29354f, #1a2336); color: #64748b;
+      box-shadow: 0 8px 0 #11192b, 0 12px 22px rgba(0,0,0,.35); border-color: rgba(255,255,255,.06); cursor: not-allowed;
+    }
+    .node.current .bubble { animation: bob 1.8s ease-in-out infinite; }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .node.current::before {
+      content: 'START'; position: absolute; top: -26px; left: 50%; transform: translateX(-50%);
+      font-size: .62rem; font-weight: 800; letter-spacing: 1px; color: #04121b; background: var(--gold);
+      padding: 3px 9px; border-radius: 999px; box-shadow: 0 4px 10px rgba(251,191,36,.4); white-space: nowrap;
+    }
+    .bubble .ic { width: 30px; height: 30px; }
+    .node .stars { margin-top: 7px; font-size: .78rem; letter-spacing: 1px; height: 14px; color: var(--gold); }
+    .node .stars .off { color: rgba(255,255,255,.14); }
+    .node .label { margin-top: 4px; font-size: .72rem; color: var(--muted); line-height: 1.25; min-height: 26px; padding: 0 2px; }
+    .node.current .label { color: #fff; font-weight: 700; }
+    .connector { width: 4px; height: 22px; border-radius: 4px; background: repeating-linear-gradient(180deg, rgba(255,255,255,.16) 0 6px, transparent 6px 12px); }
+
+    .signin-note { max-width: 520px; margin: 18px auto 0; text-align: center; font-size: .85rem; color: var(--muted);
+      background: rgba(45,212,191,.06); border: 1px solid rgba(45,212,191,.2); border-radius: 12px; padding: 10px 14px; }
+    .signin-note a { color: var(--accent); font-weight: 700; }
+    .review { text-align:center; margin-top: 26px; }
+    .review a { font-size:.84rem; color: var(--muted); border:1px solid var(--border); padding:8px 14px; border-radius:10px; }
+    .review a:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* ── placement quiz ───────────────────────────────────── */
+    .quiz { max-width: 620px; margin: 0 auto; }
+    .quiz-progress { height: 10px; border-radius: 999px; background: rgba(255,255,255,.07); overflow: hidden; margin-bottom: 6px; }
+    .quiz-progress i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--tc), var(--accent-2)); transition: width .3s ease; }
+    .quiz-meta { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); font-weight: 600; margin-bottom: 18px; }
+    .quiz-card { background: linear-gradient(155deg, rgba(17,26,50,.92), rgba(11,18,35,.7)); border: 1px solid var(--border-2);
+      border-radius: 20px; padding: 1.6rem; box-shadow: var(--shadow); animation: rise .35s cubic-bezier(.16,1,.3,1) backwards; }
+    .quiz-q { font-size: 1.2rem; line-height: 1.5; color: #fff; margin-bottom: 18px; }
+    .choices { display: grid; gap: 10px; }
+    .choice { text-align: left; padding: 14px 16px; border-radius: 14px; cursor: pointer; font-family: inherit; font-size: 1rem; font-weight: 600;
+      background: rgba(255,255,255,.04); border: 1px solid var(--border-2); color: var(--text); transition: all .16s ease; }
+    .choice:hover { border-color: var(--tc); background: color-mix(in srgb, var(--tc) 8%, transparent); transform: translateX(3px); }
+    .choice.correct { border-color: var(--success); background: rgba(52,211,153,.12); color: #fff; }
+    .choice.wrong { border-color: var(--danger); background: rgba(248,113,113,.12); color: #fff; }
+    .choice:disabled { cursor: default; }
+    .quiz-skip { display:block; margin: 16px auto 0; background:none; border:none; color:var(--muted); font-family:inherit; font-weight:700; font-size:.84rem; cursor:pointer; text-decoration: underline; }
+    .quiz-skip:hover { color: var(--accent); }
+    .quiz-result { text-align: center; }
+    .quiz-result .big { font-family: 'Space Grotesk', sans-serif; font-size: 3.2rem; font-weight: 800; color: var(--tc); }
+    .quiz-result h2 { font-family: 'Space Grotesk', sans-serif; color: #fff; margin: 6px 0 8px; }
+    .quiz-result p { color: var(--muted); margin-bottom: 20px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <main>
+    <div id="app"><!-- views render here --></div>
+    <div class="review" id="reviewLink"><a href="library.html">Prefer to read? Open the Resource Library →</a></div>
+  </main>
+
+  <script>
+    (function () {
+      var C = window.MA_CURRICULUM;
+      var app = document.getElementById('app');
+      if (!C || !C.courses) { app.innerHTML = '<p style="color:var(--muted)">Curriculum failed to load.</p>'; return; }
+
+      var MAp = window.MA && window.MA.profile;
+      var signedIn = window.MA && window.MA.auth && window.MA.auth.isAuthenticated();
+
+      // Section grouping (subtopics) per course — ranges of unit ids.
+      var SECTIONS = {
+        alg1: [
+          { title: 'Foundations & Linear Equations', from: 1, to: 5 },
+          { title: 'Systems, Functions & Sequences', from: 6, to: 10 },
+          { title: 'Exponents & Quadratics', from: 11, to: 15 }
+        ],
+        geo: [
+          { title: 'Transformations & Congruence', from: 1, to: 3 },
+          { title: 'Triangles & Solid Geometry', from: 4, to: 6 },
+          { title: 'Circles & Measurement', from: 7, to: 9 }
+        ],
+        alg2: [
+          { title: 'Polynomials & Complex Numbers', from: 1, to: 4 },
+          { title: 'Functions, Radicals & Exponentials', from: 5, to: 8 },
+          { title: 'Advanced Functions & Trig', from: 9, to: 12 }
+        ]
+      };
+
+      function placementKey(course) { return 'mathassist:placement:' + course; }
+      function getPlacedLevel(course) {
+        var n = parseInt(localStorage.getItem(placementKey(course)), 10);
+        return isNaN(n) ? 0 : n;
+      }
+      function setPlacedLevel(course, level) {
+        try { localStorage.setItem(placementKey(course), String(level)); } catch (e) {}
+      }
+
+      // Router: ?view=home|subject|placement & ?course=
+      function route() {
+        var params = new URLSearchParams(location.search);
+        var course = params.get('course');
+        var view = params.get('view') || (course ? 'subject' : 'home');
+        if (view === 'home' || !course || !C.getCourse(course)) return renderHome();
+        if (view === 'placement') return renderPlacement(course);
+        return renderSubject(course);
+      }
+      function go(view, course) {
+        var qs = '?view=' + view + (course ? '&course=' + course : '');
+        history.pushState({ view: view, course: course }, '', qs);
+        route();
+        window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+      }
+      window.addEventListener('popstate', route);
+
+      // ── helpers ──────────────────────────────────────────
+      function escapeHtml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+      function statsHTML() {
+        var p = MAp && MAp.get();
+        var streak = p ? (p.streak || 0) : 0, lvl = p ? (p.level || 1) : 1, xp = p ? (p.xp || 0) : 0;
+        var totalStars = 0;
+        if (p && p.learn) Object.keys(p.learn).forEach(function (k) { totalStars += (p.learn[k].stars || 0); });
+        return '<div class="stats">' +
+          '<div class="stat fire"><span class="em">🔥</span><b>' + streak + '</b> streak</div>' +
+          '<div class="stat xp"><span class="em">⚡</span>Lv <b>' + lvl + '</b> · <b>' + xp + '</b> XP</div>' +
+          '<div class="stat star"><span class="em">⭐</span><b>' + totalStars + '</b> stars</div></div>';
+      }
+      function courseStats(course) {
+        var placed = getPlacedLevel(course.id);
+        var done = 0, stars = 0;
+        course.units.forEach(function (u, i) {
+          var up = MAp ? MAp.getUnit(course.id, u.id) : { stars: 0, completed: false };
+          var isDone = up.completed || (i < placed);
+          if (isDone) { done++; stars += (up.stars || (i < placed ? 3 : 0)); }
+        });
+        var total = course.units.length;
+        return { done: done, total: total, stars: stars, pct: total ? Math.round(done / total * 100) : 0 };
+      }
+
+      // ── HOME view ────────────────────────────────────────
+      function renderHome() {
+        document.getElementById('reviewLink').style.display = '';
+        var cards = C.courses.map(function (c, idx) {
+          var st = courseStats(c);
+          var started = st.done > 0;
+          return '<button class="subject-card" data-course="' + c.id + '" style="--tc:' + c.color + '; animation-delay:' + (idx * 70) + 'ms">' +
+            '<div class="sc-top">' +
+              '<div class="sc-icon">' + c.short + '</div>' +
+              '<div class="ring" style="--p:' + st.pct + '"><i>' + st.pct + '%</i></div>' +
+            '</div>' +
+            '<h2>' + escapeHtml(c.name) + '</h2>' +
+            '<div class="sc-sub">' + courseTagline(c.id) + '</div>' +
+            '<div class="sc-meta"><span><b>' + st.total + '</b> units</span><span><b>' + st.done + '</b> done</span><span><b>' + st.stars + '</b> ⭐</span></div>' +
+            '<div class="sc-cta">' + (started ? 'Continue' : 'Start learning') +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>' +
+          '</button>';
+        }).join('');
+
+        app.innerHTML =
+          '<div class="hero"><h1>Choose your course</h1><p>Pick a subject to begin. Take a quick placement test to skip what you already know, or start from the very beginning.</p></div>' +
+          statsHTML() +
+          '<div class="subjects">' + cards + '</div>' +
+          (signedIn ? '' : '<div class="signin-note">You can learn freely — but <a href="login.html">sign in</a> to save your stars, XP, and streak.</div>');
+
+        app.querySelectorAll('.subject-card').forEach(function (b) {
+          b.onclick = function () { go('subject', b.dataset.course); };
+        });
+      }
+      function courseTagline(id) {
+        return id === 'alg1' ? 'Expressions, equations, lines, functions, and quadratics — the core of Algebra 1.'
+             : id === 'geo'  ? 'Transformations, triangles, circles, and measurement — visual, proof-driven geometry.'
+             : id === 'alg2' ? 'Polynomials, complex numbers, logarithms, and trig — the bridge to precalculus.'
+             : 'Master every unit step by step.';
+      }
+
+      // ── SUBJECT view ─────────────────────────────────────
+      function renderSubject(courseId) {
+        document.getElementById('reviewLink').style.display = '';
+        var course = C.getCourse(courseId);
+        document.documentElement.style.setProperty('--tc', course.color);
+        var placed = getPlacedLevel(courseId);
+        var st = courseStats(course);
+
+        // Compute per-unit status.
+        var prevDone = true, currentIdx = -1;
+        var status = course.units.map(function (u, i) {
+          var up = MAp ? MAp.getUnit(courseId, u.id) : { stars: 0, completed: false };
+          var done = up.completed || (i < placed);
+          var unlocked = (i === 0) || prevDone;
+          var s = done ? (i < placed && !up.completed ? 'placed' : 'done') : (unlocked ? 'open' : 'locked');
+          if (!done && unlocked && currentIdx === -1) currentIdx = i;
+          prevDone = done;
+          return { unit: u, stars: up.stars || (i < placed ? 3 : 0), state: s };
+        });
+
+        var headHTML =
+          '<div class="back" id="backHome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m15 18-6-6 6-6"/></svg> All courses</div>' +
+          '<div class="subject-head" style="--tc:' + course.color + '">' +
+            '<div class="sh-icon">' + course.short + '</div>' +
+            '<div><h1>' + escapeHtml(course.name) + '</h1><p>' + st.done + ' of ' + st.total + ' units complete · ' + st.stars + ' stars earned</p></div>' +
+          '</div>' +
+          '<div class="course-progress" style="--tc:' + course.color + '"><div class="top"><b>Course progress</b><span>' + st.done + ' / ' + st.total + ' units · ' + st.pct + '%</span></div><div class="pbar"><i id="cpFill"></i></div></div>';
+
+        // Placement prompt: only when nothing has been started/placed yet.
+        var placeHTML;
+        if (placed === 0 && st.done === 0) {
+          placeHTML =
+            '<div class="placement-card" style="--tc:' + course.color + '">' +
+              '<h3>🎯 Where should you start?</h3>' +
+              '<p>Not sure how much of ' + escapeHtml(course.name) + ' you already know? Take a 1-minute placement check and we’ll unlock you right where you belong — or just start from Unit 1.</p>' +
+              '<div class="placement-actions">' +
+                '<button class="btn btn-primary" id="takePlacement">Take placement test</button>' +
+                '<button class="btn btn-ghost" id="startBegin">Start from the beginning</button>' +
+              '</div>' +
+            '</div>';
+        } else {
+          placeHTML = '<p class="placed-note">' + (placed > 0 ? '✓ Placement set you to start at Unit ' + (placed + 1) + '. ' : '') +
+            '<a id="retakePlacement">Retake placement test →</a></p>';
+        }
+
+        // Sections (subtopics) → unit nodes.
+        var sections = sectionsFor(course);
+        var sectionsHTML = sections.map(function (sec, si) {
+          var items = status.filter(function (x) { return x.unit.id >= sec.from && x.unit.id <= sec.to; });
+          var doneInSec = items.filter(function (x) { return x.state === 'done' || x.state === 'placed'; }).length;
+          var nodes = items.map(function (x, j) {
+            var i = course.units.indexOf(x.unit);
+            var side = j % 4 === 1 ? 'r' : (j % 4 === 3 ? 'l' : 'c');
+            var isCurrent = (i === currentIdx);
+            var stars = '';
+            for (var s = 0; s < 3; s++) stars += '<span class="' + (s < x.stars ? '' : 'off') + '">★</span>';
+            var inner;
+            if (x.state === 'done' || x.state === 'placed') inner = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#04121b" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>';
+            else if (x.state === 'locked') inner = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+            else inner = String(x.unit.id);
+            return '<div class="node-wrap" data-side="' + side + '">' +
+              '<div class="node ' + x.state + (isCurrent ? ' current' : '') + '" data-unit="' + x.unit.id + '" data-status="' + x.state + '">' +
+                '<div class="bubble">' + inner + '</div>' +
+                '<div class="stars">' + (x.state === 'locked' ? '' : stars) + '</div>' +
+                '<div class="label">' + escapeHtml(x.unit.name) + '</div>' +
+              '</div></div>' +
+              (j < items.length - 1 ? '<div class="connector"></div>' : '');
+          }).join('');
+          return '<div class="section">' +
+            '<div class="section-head" style="--tc:' + course.color + '">' +
+              '<span class="sec-num">SEC ' + (si + 1) + '</span><h3>' + escapeHtml(sec.title) + '</h3>' +
+              '<span class="sec-count">' + doneInSec + '/' + items.length + '</span>' +
+            '</div>' +
+            '<div class="path" style="--tc:' + course.color + '">' + nodes + '</div>' +
+          '</div>';
+        }).join('');
+
+        app.innerHTML = headHTML + placeHTML + sectionsHTML +
+          (signedIn ? '' : '<div class="signin-note">Learning as a guest — <a href="login.html">sign in</a> to save your progress.</div>');
+
+        // wire up
+        var fill = document.getElementById('cpFill');
+        requestAnimationFrame(function () { fill.style.width = st.pct + '%'; });
+        document.getElementById('backHome').onclick = function () { go('home'); };
+        var tp = document.getElementById('takePlacement'); if (tp) tp.onclick = function () { go('placement', courseId); };
+        var sb = document.getElementById('startBegin'); if (sb) sb.onclick = function () { openUnit(courseId, course.units[0].id); };
+        var rp = document.getElementById('retakePlacement'); if (rp) rp.onclick = function () { go('placement', courseId); };
+
+        app.querySelectorAll('.node').forEach(function (n) {
+          n.onclick = function () {
+            if (n.dataset.status === 'locked') {
+              window.MA && window.MA.toast && window.MA.toast('Finish the previous unit to unlock this one.', 'warn', 1800);
+              n.querySelector('.bubble').animate(
+                [{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }],
+                { duration: 260 });
+              return;
+            }
+            openUnit(courseId, parseInt(n.dataset.unit, 10));
+          };
+        });
+      }
+
+      function sectionsFor(course) {
+        var defs = SECTIONS[course.id];
+        if (defs && defs.length) {
+          // Append any units that fall outside the defined ranges into a final catch-all.
+          var maxTo = defs.reduce(function (m, d) { return Math.max(m, d.to); }, 0);
+          var extra = course.units.filter(function (u) { return u.id > maxTo; });
+          var out = defs.slice();
+          if (extra.length) out.push({ title: 'More Topics', from: maxTo + 1, to: 9999 });
+          return out;
+        }
+        // Fallback: chunk into groups of 4.
+        var out2 = [];
+        for (var i = 0; i < course.units.length; i += 4) {
+          var slice = course.units.slice(i, i + 4);
+          out2.push({ title: 'Section ' + (out2.length + 1), from: slice[0].id, to: slice[slice.length - 1].id });
+        }
+        return out2;
+      }
+
+      function openUnit(courseId, unitId) {
+        location.href = 'lesson.html?course=' + courseId + '&unit=' + unitId;
+      }
+
+      // ── PLACEMENT quiz ───────────────────────────────────
+      function renderPlacement(courseId) {
+        document.getElementById('reviewLink').style.display = 'none';
+        var course = C.getCourse(courseId);
+        document.documentElement.style.setProperty('--tc', course.color);
+
+        // One representative question per unit (the first check), in order.
+        var questions = course.units
+          .map(function (u) {
+            var ch = (u.checks && u.checks[0]) ? u.checks[0] : null;
+            return ch ? { unitId: u.id, unitName: u.name, q: ch.q, choices: ch.choices.slice(), answer: ch.answer } : null;
+          })
+          .filter(Boolean);
+
+        var idx = 0, correctStreak = 0, finished = false;
+
+        function paint() {
+          if (idx >= questions.length) return finish(true);
+          var item = questions[idx];
+          var pct = Math.round(idx / questions.length * 100);
+          app.innerHTML =
+            '<div class="back" id="backSubj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m15 18-6-6 6-6"/></svg> Back to ' + escapeHtml(course.name) + '</div>' +
+            '<div class="quiz"><div class="quiz-progress"><i style="width:' + pct + '%"></i></div>' +
+            '<div class="quiz-meta"><span>Placement · ' + escapeHtml(course.name) + '</span><span>Question ' + (idx + 1) + ' of ' + questions.length + '</span></div>' +
+            '<div class="quiz-card"><div class="quiz-q">' + item.q + '</div>' +
+            '<div class="choices">' + item.choices.map(function (c, ci) {
+              return '<button class="choice" data-i="' + ci + '">' + c + '</button>';
+            }).join('') + '</div>' +
+            '<button class="quiz-skip" id="dunno">I don’t know this yet →</button>' +
+            '</div></div>';
+
+          document.getElementById('backSubj').onclick = function () { go('subject', courseId); };
+          if (window.MA_FMT) MA_FMT.typeset(app);
+
+          var choiceBtns = app.querySelectorAll('.choice');
+          choiceBtns.forEach(function (btn) {
+            btn.onclick = function () {
+              var picked = item.choices[parseInt(btn.dataset.i, 10)];
+              var ok = normalize(picked) === normalize(item.answer);
+              choiceBtns.forEach(function (b) {
+                b.disabled = true;
+                if (item.choices[parseInt(b.dataset.i, 10)] === item.answer) b.classList.add('correct');
+              });
+              if (!ok) btn.classList.add('wrong');
+              if (ok) {
+                correctStreak = idx + 1;        // consecutive-from-start correct
+                setTimeout(function () { idx++; paint(); }, 550);
+              } else {
+                // First miss → this is the placement frontier.
+                setTimeout(function () { finish(false); }, 900);
+              }
+            };
+          });
+          document.getElementById('dunno').onclick = function () { finish(false); };
+        }
+
+        function normalize(s) {
+          if (window.MA_FMT && MA_FMT.normalizeAnswer) return MA_FMT.normalizeAnswer(s);
+          return String(s || '').toLowerCase().replace(/\$/g, '').replace(/\s+/g, '');
+        }
+
+        function finish(allCorrect) {
+          if (finished) return; finished = true;
+          var level = allCorrect ? questions.length : correctStreak; // units tested out from the start
+          var testedIds = course.units.slice(0, level).map(function (u) { return u.id; });
+          setPlacedLevel(courseId, level);
+          if (signedIn && MAp && MAp.placeOut) MAp.placeOut(courseId, testedIds);
+
+          var startUnit = level >= course.units.length ? null : level + 1;
+          var headline = allCorrect ? 'You aced it! 🏆' : (level === 0 ? 'Let’s start at the top 🌱' : 'Nicely done! 🚀');
+          var msg = allCorrect
+            ? 'You tested out of every unit in ' + escapeHtml(course.name) + '. You can still replay any lesson for stars and XP.'
+            : (level === 0
+              ? 'No problem — everyone starts somewhere. We’ll begin you at Unit 1 and build up from there.'
+              : 'You tested out of the first <b>' + level + '</b> unit' + (level === 1 ? '' : 's') + '. We’ll start you at <b>Unit ' + (level + 1) + '</b>.');
+
+          app.innerHTML = '<div class="quiz"><div class="quiz-card quiz-result" style="--tc:' + course.color + '">' +
+            '<div class="big">' + level + ' / ' + questions.length + '</div>' +
+            '<h2>' + headline + '</h2><p>' + msg + '</p>' +
+            '<button class="btn btn-primary" id="goLearn" style="--tc:' + course.color + '">' + (startUnit ? 'Start Unit ' + startUnit : 'Back to ' + escapeHtml(course.name)) + '</button>' +
+            '</div></div>';
+          document.getElementById('goLearn').onclick = function () {
+            if (startUnit) openUnit(courseId, startUnit); else go('subject', courseId);
+          };
+          if (!signedIn) {
+            window.MA && window.MA.toast && window.MA.toast('Sign in to save your placement across devices.', 'info', 2600);
+          }
+        }
+
+        paint();
+      }
+
+      route();
+    })();
+  </script>
+</body>
+</html>

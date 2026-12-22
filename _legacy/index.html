@@ -1,0 +1,905 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MathAssist — Math, made clearer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="profile.js"></script>
+  <script src="math-format.js" defer></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-2: #0b1223;
+      --card: #111a32;
+      --accent: #2dd4bf;
+      --accent-2: #f59e0b;
+      --accent-3: #8b5cf6;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-2: rgba(255, 255, 255, 0.14);
+      --nav-bg: rgba(15, 23, 42, 0.7);
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      --grad1-x: 20%; --grad1-y: 20%;
+      --grad2-x: 80%; --grad2-y: 10%;
+      --grid-shift: 0px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      position: relative;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at var(--grad1-x) var(--grad1-y), rgba(45, 212, 191, 0.14), transparent 35%),
+        radial-gradient(circle at var(--grad2-x) var(--grad2-y), rgba(245, 158, 11, 0.12), transparent 32%),
+        radial-gradient(circle at 50% 95%, rgba(139, 92, 246, 0.10), transparent 40%),
+        linear-gradient(180deg, #0b1223 0%, #0f172a 100%);
+      color: var(--text);
+      min-height: 100vh;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.1) transparent;
+    }
+    body::-webkit-scrollbar { width: 6px; }
+    body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 6px; }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Background grid */
+    .bg-grid {
+      position: fixed; inset: 0; z-index: 0;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 140px 140px, 200px 200px;
+      background-position: 0 0, 70px 100px;
+      mix-blend-mode: screen;
+      opacity: 0.08;
+      transform: translateY(var(--grid-shift));
+      transition: transform 140ms ease-out;
+      pointer-events: none;
+    }
+
+    /* Floating orbs */
+    .bg-orbs { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+    .orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(18px); opacity: 0.18;
+      animation: float 22s ease-in-out infinite;
+      background: radial-gradient(circle at 30% 30%, rgba(45, 212, 191, 0.5), rgba(45, 212, 191, 0));
+    }
+    .orb:nth-child(2) {
+      background: radial-gradient(circle at 40% 40%, rgba(245, 158, 11, 0.45), rgba(245, 158, 11, 0));
+      animation-duration: 26s; animation-delay: -6s;
+    }
+    .orb:nth-child(3) {
+      background: radial-gradient(circle at 60% 40%, rgba(139, 92, 246, 0.45), rgba(139, 92, 246, 0));
+      animation-duration: 30s; animation-delay: -10s;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+
+    /* Math symbols floating */
+    .bg-symbols { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+    .bg-symbols span {
+      position: absolute; font-family: 'JetBrains Mono', monospace;
+      color: rgba(255, 255, 255, 0.04); font-weight: 700;
+      animation: drift 36s linear infinite;
+    }
+    .bg-symbols span:nth-child(1) { top: 12%; left: 6%; font-size: 7rem; }
+    .bg-symbols span:nth-child(2) { top: 65%; left: 82%; font-size: 9rem; animation-delay: -8s; animation-duration: 44s; }
+    .bg-symbols span:nth-child(3) { top: 28%; left: 48%; font-size: 5rem; animation-delay: -22s; animation-duration: 50s; }
+    .bg-symbols span:nth-child(4) { top: 78%; left: 12%; font-size: 8rem; animation-delay: -5s; animation-duration: 40s; }
+    .bg-symbols span:nth-child(5) { top: 18%; left: 78%; font-size: 6rem; animation-delay: -16s; animation-duration: 46s; }
+    @keyframes drift {
+      0% { transform: translate(0,0) rotate(0); }
+      50% { transform: translate(40px,-50px) rotate(180deg); }
+      100% { transform: translate(0,0) rotate(360deg); }
+    }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 14px 6vw;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1.3rem;
+      display: flex; gap: 10px; align-items: center;
+    }
+    .logo-icon {
+      width: 28px; height: 28px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-radius: 6px; flex-shrink: 0;
+      box-shadow: 0 0 20px rgba(45, 212, 191, 0.3);
+      animation: logoPulse 4s ease-in-out infinite;
+    }
+    @keyframes logoPulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(45, 212, 191, 0.3); }
+      50% { box-shadow: 0 0 28px rgba(245, 158, 11, 0.4); }
+    }
+    .logo-text { color: var(--text); }
+
+    nav { display: flex; gap: 12px; }
+    nav a {
+      padding: 10px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text); font-weight: 600; font-size: 0.88rem;
+      transition: all 220ms ease;
+    }
+    nav a:hover {
+      transform: translateY(-2px);
+      border-color: rgba(45, 212, 191, 0.6);
+      background: rgba(45, 212, 191, 0.08);
+      box-shadow: 0 12px 30px rgba(45, 212, 191, 0.18);
+    }
+    nav a.cta {
+      background: linear-gradient(135deg, var(--accent), #14b8a6);
+      color: #020617; border: none;
+    }
+    nav a.cta:hover { box-shadow: 0 12px 28px rgba(45, 212, 191, 0.4); color: #020617; }
+
+    main, header, footer { position: relative; z-index: 2; }
+
+    /* Hero */
+    .hero {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 36px; padding: 8vh 6vw 10vh; align-items: center;
+    }
+    .hero-text h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.6rem, 4.6vw + 1rem, 4.4rem);
+      line-height: 1.05; letter-spacing: -0.02em;
+      background: linear-gradient(120deg, #fff 30%, #94a3b8 90%);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
+    }
+    .hero-text h1 .grad {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
+    }
+    .hero-text p {
+      margin-top: 20px; color: var(--muted);
+      max-width: 640px; font-size: 1.08rem; line-height: 1.65;
+    }
+
+    .hero-actions { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      padding: 13px 22px; border-radius: 14px;
+      font-weight: 700; font-size: 0.92rem;
+      border: 1px solid var(--border-2); cursor: pointer;
+      background: rgba(255, 255, 255, 0.04); color: var(--text);
+      transition: all 240ms ease;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent); color: var(--accent);
+      background: rgba(45, 212, 191, 0.08);
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), #14b8a6);
+      color: #020617; border: none;
+      box-shadow: 0 10px 28px rgba(45, 212, 191, 0.28);
+    }
+    .btn.primary:hover {
+      color: #020617; transform: translateY(-3px);
+      box-shadow: 0 14px 36px rgba(45, 212, 191, 0.45);
+    }
+    .btn svg { width: 16px; height: 16px; }
+
+    .hero-badges { margin-top: 26px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.82rem; font-weight: 600;
+      color: var(--muted);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .pill::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 8px var(--accent);
+    }
+    .pill:nth-child(2)::before { background: var(--accent-2); box-shadow: 0 0 8px var(--accent-2); }
+    .pill:nth-child(3)::before { background: var(--accent-3); box-shadow: 0 0 8px var(--accent-3); }
+
+    /* Hero visual — animated math card */
+    .hero-visual {
+      position: relative; min-height: 380px;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .demo-card {
+      position: relative; width: min(460px, 95%);
+      background: linear-gradient(155deg, rgba(17, 26, 50, 0.95), rgba(11, 18, 35, 0.85));
+      border: 1px solid var(--border-2); border-radius: 24px;
+      padding: 28px; box-shadow: var(--shadow);
+      animation: cardFloat 7s ease-in-out infinite;
+    }
+    .demo-card::before {
+      content: ''; position: absolute; inset: -1px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-3));
+      z-index: -1; opacity: 0.5; filter: blur(12px);
+    }
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-12px) rotate(1deg); }
+    }
+
+    .demo-tag {
+      display: inline-block; padding: 4px 10px;
+      border-radius: 6px; font-size: 0.7rem; font-weight: 700;
+      background: rgba(45, 212, 191, 0.15); color: var(--accent);
+      letter-spacing: 1px; margin-bottom: 14px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .demo-q { font-size: 1.18rem; line-height: 1.6; margin-bottom: 18px; color: #f1f5f9; font-family: 'JetBrains Mono', monospace; }
+    .demo-step {
+      padding: 10px 14px; border-radius: 10px;
+      background: rgba(255,255,255,0.03); border-left: 3px solid var(--accent);
+      margin-bottom: 8px; font-size: 0.92rem; color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      animation: stepIn 600ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+    .demo-step:nth-child(1) { animation-delay: 0.4s; }
+    .demo-step:nth-child(2) { animation-delay: 0.8s; }
+    .demo-step:nth-child(3) { animation-delay: 1.2s; }
+    .demo-step:nth-child(4) { animation-delay: 1.6s; border-left-color: var(--accent-2); }
+    @keyframes stepIn { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
+
+    /* Stats row */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 16px; padding: 0 6vw 4vh;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .stat-card {
+      padding: 20px; border-radius: 18px;
+      background: linear-gradient(135deg, rgba(17, 26, 50, 0.7), rgba(11, 18, 35, 0.5));
+      border: 1px solid var(--border);
+      text-align: center;
+      transition: all 320ms ease;
+    }
+    .stat-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
+    }
+    .stat-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+    /* Sections */
+    .section {
+      padding: 10vh 6vw;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 36px; align-items: center;
+      max-width: 1240px; margin: 0 auto;
+    }
+    .section h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.9rem, 2.4vw + 1rem, 2.7rem);
+      margin-bottom: 14px; letter-spacing: -0.01em;
+      background: linear-gradient(120deg, #fff, #94a3b8);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
+    }
+    .section p { color: var(--muted); line-height: 1.75; font-size: 1.05rem; }
+    .section .label {
+      display: inline-block; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem; letter-spacing: 2px; color: var(--accent);
+      margin-bottom: 10px; padding: 4px 10px;
+      border: 1px solid rgba(45,212,191,0.25); border-radius: 999px;
+      background: rgba(45,212,191,0.06);
+    }
+
+    .section-image {
+      position: relative; height: 340px;
+      border-radius: 26px; overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-2);
+      transform: translateY(var(--y, 0));
+    }
+    [data-blob="1"] { border-radius: 36% 64% 52% 48% / 42% 52% 48% 58%; }
+    [data-blob="2"] { border-radius: 58% 42% 63% 37% / 46% 53% 47% 54%; }
+    [data-blob="3"] { border-radius: 44% 56% 38% 62% / 55% 44% 56% 45%; }
+
+    .section-image img {
+      width: 100%; height: 100%; object-fit: cover;
+      transform: scale(1.04);
+      transition: transform 800ms ease;
+      filter: saturate(1.05);
+    }
+    .section-image::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.3) 100%);
+    }
+    .section.visible .section-image img { transform: scale(1.0); }
+
+    .section:nth-of-type(even) .section-image { order: 2; }
+
+    /* Features grid */
+    .features-section {
+      padding: 6vh 6vw 10vh; max-width: 1240px; margin: 0 auto;
+    }
+    .features-head { text-align: center; margin-bottom: 50px; }
+    .features-head h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 3vw + 1rem, 2.8rem);
+      background: linear-gradient(120deg, #fff, #94a3b8);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .features-head p { color: var(--muted); margin-top: 10px; }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+    .feature-card {
+      padding: 28px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(17, 26, 50, 0.75), rgba(11, 18, 35, 0.5));
+      border: 1px solid var(--border);
+      transition: all 340ms cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative; overflow: hidden;
+    }
+    .feature-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 0% 0%, var(--card-color, var(--accent)), transparent 50%);
+      opacity: 0; transition: opacity 320ms ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--card-color, var(--accent));
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    }
+    .feature-card:hover::before { opacity: 0.06; }
+    .feature-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--card-color, var(--accent)), rgba(255,255,255,0.05));
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px; color: #020617;
+      box-shadow: 0 8px 24px rgba(45,212,191,0.18);
+    }
+    .feature-icon svg { width: 22px; height: 22px; }
+    .feature-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem; margin-bottom: 8px; color: #fff;
+    }
+    .feature-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+
+    /* CTA cards */
+    .cta-section { padding: 6vh 6vw 14vh; max-width: 1240px; margin: 0 auto; }
+    .cta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .cta-card {
+      padding: 36px 32px; border-radius: 22px;
+      background: linear-gradient(155deg, rgba(17, 26, 50, 0.85), rgba(11, 18, 35, 0.6));
+      border: 1px solid var(--border-2);
+      position: relative; overflow: hidden;
+      transition: all 360ms cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex; flex-direction: column;
+    }
+    .cta-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--card-accent, var(--accent));
+    }
+    .cta-card::after {
+      content: ''; position: absolute; right: -40px; top: -40px;
+      width: 160px; height: 160px; border-radius: 50%;
+      background: var(--card-accent, var(--accent));
+      opacity: 0.06; filter: blur(30px);
+    }
+    .cta-card:nth-child(1) { --card-accent: var(--accent); }
+    .cta-card:nth-child(2) { --card-accent: var(--accent-2); }
+    .cta-card:nth-child(3) { --card-accent: var(--accent-3); }
+    .cta-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--card-accent);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .cta-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.6rem; margin-bottom: 10px; color: #fff;
+    }
+    .cta-card p {
+      color: var(--muted); font-size: 0.95rem; line-height: 1.6;
+      flex-grow: 1; margin-bottom: 22px;
+    }
+    .cta-btn {
+      align-self: flex-start;
+      padding: 11px 22px; border-radius: 12px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border-2);
+      color: #fff; font-weight: 700; font-size: 0.88rem;
+      transition: all 240ms ease;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .cta-card:hover .cta-btn {
+      background: var(--card-accent); color: #020617;
+      border-color: var(--card-accent);
+    }
+    .cta-btn::after { content: '→'; transition: transform 240ms ease; }
+    .cta-card:hover .cta-btn::after { transform: translateX(4px); }
+
+    /* Steps */
+    .steps-section { padding: 6vh 6vw 4vh; max-width: 1100px; margin: 0 auto; }
+    .steps-head { text-align: center; margin-bottom: 40px; }
+    .steps-head h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.9rem, 2.4vw + 1rem, 2.7rem);
+      background: linear-gradient(120deg, #fff, #94a3b8);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 560px) { .steps-grid { grid-template-columns: 1fr; } }
+    .step {
+      padding: 24px; border-radius: 18px;
+      background: rgba(17, 26, 50, 0.5);
+      border: 1px solid var(--border);
+      transition: all 280ms ease;
+    }
+    .step:hover { border-color: var(--accent); }
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--accent);
+      display: inline-block; padding: 4px 10px;
+      background: rgba(45,212,191,0.1); border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .step h4 { color: #fff; margin-bottom: 6px; font-size: 1.05rem; }
+    .step p { color: var(--muted); font-size: 0.88rem; line-height: 1.55; }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(28px); filter: blur(4px); transition: opacity 700ms ease, transform 800ms ease, filter 700ms ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); filter: blur(0); }
+
+    /* Scroll cue */
+    .scroll-cue {
+      position: absolute; bottom: 12px; left: 50%;
+      transform: translateX(-50%);
+      width: 32px; height: 50px;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 16px;
+      display: grid; place-items: center; opacity: 0.7;
+    }
+    .scroll-cue::after {
+      content: ''; width: 8px; height: 8px;
+      border-left: 2px solid rgba(255,255,255,0.65);
+      border-bottom: 2px solid rgba(255,255,255,0.65);
+      transform: rotate(-45deg);
+      animation: cue 1.8s ease-in-out infinite;
+    }
+    @keyframes cue {
+      0% { transform: translateY(-6px) rotate(-45deg); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(6px) rotate(-45deg); opacity: 0; }
+    }
+
+    /* Welcome banner (logged in / not) */
+    .welcome-strip {
+      max-width: 1240px; margin: 0 auto 2vh; padding: 16px 22px;
+      background: linear-gradient(135deg, rgba(45,212,191,.08), rgba(139,92,246,.06));
+      border: 1px solid rgba(45,212,191,.25); border-radius: 18px;
+      display: flex; gap: 14px; align-items: center; flex-wrap: wrap; justify-content: space-between;
+      animation: stripIn .6s cubic-bezier(.16,1,.3,1) backwards;
+    }
+    @keyframes stripIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .welcome-strip .left { display: flex; gap: 12px; align-items: center; flex: 1; min-width: 240px; }
+    .welcome-strip .avatar {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; color: #020617; font-weight: 800; font-size: 1.1rem; flex-shrink: 0;
+    }
+    .welcome-strip .info { line-height: 1.4; }
+    .welcome-strip .info b { color: #fff; font-size: 1rem; }
+    .welcome-strip .info span { color: var(--muted); font-size: .85rem; }
+    .welcome-strip .meta { display: flex; gap: 14px; align-items: center; }
+    .welcome-strip .stat-mini { display: flex; flex-direction: column; align-items: center; }
+    .welcome-strip .stat-mini b { color: var(--accent); font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; }
+    .welcome-strip .stat-mini span { font-size: .68rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+    .welcome-strip .actions { display: flex; gap: 8px; }
+    .welcome-strip .actions a {
+      padding: 8px 14px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: .82rem;
+      background: linear-gradient(135deg, var(--accent), #14b8a6); color: #020617;
+    }
+    .welcome-strip .actions a.alt {
+      background: rgba(255,255,255,.04); color: var(--text); border: 1px solid var(--border);
+    }
+    .welcome-strip .actions a.alt:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* Tools row — 4 per row, 2 rows */
+    .tools-row {
+      max-width: 1240px; margin: 1vh auto 0; padding: 0 6vw;
+      display: grid; gap: 14px; grid-template-columns: repeat(4, 1fr);
+    }
+    @media (max-width: 900px) { .tools-row { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .tools-row { grid-template-columns: 1fr; } }
+    .tool-card {
+      padding: 18px; border-radius: 18px;
+      background: linear-gradient(155deg, rgba(17,26,50,.85), rgba(11,18,35,.55));
+      border: 1px solid var(--border); transition: all .3s ease;
+      display: flex; flex-direction: column; gap: 8px; cursor: pointer;
+      position: relative; overflow: hidden;
+    }
+    .tool-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--c, var(--accent)); opacity: .8;
+    }
+    .tool-card:hover { transform: translateY(-4px); border-color: var(--c, var(--accent)); }
+    .tool-card .ic { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--c, var(--accent)), rgba(255,255,255,.06)); display: grid; place-items: center; color: #020617; }
+    .tool-card .ic svg { width: 18px; height: 18px; }
+    .tool-card h4 { color: #fff; font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; }
+    .tool-card p { color: var(--muted); font-size: .82rem; line-height: 1.5; }
+
+    /* Footer */
+    footer {
+      padding: 32px 6vw 48px;
+      color: var(--muted); font-size: 0.9rem;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      margin-top: 6vh;
+    }
+    footer a { color: var(--accent); }
+
+    @media (max-width: 720px) {
+      header { gap: 14px; flex-wrap: wrap; }
+      nav { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+      nav a { font-size: 0.8rem; padding: 8px 12px; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .section:nth-of-type(even) .section-image { order: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-symbols" aria-hidden="true">
+    <span>∫</span><span>π</span><span>∑</span><span>√</span><span>θ</span>
+  </div>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb" style="width: 320px; height: 320px; left: 6%; top: 16%;"></span>
+    <span class="orb" style="width: 320px; height: 320px; right: 4%; top: 6%;"></span>
+    <span class="orb" style="width: 320px; height: 320px; right: 12%; bottom: 14%;"></span>
+  </div>
+
+  <header>
+    <a href="index.html" class="logo">
+      <div class="logo-icon"></div>
+      <span class="logo-text">MathAssist</span>
+    </a>
+    <nav id="primaryNav"><!-- populated by MA_CHROME --></nav>
+  </header>
+
+  <main>
+    <!-- Welcome strip injected by JS based on auth state -->
+    <div id="welcomeStrip"></div>
+
+    <section class="hero reveal">
+      <div class="hero-text">
+        <h1>Math made <span class="grad">clearer</span>, faster, and kinder.</h1>
+        <p>MathAssist guides learners with intuitive explanations, AI-generated problems, and instant step-by-step feedback. Less friction, more fluency.</p>
+        <div class="hero-actions">
+          <a class="btn" href="library.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            Browse Library
+          </a>
+        </div>
+        <div class="hero-badges">
+          <span class="pill">AI explanations</span>
+          <span class="pill">Step-by-step</span>
+          <span class="pill">Instant grading</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="demo-card">
+          <span class="demo-tag">PROBLEM 01 · ALGEBRA</span>
+          <div class="demo-q">Solve: 2x² + 5x − 3 = 0</div>
+          <div class="demo-step">① Factor: (2x − 1)(x + 3) = 0</div>
+          <div class="demo-step">② 2x − 1 = 0  →  x = ½</div>
+          <div class="demo-step">③ x + 3 = 0  →  x = −3</div>
+          <div class="demo-step">✓ Solutions: x = ½, −3</div>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"></div>
+    </section>
+
+    <div class="stats-row reveal">
+      <div class="stat-card"><div class="stat-num">36+</div><div class="stat-lbl">Curriculum Units</div></div>
+
+      <div class="stat-card"><div class="stat-num">5</div><div class="stat-lbl">Full Courses</div></div>
+      <div class="stat-card"><div class="stat-num">0s</div><div class="stat-lbl">Wait for Feedback</div></div>
+    </div>
+
+    <!-- New tool tiles -->
+    <section class="tools-row reveal">
+      <a href="tests.html" class="tool-card" style="--c: #2dd4bf;" data-tour="practice">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h4>Practice Tests</h4>
+        <p>Full-length practice exams for every unit — 5 courses, 10 versions per topic.</p>
+      </a>
+      <a href="learn.html" class="tool-card" style="--c: #34d399;" data-tour="learn">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <h4>Learn</h4>
+        <p>Step-by-step gamified lessons for every unit on the tests. Earn XP &amp; keep your streak.</p>
+      </a>
+      <a href="dashboard.html" class="tool-card" style="--c: #f59e0b;" data-tour="dashboard">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12l9-9 9 9"/><path d="M5 10v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V10"/></svg></div>
+        <h4>Dashboard</h4>
+        <p>Streak heatmap, accuracy, daily-goal ring.</p>
+      </a>
+      <a href="challenge.html" class="tool-card" style="--c: #8b5cf6;" data-tour="challenge">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15 8.5 22 9 17 13.5 18.5 21 12 17.5 5.5 21 7 13.5 2 9 9 8.5 12 2"/></svg></div>
+        <h4>Daily Challenge</h4>
+        <p>One harder problem each day, +20 XP if you solve.</p>
+      </a>
+      <a href="library.html" class="tool-card" style="--c: #60a5fa;" data-tour="library">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+        <h4>Resource Library</h4>
+        <p>Concept guides for every unit, plus the searchable formula sheet built in.</p>
+      </a>
+      <a href="settings.html" class="tool-card" style="--c: #fbbf24;" data-tour="settings">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9 1.65 1.65 0 0 0 4.27 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+        <h4>Settings</h4>
+        <p>Themes, colors, font size, account & accessibility.</p>
+      </a>
+      <a href="focus.html" class="tool-card" style="--c: #f87171;">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <h4>Focus Timer</h4>
+        <p>Pomodoro sessions for distraction-free study.</p>
+      </a>
+      <a href="notes.html" class="tool-card" style="--c: #c4b5fd;">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <h4>Notes</h4>
+        <p>Markdown + LaTeX scratchpad with live preview.</p>
+      </a>
+    </section>
+
+    <section class="features-section reveal">
+      <div class="features-head">
+        <h2>Everything you need to learn math</h2>
+        <p>Built around how students actually study – explore, learn, review, and master.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card" style="--card-color: var(--accent)">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+          </div>
+          <h3>Five Full Courses</h3>
+          <p>Algebra 1, Geometry, Algebra 2, Precalculus, and Calculus — from foundations to integrals, all with LaTeX-rendered math.</p>
+        </div>
+        <div class="feature-card" style="--card-color: var(--accent-2)">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3>Instant Grading</h3>
+          <p>Submit your answers and get accurate, equivalence-aware grading in seconds. No waiting on a teacher.</p>
+        </div>
+        <div class="feature-card" style="--card-color: var(--accent-3)">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          </div>
+          <h3>Smart Hints</h3>
+          <p>Stuck on a problem? Get a one-line nudge that points you to the next step without spoiling the answer.</p>
+        </div>
+        <div class="feature-card" style="--card-color: var(--accent)">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <h3>Step-by-Step Solutions</h3>
+          <p>Every problem can be expanded into a clean, numbered derivation — no skipped logic, just clarity.</p>
+        </div>
+        <div class="feature-card" style="--card-color: var(--accent-2)">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <h3>Save & Resume</h3>
+          <p>Sessions save locally — close the tab, come back tomorrow, and pick right up where you left off.</p>
+        </div>
+        <div class="feature-card" style="--card-color: var(--accent-3)">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3>Track Your Progress</h3>
+          <p>Streaks, accuracy, time per problem, and achievements keep you motivated to push further.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="purpose">
+      <div>
+        <span class="label">PURPOSE</span>
+        <h2>Lower anxiety. Raise understanding.</h2>
+        <p>MathAssist exists to make math feel approachable. We highlight patterns, surface multiple solution paths, and celebrate small wins — so learners feel ready for the next challenge.</p>
+      </div>
+      <div class="section-image" data-parallax="0.06" data-blob="2">
+        <img src="https://media.istockphoto.com/id/1172178883/photo/school-children-drawing-math-icon-on-the-chalkboard.jpg?s=612x612&w=0&k=20&c=oG3hxwkH-jFr1oJJ6hfIhhJxpHZFL-ygjvqn90IKRqA=" alt="Student studying">
+      </div>
+    </section>
+
+    <section class="section reveal" id="goals">
+      <div class="section-image" data-parallax="0.05" data-blob="3">
+        <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=1200&q=80" alt="Chalkboard with equations">
+      </div>
+      <div>
+        <span class="label">GOALS</span>
+        <h2>Concepts → visuals → mastery.</h2>
+        <p>Every skill is paired with interactive checks and clear feedback. Progress feels tangible: you can see what you've mastered, what to revisit, and exactly where to spend your next ten minutes.</p>
+      </div>
+    </section>
+
+    <section class="steps-section reveal">
+      <div class="steps-head">
+        <h2>How it works</h2>
+        <p style="color: var(--muted); margin-top: 8px;">Four steps to mastery.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step"><div class="step-num">01</div><h4>Learn the concept</h4><p>Short, LaTeX-rendered lessons with worked examples for every unit.</p></div>
+        <div class="step"><div class="step-num">02</div><h4>Take a practice test</h4><p>Every unit has 10 full-length versions — a fresh one is picked each visit.</p></div>
+        <div class="step"><div class="step-num">03</div><h4>Solve & submit</h4><p>Type answers in plain or LaTeX notation. Use the format hints — never get stuck.</p></div>
+        <div class="step"><div class="step-num">04</div><h4>Review & repeat</h4><p>Every answer is graded instantly with the correct solution revealed.</p></div>
+      </div>
+    </section>
+
+    <section class="cta-section reveal">
+      <div class="cta-grid">
+        <div class="cta-card">
+          <h3>Practice Tests</h3>
+          <p>Full-length unit tests across Algebra 1, Geometry, Algebra 2, Precalculus, and Calculus.</p>
+          <a href="tests.html" class="cta-btn">See Tests</a>
+        </div>
+        <div class="cta-card">
+          <h3>Resource Library</h3>
+          <p>Concept guides for every unit on the tests, with the formula sheet built in.</p>
+          <a href="library.html" class="cta-btn">Browse Library</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Crafted for learners. <a href="library.html">Explore resources →</a>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const root = document.documentElement;
+    const parallaxItems = document.querySelectorAll('[data-parallax]');
+    let ticking = false;
+
+    function updateScene() {
+      const doc = document.documentElement;
+      const scrollTop = doc.scrollTop || window.scrollY;
+      const max = doc.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? scrollTop / max : 0;
+
+      root.style.setProperty('--grad1-x', `${20 + progress * 25}%`);
+      root.style.setProperty('--grad1-y', `${20 + progress * 30}%`);
+      root.style.setProperty('--grad2-x', `${80 - progress * 25}%`);
+      root.style.setProperty('--grad2-y', `${10 + progress * 50}%`);
+      root.style.setProperty('--grid-shift', `${-progress * 260}px`);
+
+      parallaxItems.forEach(item => {
+        const speed = parseFloat(item.dataset.parallax || '0');
+        const offset = scrollTop * speed * -0.3;
+        item.style.setProperty('--y', `${offset}px`);
+      });
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) { requestAnimationFrame(updateScene); ticking = true; }
+    }, { passive: true });
+    updateScene();
+
+    // ── Inject user badge into nav ──
+    (function () { if (window.MA) window.MA.injectUserBadge('header nav'); })();
+
+    // ── Welcome strip + first-visit tour ──
+    (function () {
+      if (!window.MA) return;
+      const strip = document.getElementById('welcomeStrip');
+      const u = window.MA.auth.isAuthenticated() ? window.MA.user : null;
+      const wrap = document.createElement('section');
+      wrap.className = 'welcome-strip';
+      if (u) {
+        const p = u.profile;
+        const today = window.MA.todayStr();
+        const min = (p.activityDays && p.activityDays[today]) || 0;
+        const goal = (p.goals && p.goals.daily) || 15;
+        wrap.innerHTML = `
+          <div class="left">
+            <div class="avatar">${(p.displayName || '?').charAt(0).toUpperCase()}</div>
+            <div class="info">
+              <b>Welcome back, ${escapeHTML(p.displayName)}</b><br>
+              <span>Lv ${p.level || 1} · ${p.streak || 0} day streak · ${min}/${goal} min today</span>
+            </div>
+          </div>
+          <div class="meta">
+            <div class="stat-mini"><b>${p.problemsSolved || 0}</b><span>SOLVED</span></div>
+            <div class="stat-mini"><b>${window.MA.profile.accuracy()}%</b><span>ACCURACY</span></div>
+          </div>
+          <div class="actions">
+            <a href="dashboard.html">Open Dashboard</a>
+            <a href="library.html" class="alt">Explore Library</a>
+            <button id="indexTour" class="alt" style="cursor:pointer;border:1px solid var(--border);font-family:inherit;">Take a tour</button>
+          </div>`;
+        strip.appendChild(wrap);
+        document.getElementById('indexTour').onclick = runIndexTour;
+
+        // Auto-tour on the very first visit after onboarding
+        if (!p.toursSeen || !p.toursSeen.index) {
+          setTimeout(() => {
+            runIndexTour(() => {
+              p.toursSeen = p.toursSeen || {}; p.toursSeen.index = true; window.MA.persistUser();
+            });
+          }, 600);
+        }
+      } else {
+        wrap.innerHTML = `
+          <div class="left">
+            <div class="avatar" style="background: linear-gradient(135deg, #8b5cf6, #2dd4bf);">★</div>
+            <div class="info">
+              <b>New here?</b><br>
+              <span>Sign in to track your streak, save sessions, and unlock the daily challenge.</span>
+            </div>
+          </div>
+          <div class="actions">
+            <a href="login.html">Sign In / Sign Up</a>
+            <a href="library.html" class="alt">Explore Library</a>
+          </div>`;
+        strip.appendChild(wrap);
+      }
+    })();
+
+    function escapeHTML(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+    function runIndexTour(onDone) {
+      window.MA && window.MA.tour([
+        { title: 'Welcome to MathAssist', body: 'A 30-second tour of what each tool does — promise.' },
+        { title: 'Learn', body: 'Step-by-step gamified lessons for every unit on the tests. Earn XP, hearts, and keep your streak alive.' },
+        { title: 'Dashboard', body: 'Streak heatmap, accuracy, daily-goal ring, recommended next moves — all in one place.' },
+        { title: 'Daily Challenge', body: 'One tougher problem per day. Solve it for +20 XP. Same problem for everyone.' },
+        { title: 'Resource Library', body: 'Concept guides for every unit, with the searchable formula sheet built right in.' },
+        { title: 'Settings', body: 'Switch themes, tweak accent colors, change font size, manage your account.' },
+        { title: 'Calculator', body: 'Tap the corner button on any page (outside tests) for a quick scientific calculator.' }
+      ], onDone);
+    }
+  </script>
+</body>
+</html>
+

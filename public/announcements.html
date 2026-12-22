@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Announcements · Quotient</title>
+  <meta name="description" content="Class announcements and the daily homework calendar.">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <link rel="stylesheet" href="/assets/css/announcements.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js"></script>
+  <script type="module" src="/assets/js/pages/announcements.js"></script>
+</head>
+<body>
+<main class="container ann">
+  <div class="ann-head">
+    <div>
+      <p class="eyebrow" data-reveal>Announcements</p>
+      <h1 class="display" data-reveal>What's due, what's new.</h1>
+    </div>
+    <div class="ann-auth" id="auth" data-reveal></div>
+  </div>
+  <div id="notice"></div>
+  <div class="ann-grid">
+    <section class="card cal" data-reveal>
+      <div class="cal-head">
+        <h2 class="cal-title" id="cal-title"></h2>
+        <div class="row">
+          <button class="btn btn-ghost btn-sm" id="today">Today</button>
+          <button class="btn btn-ghost btn-icon btn-sm" id="prev" aria-label="Previous month"></button>
+          <button class="btn btn-ghost btn-icon btn-sm" id="next" aria-label="Next month"></button>
+        </div>
+      </div>
+      <div class="cal-dow"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+      <div class="cal-grid" id="grid"></div>
+      <div class="day" id="day"></div>
+    </section>
+    <aside class="ann-side">
+      <section data-reveal>
+        <div class="side-head"><h3>This week</h3></div>
+        <div class="week" id="week"></div>
+      </section>
+      <section data-reveal>
+        <div class="side-head"><h3>Announcements</h3><span id="post-btn"></span></div>
+        <div class="posts" id="posts"></div>
+      </section>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

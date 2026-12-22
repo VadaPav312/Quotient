@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculus Unit 2 Practice Test | MathAssist</title>
+  <script src="../profile.js"></script>
+  <script src="../math-format.js" defer></script>
+  <script src="../test-shell.js" defer></script>
+  <link rel="stylesheet" href="../shared-test.css">
+  <style>#ma-version-hint{text-align:center;color:#94a3b8;font-size:.85rem;margin-bottom:.8rem}</style>
+</head>
+<body>
+  <header>
+    <a href="../index.html" class="logo"><span class="logo-text">MathAssist</span></a>
+    <nav><a href="../tests.html" class="ma-quit-test" id="ma-quit-test">Quit Test</a></nav>
+  </header>
+
+  <div class="container">
+    <div class="test-info">
+      <h1 id="unit-title">Derivatives: Definition & Basic Rules</h1>
+      <p id="test-id" data-course="Calculus" data-unit="2">Calculus · Unit 2 · Version :</p>
+    </div>
+    <div id="quiz-container"></div>
+    <button id="submit-btn">Finish &amp; Grade</button>
+    <div id="animation-zone">
+      <div id="score-val" class="score-display"></div>
+      <div id="feedback-msg" class="feedback-text"></div>
+    </div>
+  </div>
+
+  <script>
+    const testBank = [
+ {
+  "id": "Test Version A-01",
+  "title": "Derivatives: Definition & Basic Rules",
+  "questions": [
+   {
+    "q": "Differentiate $f(x) = x^{2}$ — answer like \"2x^1\" or \"1x^1\" style: enter the correct coefficient and power, e.g. \"3x^2\".",
+    "a": "2x^1",
+    "d": "easy"
+   },
+   {
+    "q": "What is the derivative of a constant, e.g. $\\frac{d}{dx}(7)$?",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = -4x^{2}$ — answer like \"12x^3\" (coefficient and power).",
+    "a": "-8x^1",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = 2x +0$ — answer like \"4x+1\" or just the number, no spaces.",
+    "a": "2",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = -x^2 +2x +5$ — enter the FULL derivative like \"2x+3\" (or just \"2x\").",
+    "a": "-2x+2",
+    "d": "easy"
+   },
+   {
+    "q": "Slope of the tangent line to $y = x^2$ at $x = 2$?",
+    "a": "4",
+    "d": "easy"
+   },
+   {
+    "q": "If $f(x) = 2x^{4}$, what is $f'(3)$?",
+    "a": "216",
+    "d": "moderate"
+   },
+   {
+    "q": "Let $f(x) = 2x^2 +8$. Compute $f'(4)$.",
+    "a": "16",
+    "d": "moderate"
+   },
+   {
+    "q": "Differentiate the product $x^2 \\cdot \\sin x$ — answer like \"2x*sin(x)+x^2*cos(x)\" (no spaces). Format: use only \"*\", \"+\", \"-\", \"^\" and function names sin(x), cos(x).",
+    "a": "2x*sin(x)+x^2*cos(x)",
+    "d": "moderate"
+   },
+   {
+    "q": "Quotient rule: differentiate $\\dfrac{x}{x+1}$ — enter the simplified numerator result: answer is $\\dfrac{1}{(x+1)^2}$. Type it as \"1/(x+1)^2\".",
+    "a": "1/(x+1)^2",
+    "d": "moderate"
+   },
+   {
+    "q": "Differentiate $f(x) = 5x^3 +8$ — like \"9x^2-4\".",
+    "a": "15x^2+8",
+    "d": "moderate"
+   },
+   {
+    "q": "If $f(x) = x^{2}$, compute the slope of the tangent at $x = 2$.",
+    "a": "4",
+    "d": "moderate"
+   },
+   {
+    "q": "Product rule computation: $f(x) = 3x \\cdot 4x$. Its derivative at $x = 2$ is what? (Simplify $f = 12x^2$ first.)",
+    "a": "48",
+    "d": "moderate"
+   },
+   {
+    "q": "Use the definition: $f(x) = x^{5}$, then $\\lim_{h\\to0} \\frac{(x+h)^{5} - x^{5}}{h}$ at $x = 1$ equals what? (i.e. $f'(1)$)",
+    "a": "5",
+    "d": "hard"
+   },
+   {
+    "q": "Quotient rule computation: $f(x) = \\dfrac{2x}{x}$ = 2$, constant! So $f'(x) = 0$. Verify with quotient rule: $f'(3) = ?$",
+    "a": "0",
+    "d": "hard"
+   },
+   {
+    "q": "Tangent line: $y = x^2$ at $x = 4$ has tangent slope $m = 8$ and passes through $(4, 16)$. What is the tangent line's $y$-INTERCEPT (i.e. $b$ in $y = mx+b$)?",
+    "a": "-16",
+    "d": "hard"
+   },
+   {
+    "q": "Differentiate $f(x) = 2x^{5} - x$ and evaluate at $x = 2$ — enter as a decimal if negative.",
+    "a": "159",
+    "d": "hard"
+   },
+   {
+    "q": "Power rule with negative exponent: $\\frac{d}{dx}\\, x^{-5} = ?$ — answer like \"-3x^{-4}\" → format: \"-N x^{-N}\" — enter like \"-3x^-4\" (no spaces).",
+    "a": "-5x^-6",
+    "d": "hard"
+   },
+   {
+    "q": "Product rule: $f(x) = (5x)(5x^2) = 25x^3$, so $f'(x) = 75x^2$. What is $f'(1)$?",
+    "a": "75",
+    "d": "hard"
+   },
+   {
+    "q": "If $f(x) = x^2 + -6$, the SECOND derivative $f''(x)$ at ANY $x$ is what?",
+    "a": "2",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version B-02",
+  "title": "Derivatives: Definition & Basic Rules",
+  "questions": [
+   {
+    "q": "Differentiate $f(x) = x^{3}$ — answer like \"3x^2\" or \"2x^2\" style: enter the correct coefficient and power, e.g. \"3x^2\".",
+    "a": "3x^2",
+    "d": "easy"
+   },
+   {
+    "q": "What is the derivative of a constant, e.g. $\\frac{d}{dx}(7)$?",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = 2x^{2}$ — answer like \"12x^3\" (coefficient and power).",
+    "a": "4x^1",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = 4x +7$ — answer like \"4x+1\" or just the number, no spaces.",
+    "a": "4",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = x^2 -9x -1$ — enter the FULL derivative like \"2x+3\" (or just \"2x\").",
+    "a": "2x-9",
+    "d": "easy"
+   },
+   {
+    "q": "Slope of the tangent line to $y = x^2$ at $x = 9$?",
+    "a": "18",
+    "d": "easy"
+   },
+   {
+    "q": "If $f(x) = 4x^{4}$, what is $f'(1)$?",
+    "a": "16",
+    "d": "moderate"
+   },
+   {
+    "q": "Let $f(x) = 1x^2 +1$. Compute $f'(0)$.",
+    "a": "0",
+    "d": "moderate"
+   },
+   {
+    "q": "Differentiate the product $x^2 \\cdot \\sin x$ — answer like \"2x*sin(x)+x^2*cos(x)\" (no spaces). Format: use only \"*\", \"+\", \"-\", \"^\" and function names sin(x), cos(x).",
+    "a": "2x*sin(x)+x^2*cos(x)",
+    "d": "moderate"
+   },
+   {
+    "q": "Quotient rule: differentiate $\\dfrac{x}{x+1}$ — enter the simplified numerator result: answer is $\\dfrac{1}{(x+1)^2}$. Type it as \"1/(x+1)^2\".",
+    "a": "1/(x+1)^2",
+    "d": "moderate"
+   },
+   {
+    "q": "Differentiate $f(x) = 3x^3 -5$ — like \"9x^2-4\".",
+    "a": "9x^2-5",
+    "d": "moderate"
+   },
+   {
+    "q": "If $f(x) = x^{2}$, compute the slope of the tangent at $x = 3$.",
+    "a": "6",
+    "d": "moderate"
+   },
+   {
+    "q": "Product rule computation: $f(x) = 3x \\cdot 3x$. Its derivative at $x = 3$ is what? (Simplify $f = 9x^2$ first.)",
+    "a": "54",
+    "d": "moderate"
+   },
+   {
+    "q": "Use the definition: $f(x) = x^{2}$, then $\\lim_{h\\to0} \\frac{(x+h)^{2} - x^{2}}{h}$ at $x = 1$ equals what? (i.e. $f'(1)$)",
+    "a": "2",
+    "d": "hard"
+   },
+   {
+    "q": "Quotient rule computation: $f(x) = \\dfrac{4x}{x}$ = 4$, constant! So $f'(x) = 0$. Verify with quotient rule: $f'(2) = ?$",
+    "a": "0",
+    "d": "hard"
+   },
+   {
+    "q": "Tangent line: $y = x^2$ at $x = 2$ has tangent slope $m = 4$ and passes through $(2, 4)$. What is the tangent line's $y$-INTERCEPT (i.e. $b$ in $y = mx+b$)?",
+    "a": "-4",
+    "d": "hard"
+   },
+   {
+    "q": "Differentiate $f(x) = 6x^{3} - x$ and evaluate at $x = 2$ — enter as a decimal if negative.",
+    "a": "71",
+    "d": "hard"
+   },
+   {
+    "q": "Power rule with negative exponent: $\\frac{d}{dx}\\, x^{-6} = ?$ — answer like \"-3x^{-4}\" → format: \"-N x^{-N}\" — enter like \"-3x^-4\" (no spaces).",
+    "a": "-6x^-7",
+    "d": "hard"
+   },
+   {
+    "q": "Product rule: $f(x) = (3x)(5x^2) = 15x^3$, so $f'(x) = 45x^2$. What is $f'(1)$?",
+    "a": "45",
+    "d": "hard"
+   },
+   {
+    "q": "If $f(x) = x^2 + 5$, the SECOND derivative $f''(x)$ at ANY $x$ is what?",
+    "a": "2",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version C-03",
+  "title": "Derivatives: Definition & Basic Rules",
+  "questions": [
+   {
+    "q": "Differentiate $f(x) = x^{5}$ — answer like \"5x^4\" or \"4x^4\" style: enter the correct coefficient and power, e.g. \"3x^2\".",
+    "a": "5x^4",
+    "d": "easy"
+   },
+   {
+    "q": "What is the derivative of a constant, e.g. $\\frac{d}{dx}(7)$?",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = -2x^{2}$ — answer like \"12x^3\" (coefficient and power).",
+    "a": "-4x^1",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = 6x -6$ — answer like \"4x+1\" or just the number, no spaces.",
+    "a": "6",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = x^2 +4x +4$ — enter the FULL derivative like \"2x+3\" (or just \"2x\").",
+    "a": "2x+4",
+    "d": "easy"
+   },
+   {
+    "q": "Slope of the tangent line to $y = x^2$ at $x = 5$?",
+    "a": "10",
+    "d": "easy"
+   },
+   {
+    "q": "If $f(x) = 4x^{3}$, what is $f'(1)$?",
+    "a": "12",
+    "d": "moderate"
+   },
+   {
+    "q": "Let $f(x) = -4x^2 +8$. Compute $f'(4)$.",
+    "a": "-32",
+    "d": "moderate"
+   },
+   {
+    "q": "Differentiate the product $x^2 \\cdot \\sin x$ — answer like \"2x*sin(x)+x^2*cos(x)\" (no spaces). Format: use only \"*\", \"+\", \"-\", \"^\" and function names sin(x), cos(x).",
+    "a": "2x*sin(x)+x^2*cos(x)",
+    "d": "moderate"
+   },
+   {
+    "q": "Quotient rule: differentiate $\\dfrac{x}{x+1}$ — enter the simplified numerator result: answer is $\\dfrac{1}{(x+1)^2}$. Type it as \"1/(x+1)^2\".",
+    "a": "1/(x+1)^2",
+    "d": "moderate"
+   },
+   {
+    "q": "Differentiate $f(x) = 4x^3 -2$ — like \"9x^2-4\".",
+    "a": "12x^2-2",
+    "d": "moderate"
+   },
+   {
+    "q": "If $f(x) = x^{4}$, compute the slope of the tangent at $x = 2$.",
+    "a": "32",
+    "d": "moderate"
+   },
+   {
+    "q": "Product rule computation: $f(x) = 3x \\cdot 2x$. Its derivative at $x = 3$ is what? (Simplify $f = 6x^2$ first.)",
+    "a": "36",
+    "d": "moderate"
+   },
+   {
+    "q": "Use the definition: $f(x) = x^{4}$, then $\\lim_{h\\to0} \\frac{(x+h)^{4} - x^{4}}{h}$ at $x = 1$ equals what? (i.e. $f'(1)$)",
+    "a": "4",
+    "d": "hard"
+   },
+   {
+    "q": "Quotient rule computation: $f(x) = \\dfrac{3x}{x}$ = 3$, constant! So $f'(x) = 0$. Verify with quotient rule: $f'(3) = ?$",
+    "a": "0",
+    "d": "hard"
+   },
+   {
+    "q": "Tangent line: $y = x^2$ at $x = 3$ has tangent slope $m = 6$ and passes through $(3, 9)$. What is the tangent line's $y$-INTERCEPT (i.e. $b$ in $y = mx+b$)?",
+    "a": "-9",
+    "d": "hard"
+   },
+   {
+    "q": "Differentiate $f(x) = 2x^{4} - x$ and evaluate at $x = 2$ — enter as a decimal if negative.",
+    "a": "63",
+    "d": "hard"
+   },
+   {
+    "q": "Power rule with negative exponent: $\\frac{d}{dx}\\, x^{-3} = ?$ — answer like \"-3x^{-4}\" → format: \"-N x^{-N}\" — enter like \"-3x^-4\" (no spaces).",
+    "a": "-3x^-4",
+    "d": "hard"
+   },
+   {
+    "q": "Product rule: $f(x) = (3x)(2x^2) = 6x^3$, so $f'(x) = 18x^2$. What is $f'(1)$?",
+    "a": "18",
+    "d": "hard"
+   },
+   {
+    "q": "If $f(x) = x^2 + 1$, the SECOND derivative $f''(x)$ at ANY $x$ is what?",
+    "a": "2",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version D-04",
+  "title": "Derivatives: Definition & Basic Rules",
+  "questions": [
+   {
+    "q": "Differentiate $f(x) = x^{6}$ — answer like \"6x^5\" or \"5x^5\" style: enter the correct coefficient and power, e.g. \"3x^2\".",
+    "a": "6x^5",
+    "d": "easy"
+   },
+   {
+    "q": "What is the derivative of a constant, e.g. $\\frac{d}{dx}(7)$?",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = 3x^{4}$ — answer like \"12x^3\" (coefficient and power).",
+    "a": "12x^3",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = 2x +1$ — answer like \"4x+1\" or just the number, no spaces.",
+    "a": "2",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = x^2 -9x +8$ — enter the FULL derivative like \"2x+3\" (or just \"2x\").",
+    "a": "2x-9",
+    "d": "easy"
+   },
+   {
+    "q": "Slope of the tangent line to $y = x^2$ at $x = 8$?",
+    "a": "16",
+    "d": "easy"
+   },
+   {
+    "q": "If $f(x) = 4x^{2}$, what is $f'(1)$?",
+    "a": "8",
+    "d": "moderate"
+   },
+   {
+    "q": "Let $f(x) = -4x^2 -6$. Compute $f'(4)$.",
+    "a": "-32",
+    "d": "moderate"
+   },
+   {
+    "q": "Differentiate the product $x^2 \\cdot \\sin x$ — answer like \"2x*sin(x)+x^2*cos(x)\" (no spaces). Format: use only \"*\", \"+\", \"-\", \"^\" and function names sin(x), cos(x).",
+    "a": "2x*sin(x)+x^2*cos(x)",
+    "d": "moderate"
+   },
+   {
+    "q": "Quotient rule: differentiate $\\dfrac{x}{x+1}$ — enter the simplified numerator result: answer is $\\dfrac{1}{(x+1)^2}$. Type it as \"1/(x+1)^2\".",
+    "a": "1/(x+1)^2",
+    "d": "moderate"
+   },
+   {
+    "q": "Differentiate $f(x) = 2x^3 +1$ — like \"9x^2-4\".",
+    "a": "6x^2+1",
+    "d": "moderate"
+   },
+   {
+    "q": "If $f(x) = x^{3}$, compute the slope of the tangent at $x = 3$.",
+    "a": "27",
+    "d": "moderate"
+   },
+   {
+    "q": "Product rule computation: $f(x) = 3x \\cdot 2x$. Its derivative at $x = 2$ is what? (Simplify $f = 6x^2$ first.)",
+    "a": "24",
+    "d": "moderate"
+   },
+   {
+    "q": "Use the definition: $f(x) = x^{3}$, then $\\lim_{h\\to0} \\frac{(x+h)^{3} - x^{3}}{h}$ at $x = 1$ equals what? (i.e. $f'(1)$)",
+    "a": "3",
+    "d": "hard"
+   },
+   {
+    "q": "Quotient rule computation: $f(x) = \\dfrac{4x}{x}$ = 4$, constant! So $f'(x) = 0$. Verify with quotient rule: $f'(3) = ?$",
+    "a": "0",
+    "d": "hard"
+   },
+   {
+    "q": "Tangent line: $y = x^2$ at $x = 1$ has tangent slope $m = 2$ and passes through $(1, 1)$. What is the tangent line's $y$-INTERCEPT (i.e. $b$ in $y = mx+b$)?",
+    "a": "-1",
+    "d": "hard"
+   },
+   {
+    "q": "Differentiate $f(x) = 4x^{4} - x$ and evaluate at $x = 2$ — enter as a decimal if negative.",
+    "a": "127",
+    "d": "hard"
+   },
+   {
+    "q": "Power rule with negative exponent: $\\frac{d}{dx}\\, x^{-4} = ?$ — answer like \"-3x^{-4}\" → format: \"-N x^{-N}\" — enter like \"-3x^-4\" (no spaces).",
+    "a": "-4x^-5",
+    "d": "hard"
+   },
+   {
+    "q": "Product rule: $f(x) = (4x)(3x^2) = 12x^3$, so $f'(x) = 36x^2$. What is $f'(1)$?",
+    "a": "36",
+    "d": "hard"
+   },
+   {
+    "q": "If $f(x) = x^2 + -9$, the SECOND derivative $f''(x)$ at ANY $x$ is what?",
+    "a": "2",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version E-05",
+  "title": "Derivatives: Definition & Basic Rules",
+  "questions": [
+   {
+    "q": "Differentiate $f(x) = x^{7}$ — answer like \"7x^6\" or \"6x^6\" style: enter the correct coefficient and power, e.g. \"3x^2\".",
+    "a": "7x^6",
+    "d": "easy"
+   },
+   {
+    "q": "What is the derivative of a constant, e.g. $\\frac{d}{dx}(7)$?",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = -2x^{3}$ — answer like \"12x^3\" (coefficient and power).",
+    "a": "-6x^2",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = 2x +4$ — answer like \"4x+1\" or just the number, no spaces.",
+    "a": "2",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = -2x^2 -5x +4$ — enter the FULL derivative like \"2x+3\" (or just \"2x\").",
+    "a": "-4x-5",
+    "d": "easy"
+   },
+   {
+    "q": "Slope of the tangent line to $y = x^2$ at $x = 6$?",
+    "a": "12",
+    "d": "easy"
+   },
+   {
+    "q": "If $f(x) = 3x^{4}$, what is $f'(2)$?",
+    "a": "96",
+    "d": "moderate"
+   },
+   {
+    "q": "Let $f(x) = -1x^2 -6$. Compute $f'(3)$.",
+    "a": "-6",
+    "d": "moderate"
+   },
+   {
+    "q": "Differentiate the product $x^2 \\cdot \\sin x$ — answer like \"2x*sin(x)+x^2*cos(x)\" (no spaces). Format: use only \"*\", \"+\", \"-\", \"^\" and function names sin(x), cos(x).",
+    "a": "2x*sin(x)+x^2*cos(x)",
+    "d": "moderate"
+   },
+   {
+    "q": "Quotient rule: differentiate $\\dfrac{x}{x+1}$ — enter the simplified numerator result: answer is $\\dfrac{1}{(x+1)^2}$. Type it as \"1/(x+1)^2\".",
+    "a": "1/(x+1)^2",
+    "d": "moderate"
+   },
+   {
+    "q": "Differentiate $f(x) = 4x^3 -1$ — like \"9x^2-4\".",
+    "a": "12x^2-1",
+    "d": "moderate"
+   },
+   {
+    "q": "If $f(x) = x^{4}$, compute the slope of the tangent at $x = 3$.",
+    "a": "108",
+    "d": "moderate"
+   },
+   {
+    "q": "Product rule computation: $f(x) = 4x \\cdot 2x$. Its derivative at $x = 1$ is what? (Simplify $f = 8x^2$ first.)",
+    "a": "16",
+    "d": "moderate"
+   },
+   {
+    "q": "Use the definition: $f(x) = x^{4}$, then $\\lim_{h\\to0} \\frac{(x+h)^{4} - x^{4}}{h}$ at $x = 1$ equals what? (i.e. $f'(1)$)",
+    "a": "4",
+    "d": "hard"
+   },
+   {
+    "q": "Quotient rule computation: $f(x) = \\dfrac{3x}{x}$ = 3$, constant! So $f'(x) = 0$. Verify with quotient rule: $f'(1) = ?$",
+    "a": "0",
+    "d": "hard"
+   },
+   {
+    "q": "Tangent line: $y = x^2$ at $x = 5$ has tangent slope $m = 10$ and passes through $(5, 25)$. What is the tangent line's $y$-INTERCEPT (i.e. $b$ in $y = mx+b$)?",
+    "a": "-25",
+    "d": "hard"
+   },
+   {
+    "q": "Differentiate $f(x) = 2x^{3} - x$ and evaluate at $x = 1$ — enter as a decimal if negative.",
+    "a": "5",
+    "d": "hard"
+   },
+   {
+    "q": "Power rule with negative exponent: $\\frac{d}{dx}\\, x^{-3} = ?$ — answer like \"-3x^{-4}\" → format: \"-N x^{-N}\" — enter like \"-3x^-4\" (no spaces).",
+    "a": "-3x^-4",
+    "d": "hard"
+   },
+   {
+    "q": "Product rule: $f(x) = (2x)(3x^2) = 6x^3$, so $f'(x) = 18x^2$. What is $f'(1)$?",
+    "a": "18",
+    "d": "hard"
+   },
+   {
+    "q": "If $f(x) = x^2 + 8$, the SECOND derivative $f''(x)$ at ANY $x$ is what?",
+    "a": "2",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version F-06",
+  "title": "Derivatives: Definition & Basic Rules",
+  "questions": [
+   {
+    "q": "Differentiate $f(x) = x^{4}$ — answer like \"4x^3\" or \"3x^3\" style: enter the correct coefficient and power, e.g. \"3x^2\".",
+    "a": "4x^3",
+    "d": "easy"
+   },
+   {
+    "q": "What is the derivative of a constant, e.g. $\\frac{d}{dx}(7)$?",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = 6x^{5}$ — answer like \"12x^3\" (coefficient and power).",
+    "a": "30x^4",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = 5x -8$ — answer like \"4x+1\" or just the number, no spaces.",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = 3x^2 -2x +2$ — enter the FULL derivative like \"2x+3\" (or just \"2x\").",
+    "a": "6x-2",
+    "d": "easy"
+   },
+   {
+    "q": "Slope of the tangent line to $y = x^2$ at $x = 7$?",
+    "a": "14",
+    "d": "easy"
+   },
+   {
+    "q": "If $f(x) = 3x^{3}$, what is $f'(3)$?",
+    "a": "81",
+    "d": "moderate"
+   },
+   {
+    "q": "Let $f(x) = -4x^2 -1$. Compute $f'(-2)$.",
+    "a": "16",
+    "d": "moderate"
+   },
+   {
+    "q": "Differentiate the product $x^2 \\cdot \\sin x$ — answer like \"2x*sin(x)+x^2*cos(x)\" (no spaces). Format: use only \"*\", \"+\", \"-\", \"^\" and function names sin(x), cos(x).",
+    "a": "2x*sin(x)+x^2*cos(x)",
+    "d": "moderate"
+   },
+   {
+    "q": "Quotient rule: differentiate $\\dfrac{x}{x+1}$ — enter the simplified numerator result: answer is $\\dfrac{1}{(x+1)^2}$. Type it as \"1/(x+1)^2\".",
+    "a": "1/(x+1)^2",
+    "d": "moderate"
+   },
+   {
+    "q": "Differentiate $f(x) = 3x^3 +6$ — like \"9x^2-4\".",
+    "a": "9x^2+6",
+    "d": "moderate"
+   },
+   {
+    "q": "If $f(x) = x^{3}$, compute the slope of the tangent at $x = 2$.",
+    "a": "12",
+    "d": "moderate"
+   },
+   {
+    "q": "Product rule computation: $f(x) = 4x \\cdot 4x$. Its derivative at $x = 1$ is what? (Simplify $f = 16x^2$ first.)",
+    "a": "32",
+    "d": "moderate"
+   },
+   {
+    "q": "Use the definition: $f(x) = x^{5}$, then $\\lim_{h\\to0} \\frac{(x+h)^{5} - x^{5}}{h}$ at $x = 1$ equals what? (i.e. $f'(1)$)",
+    "a": "5",
+    "d": "hard"
+   },
+   {
+    "q": "Quotient rule computation: $f(x) = \\dfrac{4x}{x}$ = 4$, constant! So $f'(x) = 0$. Verify with quotient rule: $f'(1) = ?$",
+    "a": "0",
+    "d": "hard"
+   },
+   {
+    "q": "Tangent line: $y = x^2$ at $x = 1$ has tangent slope $m = 2$ and passes through $(1, 1)$. What is the tangent line's $y$-INTERCEPT (i.e. $b$ in $y = mx+b$)?",
+    "a": "-1",
+    "d": "hard"
+   },
+   {
+    "q": "Differentiate $f(x) = 4x^{5} - x$ and evaluate at $x = 1$ — enter as a decimal if negative.",
+    "a": "19",
+    "d": "hard"
+   },
+   {
+    "q": "Power rule with negative exponent: $\\frac{d}{dx}\\, x^{-5} = ?$ — answer like \"-3x^{-4}\" → format: \"-N x^{-N}\" — enter like \"-3x^-4\" (no spaces).",
+    "a": "-5x^-6",
+    "d": "hard"
+   },
+   {
+    "q": "Product rule: $f(x) = (2x)(2x^2) = 4x^3$, so $f'(x) = 12x^2$. What is $f'(1)$?",
+    "a": "12",
+    "d": "hard"
+   },
+   {
+    "q": "If $f(x) = x^2 + -1$, the SECOND derivative $f''(x)$ at ANY $x$ is what?",
+    "a": "2",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version G-07",
+  "title": "Derivatives: Definition & Basic Rules",
+  "questions": [
+   {
+    "q": "Differentiate $f(x) = x^{8}$ — answer like \"8x^7\" or \"7x^7\" style: enter the correct coefficient and power, e.g. \"3x^2\".",
+    "a": "8x^7",
+    "d": "easy"
+   },
+   {
+    "q": "What is the derivative of a constant, e.g. $\\frac{d}{dx}(7)$?",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = -4x^{3}$ — answer like \"12x^3\" (coefficient and power).",
+    "a": "-12x^2",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = 4x -3$ — answer like \"4x+1\" or just the number, no spaces.",
+    "a": "4",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = x^2 +3x -9$ — enter the FULL derivative like \"2x+3\" (or just \"2x\").",
+    "a": "2x+3",
+    "d": "easy"
+   },
+   {
+    "q": "Slope of the tangent line to $y = x^2$ at $x = 4$?",
+    "a": "8",
+    "d": "easy"
+   },
+   {
+    "q": "If $f(x) = 4x^{4}$, what is $f'(2)$?",
+    "a": "128",
+    "d": "moderate"
+   },
+   {
+    "q": "Let $f(x) = -2x^2 +2$. Compute $f'(3)$.",
+    "a": "-12",
+    "d": "moderate"
+   },
+   {
+    "q": "Differentiate the product $x^2 \\cdot \\sin x$ — answer like \"2x*sin(x)+x^2*cos(x)\" (no spaces). Format: use only \"*\", \"+\", \"-\", \"^\" and function names sin(x), cos(x).",
+    "a": "2x*sin(x)+x^2*cos(x)",
+    "d": "moderate"
+   },
+   {
+    "q": "Quotient rule: differentiate $\\dfrac{x}{x+1}$ — enter the simplified numerator result: answer is $\\dfrac{1}{(x+1)^2}$. Type it as \"1/(x+1)^2\".",
+    "a": "1/(x+1)^2",
+    "d": "moderate"
+   },
+   {
+    "q": "Differentiate $f(x) = 4x^3 +6$ — like \"9x^2-4\".",
+    "a": "12x^2+6",
+    "d": "moderate"
+   },
+   {
+    "q": "If $f(x) = x^{2}$, compute the slope of the tangent at $x = 2$.",
+    "a": "4",
+    "d": "moderate"
+   },
+   {
+    "q": "Product rule computation: $f(x) = 2x \\cdot 2x$. Its derivative at $x = 1$ is what? (Simplify $f = 4x^2$ first.)",
+    "a": "8",
+    "d": "moderate"
+   },
+   {
+    "q": "Use the definition: $f(x) = x^{4}$, then $\\lim_{h\\to0} \\frac{(x+h)^{4} - x^{4}}{h}$ at $x = 1$ equals what? (i.e. $f'(1)$)",
+    "a": "4",
+    "d": "hard"
+   },
+   {
+    "q": "Quotient rule computation: $f(x) = \\dfrac{3x}{x}$ = 3$, constant! So $f'(x) = 0$. Verify with quotient rule: $f'(2) = ?$",
+    "a": "0",
+    "d": "hard"
+   },
+   {
+    "q": "Tangent line: $y = x^2$ at $x = 4$ has tangent slope $m = 8$ and passes through $(4, 16)$. What is the tangent line's $y$-INTERCEPT (i.e. $b$ in $y = mx+b$)?",
+    "a": "-16",
+    "d": "hard"
+   },
+   {
+    "q": "Differentiate $f(x) = 6x^{5} - x$ and evaluate at $x = 2$ — enter as a decimal if negative.",
+    "a": "479",
+    "d": "hard"
+   },
+   {
+    "q": "Power rule with negative exponent: $\\frac{d}{dx}\\, x^{-4} = ?$ — answer like \"-3x^{-4}\" → format: \"-N x^{-N}\" — enter like \"-3x^-4\" (no spaces).",
+    "a": "-4x^-5",
+    "d": "hard"
+   },
+   {
+    "q": "Product rule: $f(x) = (2x)(4x^2) = 8x^3$, so $f'(x) = 24x^2$. What is $f'(1)$?",
+    "a": "24",
+    "d": "hard"
+   },
+   {
+    "q": "If $f(x) = x^2 + 9$, the SECOND derivative $f''(x)$ at ANY $x$ is what?",
+    "a": "2",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version H-08",
+  "title": "Derivatives: Definition & Basic Rules",
+  "questions": [
+   {
+    "q": "Differentiate $f(x) = x^{8}$ — answer like \"8x^7\" or \"7x^7\" style: enter the correct coefficient and power, e.g. \"3x^2\".",
+    "a": "8x^7",
+    "d": "easy"
+   },
+   {
+    "q": "What is the derivative of a constant, e.g. $\\frac{d}{dx}(7)$?",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = -1x^{5}$ — answer like \"12x^3\" (coefficient and power).",
+    "a": "-5x^4",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = 2x +5$ — answer like \"4x+1\" or just the number, no spaces.",
+    "a": "2",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = 3x^2 -9x -2$ — enter the FULL derivative like \"2x+3\" (or just \"2x\").",
+    "a": "6x-9",
+    "d": "easy"
+   },
+   {
+    "q": "Slope of the tangent line to $y = x^2$ at $x = 3$?",
+    "a": "6",
+    "d": "easy"
+   },
+   {
+    "q": "If $f(x) = 2x^{2}$, what is $f'(1)$?",
+    "a": "4",
+    "d": "moderate"
+   },
+   {
+    "q": "Let $f(x) = -2x^2 -2$. Compute $f'(-2)$.",
+    "a": "8",
+    "d": "moderate"
+   },
+   {
+    "q": "Differentiate the product $x^2 \\cdot \\sin x$ — answer like \"2x*sin(x)+x^2*cos(x)\" (no spaces). Format: use only \"*\", \"+\", \"-\", \"^\" and function names sin(x), cos(x).",
+    "a": "2x*sin(x)+x^2*cos(x)",
+    "d": "moderate"
+   },
+   {
+    "q": "Quotient rule: differentiate $\\dfrac{x}{x+1}$ — enter the simplified numerator result: answer is $\\dfrac{1}{(x+1)^2}$. Type it as \"1/(x+1)^2\".",
+    "a": "1/(x+1)^2",
+    "d": "moderate"
+   },
+   {
+    "q": "Differentiate $f(x) = 4x^3 +0$ — like \"9x^2-4\".",
+    "a": "12x^2",
+    "d": "moderate"
+   },
+   {
+    "q": "If $f(x) = x^{2}$, compute the slope of the tangent at $x = 2$.",
+    "a": "4",
+    "d": "moderate"
+   },
+   {
+    "q": "Product rule computation: $f(x) = 3x \\cdot 3x$. Its derivative at $x = 1$ is what? (Simplify $f = 9x^2$ first.)",
+    "a": "18",
+    "d": "moderate"
+   },
+   {
+    "q": "Use the definition: $f(x) = x^{2}$, then $\\lim_{h\\to0} \\frac{(x+h)^{2} - x^{2}}{h}$ at $x = 1$ equals what? (i.e. $f'(1)$)",
+    "a": "2",
+    "d": "hard"
+   },
+   {
+    "q": "Quotient rule computation: $f(x) = \\dfrac{2x}{x}$ = 2$, constant! So $f'(x) = 0$. Verify with quotient rule: $f'(2) = ?$",
+    "a": "0",
+    "d": "hard"
+   },
+   {
+    "q": "Tangent line: $y = x^2$ at $x = 2$ has tangent slope $m = 4$ and passes through $(2, 4)$. What is the tangent line's $y$-INTERCEPT (i.e. $b$ in $y = mx+b$)?",
+    "a": "-4",
+    "d": "hard"
+   },
+   {
+    "q": "Differentiate $f(x) = 3x^{3} - x$ and evaluate at $x = 1$ — enter as a decimal if negative.",
+    "a": "8",
+    "d": "hard"
+   },
+   {
+    "q": "Power rule with negative exponent: $\\frac{d}{dx}\\, x^{-4} = ?$ — answer like \"-3x^{-4}\" → format: \"-N x^{-N}\" — enter like \"-3x^-4\" (no spaces).",
+    "a": "-4x^-5",
+    "d": "hard"
+   },
+   {
+    "q": "Product rule: $f(x) = (4x)(5x^2) = 20x^3$, so $f'(x) = 60x^2$. What is $f'(1)$?",
+    "a": "60",
+    "d": "hard"
+   },
+   {
+    "q": "If $f(x) = x^2 + -4$, the SECOND derivative $f''(x)$ at ANY $x$ is what?",
+    "a": "2",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version I-09",
+  "title": "Derivatives: Definition & Basic Rules",
+  "questions": [
+   {
+    "q": "Differentiate $f(x) = x^{4}$ — answer like \"4x^3\" or \"3x^3\" style: enter the correct coefficient and power, e.g. \"3x^2\".",
+    "a": "4x^3",
+    "d": "easy"
+   },
+   {
+    "q": "What is the derivative of a constant, e.g. $\\frac{d}{dx}(7)$?",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = 5x^{3}$ — answer like \"12x^3\" (coefficient and power).",
+    "a": "15x^2",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = 2x +9$ — answer like \"4x+1\" or just the number, no spaces.",
+    "a": "2",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = 3x^2 +7x +1$ — enter the FULL derivative like \"2x+3\" (or just \"2x\").",
+    "a": "6x+7",
+    "d": "easy"
+   },
+   {
+    "q": "Slope of the tangent line to $y = x^2$ at $x = 7$?",
+    "a": "14",
+    "d": "easy"
+   },
+   {
+    "q": "If $f(x) = 2x^{3}$, what is $f'(3)$?",
+    "a": "54",
+    "d": "moderate"
+   },
+   {
+    "q": "Let $f(x) = 1x^2 +7$. Compute $f'(0)$.",
+    "a": "0",
+    "d": "moderate"
+   },
+   {
+    "q": "Differentiate the product $x^2 \\cdot \\sin x$ — answer like \"2x*sin(x)+x^2*cos(x)\" (no spaces). Format: use only \"*\", \"+\", \"-\", \"^\" and function names sin(x), cos(x).",
+    "a": "2x*sin(x)+x^2*cos(x)",
+    "d": "moderate"
+   },
+   {
+    "q": "Quotient rule: differentiate $\\dfrac{x}{x+1}$ — enter the simplified numerator result: answer is $\\dfrac{1}{(x+1)^2}$. Type it as \"1/(x+1)^2\".",
+    "a": "1/(x+1)^2",
+    "d": "moderate"
+   },
+   {
+    "q": "Differentiate $f(x) = 5x^3 -7$ — like \"9x^2-4\".",
+    "a": "15x^2-7",
+    "d": "moderate"
+   },
+   {
+    "q": "If $f(x) = x^{4}$, compute the slope of the tangent at $x = 2$.",
+    "a": "32",
+    "d": "moderate"
+   },
+   {
+    "q": "Product rule computation: $f(x) = 4x \\cdot 3x$. Its derivative at $x = 4$ is what? (Simplify $f = 12x^2$ first.)",
+    "a": "96",
+    "d": "moderate"
+   },
+   {
+    "q": "Use the definition: $f(x) = x^{2}$, then $\\lim_{h\\to0} \\frac{(x+h)^{2} - x^{2}}{h}$ at $x = 1$ equals what? (i.e. $f'(1)$)",
+    "a": "2",
+    "d": "hard"
+   },
+   {
+    "q": "Quotient rule computation: $f(x) = \\dfrac{2x}{x}$ = 2$, constant! So $f'(x) = 0$. Verify with quotient rule: $f'(1) = ?$",
+    "a": "0",
+    "d": "hard"
+   },
+   {
+    "q": "Tangent line: $y = x^2$ at $x = 3$ has tangent slope $m = 6$ and passes through $(3, 9)$. What is the tangent line's $y$-INTERCEPT (i.e. $b$ in $y = mx+b$)?",
+    "a": "-9",
+    "d": "hard"
+   },
+   {
+    "q": "Differentiate $f(x) = 4x^{4} - x$ and evaluate at $x = 1$ — enter as a decimal if negative.",
+    "a": "15",
+    "d": "hard"
+   },
+   {
+    "q": "Power rule with negative exponent: $\\frac{d}{dx}\\, x^{-3} = ?$ — answer like \"-3x^{-4}\" → format: \"-N x^{-N}\" — enter like \"-3x^-4\" (no spaces).",
+    "a": "-3x^-4",
+    "d": "hard"
+   },
+   {
+    "q": "Product rule: $f(x) = (5x)(2x^2) = 10x^3$, so $f'(x) = 30x^2$. What is $f'(1)$?",
+    "a": "30",
+    "d": "hard"
+   },
+   {
+    "q": "If $f(x) = x^2 + 3$, the SECOND derivative $f''(x)$ at ANY $x$ is what?",
+    "a": "2",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version J-010",
+  "title": "Derivatives: Definition & Basic Rules",
+  "questions": [
+   {
+    "q": "Differentiate $f(x) = x^{3}$ — answer like \"3x^2\" or \"2x^2\" style: enter the correct coefficient and power, e.g. \"3x^2\".",
+    "a": "3x^2",
+    "d": "easy"
+   },
+   {
+    "q": "What is the derivative of a constant, e.g. $\\frac{d}{dx}(7)$?",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = 4x^{2}$ — answer like \"12x^3\" (coefficient and power).",
+    "a": "8x^1",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = 6x -7$ — answer like \"4x+1\" or just the number, no spaces.",
+    "a": "6",
+    "d": "easy"
+   },
+   {
+    "q": "Differentiate $f(x) = 2x^2 +8x -9$ — enter the FULL derivative like \"2x+3\" (or just \"2x\").",
+    "a": "4x+8",
+    "d": "easy"
+   },
+   {
+    "q": "Slope of the tangent line to $y = x^2$ at $x = 3$?",
+    "a": "6",
+    "d": "easy"
+   },
+   {
+    "q": "If $f(x) = 2x^{2}$, what is $f'(3)$?",
+    "a": "12",
+    "d": "moderate"
+   },
+   {
+    "q": "Let $f(x) = 4x^2 +3$. Compute $f'(-4)$.",
+    "a": "-32",
+    "d": "moderate"
+   },
+   {
+    "q": "Differentiate the product $x^2 \\cdot \\sin x$ — answer like \"2x*sin(x)+x^2*cos(x)\" (no spaces). Format: use only \"*\", \"+\", \"-\", \"^\" and function names sin(x), cos(x).",
+    "a": "2x*sin(x)+x^2*cos(x)",
+    "d": "moderate"
+   },
+   {
+    "q": "Quotient rule: differentiate $\\dfrac{x}{x+1}$ — enter the simplified numerator result: answer is $\\dfrac{1}{(x+1)^2}$. Type it as \"1/(x+1)^2\".",
+    "a": "1/(x+1)^2",
+    "d": "moderate"
+   },
+   {
+    "q": "Differentiate $f(x) = 2x^3 +0$ — like \"9x^2-4\".",
+    "a": "6x^2",
+    "d": "moderate"
+   },
+   {
+    "q": "If $f(x) = x^{4}$, compute the slope of the tangent at $x = 2$.",
+    "a": "32",
+    "d": "moderate"
+   },
+   {
+    "q": "Product rule computation: $f(x) = 4x \\cdot 2x$. Its derivative at $x = 4$ is what? (Simplify $f = 8x^2$ first.)",
+    "a": "64",
+    "d": "moderate"
+   },
+   {
+    "q": "Use the definition: $f(x) = x^{5}$, then $\\lim_{h\\to0} \\frac{(x+h)^{5} - x^{5}}{h}$ at $x = 1$ equals what? (i.e. $f'(1)$)",
+    "a": "5",
+    "d": "hard"
+   },
+   {
+    "q": "Quotient rule computation: $f(x) = \\dfrac{3x}{x}$ = 3$, constant! So $f'(x) = 0$. Verify with quotient rule: $f'(1) = ?$",
+    "a": "0",
+    "d": "hard"
+   },
+   {
+    "q": "Tangent line: $y = x^2$ at $x = 1$ has tangent slope $m = 2$ and passes through $(1, 1)$. What is the tangent line's $y$-INTERCEPT (i.e. $b$ in $y = mx+b$)?",
+    "a": "-1",
+    "d": "hard"
+   },
+   {
+    "q": "Differentiate $f(x) = 3x^{5} - x$ and evaluate at $x = 1$ — enter as a decimal if negative.",
+    "a": "14",
+    "d": "hard"
+   },
+   {
+    "q": "Power rule with negative exponent: $\\frac{d}{dx}\\, x^{-5} = ?$ — answer like \"-3x^{-4}\" → format: \"-N x^{-N}\" — enter like \"-3x^-4\" (no spaces).",
+    "a": "-5x^-6",
+    "d": "hard"
+   },
+   {
+    "q": "Product rule: $f(x) = (5x)(4x^2) = 20x^3$, so $f'(x) = 60x^2$. What is $f'(1)$?",
+    "a": "60",
+    "d": "hard"
+   },
+   {
+    "q": "If $f(x) = x^2 + 0$, the SECOND derivative $f''(x)$ at ANY $x$ is what?",
+    "a": "2",
+    "d": "hard"
+   }
+  ]
+ }
+];
+  </script>
+</body>
+</html>

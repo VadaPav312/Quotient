@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quotient: calculus, made visible</title>
+  <meta name="description" content="Learn AP Precalculus and AP Calculus AB and BC, and every course that leads to them, with a step-by-step course, AI practice, a whiteboard that checks your work, a graphing calculator, timed tests and shared flashcards.">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <link rel="stylesheet" href="/assets/css/home.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js"></script>
+  <script type="module" src="/assets/js/pages/home.js"></script>
+</head>
+<body>
+<main>
+  <section class="hero container">
+    <div class="hero-copy">
+      <p class="eyebrow" data-reveal>AP Precalculus, Calculus AB &amp; BC · and every course before them</p>
+      <h1 class="display hero-title" id="hero-title">Calculus, <em>made visible.</em></h1>
+      <p class="hero-sub muted" data-reveal>Watch limits, derivatives and integrals move. Then learn them with a full-year course, unlimited practice with worked solutions, a whiteboard that spots your mistakes, and a graphing calculator. No account needed.</p>
+      <div class="row row-wrap hero-ctas" data-reveal>
+        <a class="btn btn-primary btn-lg magnetic" href="/learn?course=calcab">Start Calculus AB <span class="arrow"></span></a>
+        <a class="btn btn-lg magnetic" href="/practice?topic=calcab.chain-rule">Practice derivatives</a>
+      </div>
+    </div>
+
+    <figure class="stage card" data-reveal aria-label="Animated calculus demo">
+      <div class="stage-head">
+        <div class="stage-tex" id="stage-tex"></div>
+        <div class="stage-read" id="stage-read"></div>
+      </div>
+      <svg class="stage-svg" id="stage" viewBox="0 0 520 300" role="img" aria-label="Graph of a function">
+        <defs><clipPath id="plot-clip"><rect x="0" y="0" width="520" height="300"/></clipPath></defs>
+        <g class="grid" id="st-grid"></g>
+        <g clip-path="url(#plot-clip)">
+          <g id="st-rects"></g>
+          <path id="st-area" class="st-area"/>
+          <path id="st-base" class="st-base"/>
+          <path id="st-curve" class="st-curve"/>
+          <path id="st-approx" class="st-approx"/>
+          <line id="st-line" class="st-line"/>
+        </g>
+        <g id="st-dots"></g>
+      </svg>
+      <div class="stage-tabs" id="stage-tabs" role="tablist">
+        <button data-scene="0" role="tab"><span>Limits</span><i></i></button>
+        <button data-scene="1" role="tab"><span>Derivatives</span><i></i></button>
+        <button data-scene="2" role="tab"><span>Integrals</span><i></i></button>
+        <button data-scene="3" role="tab"><span>Series</span><i></i></button>
+      </div>
+    </figure>
+  </section>
+
+
+  <section class="container stats" data-reveal>
+    <div class="stat"><b class="tnum" id="st-calc-topics">0</b><span>calculus topics, AB and BC</span></div>
+    <div class="stat"><b class="tnum" id="st-topics">0</b><span>lessons across six courses</span></div>
+    <div class="stat"><b class="tnum" id="st-problems">0</b><span>prebuilt problems</span></div>
+    <div class="stat"><b>∞</b><span>generated practice</span></div>
+  </section>
+
+  <section class="container ideas">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">The four big ideas</p>
+      <h2 class="display section-title">Move your cursor. <em>Feel the math.</em></h2>
+    </div>
+    <div class="idea-grid">
+      <a class="idea card" data-idea="limit" href="/learn?course=calcab" data-reveal>
+        <div class="idea-top"><span class="idea-n">01</span><span class="idea-read" data-read></span></div>
+        <svg viewBox="0 0 240 150"><g class="ax"></g><path class="c"/><circle class="hole" r="4.5"/><line class="guide"/><circle class="pt" r="5"/></svg>
+        <h3>Limits</h3><p class="muted">What a function approaches, even where it isn't defined.</p>
+      </a>
+      <a class="idea card" data-idea="deriv" href="/learn?course=calcab" data-reveal>
+        <div class="idea-top"><span class="idea-n">02</span><span class="idea-read" data-read></span></div>
+        <svg viewBox="0 0 240 150"><g class="ax"></g><path class="c"/><line class="tan"/><circle class="pt" r="5"/></svg>
+        <h3>Derivatives</h3><p class="muted">The slope at an instant: how fast things change.</p>
+      </a>
+      <a class="idea card" data-idea="integral" href="/learn?course=calcab" data-reveal>
+        <div class="idea-top"><span class="idea-n">03</span><span class="idea-read" data-read></span></div>
+        <svg viewBox="0 0 240 150"><g class="ax"></g><path class="fill"/><path class="c"/><line class="edge"/></svg>
+        <h3>Integrals</h3><p class="muted">Accumulation: adding up infinitely many tiny pieces.</p>
+      </a>
+      <a class="idea card" data-idea="series" href="/learn?course=calcbc" data-reveal>
+        <div class="idea-top"><span class="idea-n">04</span><span class="idea-read" data-read></span></div>
+        <svg viewBox="0 0 240 150"><g class="ax"></g><line class="one"/><g class="bars"></g></svg>
+        <h3>Series</h3><p class="muted">Infinite sums that land on a finite number.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="container ap">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">Built around the AP courses</p>
+      <h2 class="display section-title">Every AP unit, <em>start to finish.</em></h2>
+    </div>
+    <div class="ap-grid" id="ap-grid"></div>
+  </section>
+
+  <section class="container solve-sec">
+    <div class="solve-copy" data-reveal>
+      <p class="eyebrow">Worked solutions</p>
+      <h2 class="display section-title">Every problem <em>shows its work.</em></h2>
+      <p class="muted">Every problem in the course comes with a step-by-step solution. These are real problems from the course, solved live.</p>
+    </div>
+    <div class="solver card" data-reveal aria-live="polite">
+      <div class="solver-head">
+        <span class="row"><span class="course-swatch" id="solver-swatch"></span><span class="eyebrow" id="solver-topic">Loading</span></span>
+        <span class="solver-dots"><i></i><i></i><i></i></span>
+      </div>
+      <div class="solver-q q-text" id="solver-q"></div>
+      <ol class="solver-steps" id="solver-steps"></ol>
+      <div class="solver-answer" id="solver-answer"></div>
+    </div>
+  </section>
+
+  <section class="container tools">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">Everything in one place</p>
+      <h2 class="display section-title">Eight tools. <em>One workflow.</em></h2>
+    </div>
+    <div class="bento">
+      <a class="tool card card-hover t-learn" href="/learn" data-reveal>
+        <div class="tool-art"><svg viewBox="0 0 240 120" class="art-path"><path class="draw" d="M20 95 C 60 95, 60 30, 110 30 S 170 90, 220 40" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="20" cy="95" r="11" class="node done"/><circle cx="83" cy="52" r="11" class="node done"/><circle cx="140" cy="48" r="11" class="node now"/><circle cx="220" cy="40" r="11" class="node"/></svg></div>
+        <div class="tool-body"><h3>Learn</h3><p class="muted">A full year of every course, step by step: short lessons, worked examples, instant feedback and checkpoints.</p></div>
+      </a>
+      <a class="tool card card-hover t-practice" href="/practice" data-reveal>
+        <div class="tool-art chat-art">
+          <div class="bubble me">Give me 5 like d/dx sin(x²)</div>
+          <div class="bubble ai">Here are 5 chain rule problems ↓</div>
+          <div class="mini-cards"><span></span><span></span><span></span></div>
+        </div>
+        <div class="tool-body"><h3>AI Practice</h3><p class="muted">Paste any problem and get fresh ones just like it, with full solutions. Plus thousands of prebuilt problems.</p></div>
+      </a>
+      <a class="tool card card-hover t-board" href="/whiteboard" data-reveal>
+        <div class="tool-art"><svg viewBox="0 0 240 120"><path class="draw" d="M30 40 q10 -12 20 0 t20 0 M90 30 v22 M80 41 h20 M120 34 h22 M120 46 h22 M160 42 q8 -16 16 0 q-8 16 -16 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="draw" d="M30 82 q12 -14 24 0 M70 82 h22 M110 72 l10 18 l16 -30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="100" y="64" width="44" height="32" rx="8" class="flag" fill="none" stroke-width="2"/></svg></div>
+        <div class="tool-body"><h3>Whiteboard</h3><p class="muted">Work by hand, then let the AI scan it and circle exactly where a step went wrong.</p></div>
+      </a>
+      <a class="tool card card-hover t-calc" href="/calculator" data-reveal>
+        <div class="tool-art"><svg viewBox="0 0 240 120"><g class="grid-lines" stroke="currentColor" stroke-width="1"><path d="M0 60 H240 M120 0 V120"/></g><path class="draw curve" d="M0 60 C 20 10, 40 10, 60 60 S 100 110, 120 60 S 160 10, 180 60 S 220 110, 240 60" fill="none" stroke-width="2.4"/><path class="draw curve2" d="M10 110 Q 120 -60 230 110" fill="none" stroke-width="2.4"/></svg></div>
+        <div class="tool-body"><h3>Graphing Calculator</h3><p class="muted">Plot anything with sliders, tangent lines, intersections and zeros, plus a full scientific calculator.</p></div>
+      </a>
+      <a class="tool card card-hover t-tests" href="/tests" data-reveal>
+        <div class="tool-art"><svg viewBox="0 0 240 120"><circle cx="120" cy="60" r="38" fill="none" stroke="var(--line)" stroke-width="8"/><circle class="ring" cx="120" cy="60" r="38" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" transform="rotate(-90 120 60)" stroke-dasharray="239" stroke-dashoffset="60"/><text x="120" y="66" text-anchor="middle" class="ring-text">12:00</text></svg></div>
+        <div class="tool-body"><h3>Timed Tests</h3><p class="muted">Unit tests, midterms and finals, timed by difficulty, with a full review at the end.</p></div>
+      </a>
+      <a class="tool card card-hover t-cards" href="/flashcards" data-reveal>
+        <div class="tool-art cards-art"><div class="fc fc3"></div><div class="fc fc2"></div><div class="fc fc1"><span id="fc-tex"></span></div></div>
+        <div class="tool-body"><h3>Flashcards</h3><p class="muted">Premade calculus decks, or make your own. Study four ways and share by link or code.</p></div>
+      </a>
+      <a class="tool card card-hover t-import" href="/import" data-reveal>
+        <div class="tool-art doc-art"><div class="doc"><i></i><i></i><i class="short"></i><i></i><i class="short"></i><span class="scan"></span></div><span class="doc-arrow">→</span><div class="doc-out"><b>Quiz</b><b>Cards</b></div></div>
+        <div class="tool-body"><h3>Import</h3><p class="muted">Upload a worksheet photo or PDF and turn it into a quiz or a flashcard deck.</p></div>
+      </a>
+      <a class="tool card card-hover t-ann" href="/announcements" data-reveal>
+        <div class="tool-art ann-art"><div class="mini-cal" id="mini-cal"></div></div>
+        <div class="tool-body"><h3>Announcements</h3><p class="muted">A shared homework calendar and class board, edited only by people you trust.</p></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="container courses">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">The road to calculus</p>
+      <h2 class="display section-title">Six courses, <em>one destination.</em></h2>
+    </div>
+    <div class="course-list" id="course-list"></div>
+  </section>
+
+  <section class="finale" id="finale">
+    <div class="container finale-inner">
+      <svg class="finale-svg" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true">
+        <path id="fin-area" class="fin-area"/><path id="fin-curve" class="fin-curve"/><line id="fin-edge" class="fin-edge"/>
+      </svg>
+      <div class="finale-copy">
+        <p class="eyebrow" id="fin-read">∫ accumulating…</p>
+        <h2 class="display section-title">Start with a limit. <em>End with a series.</em></h2>
+        <a class="btn btn-primary btn-lg magnetic" href="/learn?course=calcab">Open the course <span class="arrow"></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

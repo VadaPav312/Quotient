@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculator · Quotient</title>
+  <meta name="description" content="A graphing calculator and a scientific calculator. Functions, sliders, implicit curves, polar, parametric, roots and intersections.">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <link rel="stylesheet" href="/assets/css/calculator.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjs@14.9.1/lib/browser/math.js"></script>
+  <script type="module" src="/assets/js/pages/calculator.js"></script>
+</head>
+<body>
+<main class="app-shell calc">
+  <aside class="exprs">
+    <div class="exprs-head">
+      <div class="seg" id="calc-mode"><button data-value="graph" class="on">Graphing</button><button data-value="sci">Scientific</button></div>
+      <div class="spacer"></div>
+      <button class="btn btn-ghost btn-icon btn-sm" id="add-expr" title="Add expression"></button>
+      <button class="btn btn-ghost btn-icon btn-sm" id="examples" title="Examples"></button>
+      <button class="btn btn-ghost btn-icon btn-sm" id="share" title="Copy share link"></button>
+      <button class="btn btn-ghost btn-icon btn-sm" id="clear-all" title="Clear all"></button>
+    </div>
+    <div class="expr-list scroll-y" id="list"></div>
+    <div class="exprs-foot faint">Try <code>y = sin(a x)</code>, <code>x^2 + y^2 = 25</code>, <code>r = 2cos(3θ)</code>, <code>(cos t, sin t)</code>, <code>y &lt; x^2</code></div>
+  </aside>
+
+  <section class="graph" id="graph">
+    <canvas id="plot"></canvas>
+    <div class="trace" id="trace" hidden></div>
+    <div class="graph-ctrls floating">
+      <button class="btn btn-ghost btn-icon btn-sm" id="z-in" aria-label="Zoom in"></button>
+      <button class="btn btn-ghost btn-icon btn-sm" id="z-out" aria-label="Zoom out"></button>
+      <button class="btn btn-ghost btn-icon btn-sm" id="z-home" aria-label="Reset view"></button>
+    </div>
+  </section>
+
+  <section class="sci" id="sci" hidden>
+    <div class="sci-wrap">
+      <div class="sci-calc card">
+        <div class="sci-display">
+          <div class="sci-top"><span class="chip" id="angle-chip">RAD</span><span class="spacer"></span><span class="faint mono" id="sci-mem"></span></div>
+          <input class="sci-input" id="sci-input" autocomplete="off" spellcheck="false" placeholder="0" aria-label="Expression">
+          <div class="sci-pretty rich" id="sci-pretty"></div>
+          <div class="sci-result" id="sci-result"></div>
+        </div>
+        <div class="keypad" id="keypad"></div>
+      </div>
+      <div class="sci-history card">
+        <div class="row" style="justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)"><span class="label">History</span><button class="btn btn-ghost btn-sm" id="hist-clear">Clear</button></div>
+        <div class="hist-list scroll-y" id="hist"></div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

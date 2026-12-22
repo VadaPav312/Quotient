@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Precalculus Unit 9 Practice Test | MathAssist</title>
+  <script src="../profile.js"></script>
+  <script src="../math-format.js" defer></script>
+  <script src="../test-shell.js" defer></script>
+  <link rel="stylesheet" href="../shared-test.css">
+  <style>#ma-version-hint{text-align:center;color:#94a3b8;font-size:.85rem;margin-bottom:.8rem}</style>
+</head>
+<body>
+  <header>
+    <a href="../index.html" class="logo"><span class="logo-text">MathAssist</span></a>
+    <nav><a href="../tests.html" class="ma-quit-test" id="ma-quit-test">Quit Test</a></nav>
+  </header>
+
+  <div class="container">
+    <div class="test-info">
+      <h1 id="unit-title">Vectors & Polar Coordinates</h1>
+      <p id="test-id" data-course="Precalculus" data-unit="9">Precalculus · Unit 9 · Version :</p>
+    </div>
+    <div id="quiz-container"></div>
+    <button id="submit-btn">Finish &amp; Grade</button>
+    <div id="animation-zone">
+      <div id="score-val" class="score-display"></div>
+      <div id="feedback-msg" class="feedback-text"></div>
+    </div>
+  </div>
+
+  <script>
+    const testBank = [
+ {
+  "id": "Test Version A-01",
+  "title": "Vectors & Polar Coordinates",
+  "questions": [
+   {
+    "q": "Magnitude of the vector $\\langle 3, 7 \\rangle$ (decimal if not integer).",
+    "a": "7.616",
+    "d": "easy"
+   },
+   {
+    "q": "Add the vectors $\\langle 3, 2 \\rangle$ and $\\langle 3, -1 \\rangle$. Enter the SUM of the components (e.g. \"a-b\").",
+    "a": "6",
+    "d": "easy"
+   },
+   {
+    "q": "Compute the dot product $\\langle 4, 5 \\rangle \\cdot \\langle 4, -5 \\rangle$.",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Convert the point $(4, 3)$ to polar: compute $r = \\sqrt{x^2+y^2}$ (integer or decimal).",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "The polar point $(r, \\theta) = (4, \\frac{\\pi}{2})$ has Cartesian form $(x, y)$. What is $y$?",
+    "a": "4",
+    "d": "easy"
+   },
+   {
+    "q": "Compute the dot product $\\langle 9, 9 \\rangle \\cdot \\langle 3, 9 \\rangle$.",
+    "a": "108",
+    "d": "easy"
+   },
+   {
+    "q": "The direction angle of $\\langle 3, 2 \\rangle$ is $\\tan^{-1}(b/a)$. Compute it in degrees, to 1 decimal place.",
+    "a": "33.7",
+    "d": "moderate"
+   },
+   {
+    "q": "Scale the vector $\\langle 5, 1 \\rangle$ by $4$. What is the new $x$-component (times 1) plus the new $y$-component (times 1) — i.e. entry sum $k\\cdot a + k \\cdot b$?",
+    "a": "24",
+    "d": "moderate"
+   },
+   {
+    "q": "The point $(0, 2)$ in polar is $(r, \\theta)$ with $\\theta = ?$ Answer like \"pi/3\".",
+    "a": "pi/2",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert polar $(r, \\theta) = (4, pi/4)$ to Cartesian: what is $x = r\\cos\\theta$? (decimal 3 places or exact fraction \"sqrt(3)/2\" styles — for grading enter a decimal).",
+    "a": "2.828",
+    "d": "moderate"
+   },
+   {
+    "q": "Vectors $\\mathbf u = \\langle 5, 4 \\rangle$ and $\\mathbf v = \\langle 9, 4 \\rangle$ — are they perpendicular? Compute $\\mathbf u \\cdot \\mathbf v$: if it is 0 they are. Enter the dot product (number).",
+    "a": "61",
+    "d": "moderate"
+   },
+   {
+    "q": "Compute $|\\langle 3, 6 \\rangle|^2$ (the squared magnitude — integer).",
+    "a": "45",
+    "d": "moderate"
+   },
+   {
+    "q": "The angle between $\\langle 6, 5 \\rangle$ and $\\langle 5, 2 \\rangle$ satisfies $\\cos\\theta = \\frac{u\\cdot v}{|u||v|}$. Compute $\\cos\\theta$ to 3 decimals.",
+    "a": "0.951",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert polar $(2, pi/6)$ to Cartesian $y$-coordinate: $y = r\\sin\\theta$ (decimal 3 places).",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "Polar conversion: the point $(5, 4)$ has $r = \\sqrt{41}$. Simplify $r$ — integer, or \"sqrt(N)\" with the smallest $N$.",
+    "a": "sqrt(2516)",
+    "d": "hard"
+   },
+   {
+    "q": "Vector $\\mathbf v = \\langle 6, 4 \\rangle$ scaled by $2$: the magnitude scales by the same factor. New magnitude (integer or decimal)?",
+    "a": "14.422",
+    "d": "hard"
+   },
+   {
+    "q": "Convert to polar: the point $(7, 5)$ has $\\theta = \\tan^{-1}(b/a)$. What is $\\theta$ IN RADIANS to 3 decimals?",
+    "a": "0.62",
+    "d": "hard"
+   },
+   {
+    "q": "Vector subtraction: $\\langle 5, 6 \\rangle - \\langle 5, 2 \\rangle$. What is the $x$-component of the result?",
+    "a": "0",
+    "d": "hard"
+   },
+   {
+    "q": "A vector dotted with itself equals its magnitude squared. Compute $\\langle 5, 5 \\rangle \\cdot \\langle 5, 5 \\rangle$.",
+    "a": "50",
+    "d": "hard"
+   },
+   {
+    "q": "Polar-to-Cartesian: for $(r,\\theta) = (4, pi/4)$, compute $x + y = r\\cos\\theta + r\\sin\\theta$ (3 decimals).",
+    "a": "5.657",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version B-02",
+  "title": "Vectors & Polar Coordinates",
+  "questions": [
+   {
+    "q": "Magnitude of the vector $\\langle 7, 6 \\rangle$ (decimal if not integer).",
+    "a": "9.22",
+    "d": "easy"
+   },
+   {
+    "q": "Add the vectors $\\langle 3, 8 \\rangle$ and $\\langle 3, -1 \\rangle$. Enter the SUM of the components (e.g. \"a-b\").",
+    "a": "6",
+    "d": "easy"
+   },
+   {
+    "q": "Compute the dot product $\\langle 7, 5 \\rangle \\cdot \\langle 7, -5 \\rangle$.",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Convert the point $(4, 1)$ to polar: compute $r = \\sqrt{x^2+y^2}$ (integer or decimal).",
+    "a": "4.123",
+    "d": "easy"
+   },
+   {
+    "q": "The polar point $(r, \\theta) = (1, \\frac{\\pi}{2})$ has Cartesian form $(x, y)$. What is $y$?",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "Compute the dot product $\\langle 4, 7 \\rangle \\cdot \\langle 5, 7 \\rangle$.",
+    "a": "69",
+    "d": "easy"
+   },
+   {
+    "q": "The direction angle of $\\langle 6, 8 \\rangle$ is $\\tan^{-1}(b/a)$. Compute it in degrees, to 1 decimal place.",
+    "a": "53.1",
+    "d": "moderate"
+   },
+   {
+    "q": "Scale the vector $\\langle 3, 3 \\rangle$ by $3$. What is the new $x$-component (times 1) plus the new $y$-component (times 1) — i.e. entry sum $k\\cdot a + k \\cdot b$?",
+    "a": "18",
+    "d": "moderate"
+   },
+   {
+    "q": "The point $(0, 1)$ in polar is $(r, \\theta)$ with $\\theta = ?$ Answer like \"pi/3\".",
+    "a": "pi/2",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert polar $(r, \\theta) = (4, pi/3)$ to Cartesian: what is $x = r\\cos\\theta$? (decimal 3 places or exact fraction \"sqrt(3)/2\" styles — for grading enter a decimal).",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "Vectors $\\mathbf u = \\langle 4, 2 \\rangle$ and $\\mathbf v = \\langle 9, 5 \\rangle$ — are they perpendicular? Compute $\\mathbf u \\cdot \\mathbf v$: if it is 0 they are. Enter the dot product (number).",
+    "a": "46",
+    "d": "moderate"
+   },
+   {
+    "q": "Compute $|\\langle 7, 4 \\rangle|^2$ (the squared magnitude — integer).",
+    "a": "65",
+    "d": "moderate"
+   },
+   {
+    "q": "The angle between $\\langle 4, 6 \\rangle$ and $\\langle 4, 4 \\rangle$ satisfies $\\cos\\theta = \\frac{u\\cdot v}{|u||v|}$. Compute $\\cos\\theta$ to 3 decimals.",
+    "a": "0.981",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert polar $(2, pi/3)$ to Cartesian $y$-coordinate: $y = r\\sin\\theta$ (decimal 3 places).",
+    "a": "1.732",
+    "d": "hard"
+   },
+   {
+    "q": "Polar conversion: the point $(9, 5)$ has $r = \\sqrt{106}$. Simplify $r$ — integer, or \"sqrt(N)\" with the smallest $N$.",
+    "a": "sqrt(8125)",
+    "d": "hard"
+   },
+   {
+    "q": "Vector $\\mathbf v = \\langle 2, 2 \\rangle$ scaled by $3$: the magnitude scales by the same factor. New magnitude (integer or decimal)?",
+    "a": "8.485",
+    "d": "hard"
+   },
+   {
+    "q": "Convert to polar: the point $(5, 3)$ has $\\theta = \\tan^{-1}(b/a)$. What is $\\theta$ IN RADIANS to 3 decimals?",
+    "a": "0.54",
+    "d": "hard"
+   },
+   {
+    "q": "Vector subtraction: $\\langle 3, 6 \\rangle - \\langle 6, 2 \\rangle$. What is the $x$-component of the result?",
+    "a": "-3",
+    "d": "hard"
+   },
+   {
+    "q": "A vector dotted with itself equals its magnitude squared. Compute $\\langle 6, 4 \\rangle \\cdot \\langle 6, 4 \\rangle$.",
+    "a": "52",
+    "d": "hard"
+   },
+   {
+    "q": "Polar-to-Cartesian: for $(r,\\theta) = (3, pi/4)$, compute $x + y = r\\cos\\theta + r\\sin\\theta$ (3 decimals).",
+    "a": "4.243",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version C-03",
+  "title": "Vectors & Polar Coordinates",
+  "questions": [
+   {
+    "q": "Magnitude of the vector $\\langle 6, 2 \\rangle$ (decimal if not integer).",
+    "a": "6.325",
+    "d": "easy"
+   },
+   {
+    "q": "Add the vectors $\\langle 7, 2 \\rangle$ and $\\langle 3, -1 \\rangle$. Enter the SUM of the components (e.g. \"a-b\").",
+    "a": "10",
+    "d": "easy"
+   },
+   {
+    "q": "Compute the dot product $\\langle 6, 6 \\rangle \\cdot \\langle 6, -6 \\rangle$.",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Convert the point $(1, 4)$ to polar: compute $r = \\sqrt{x^2+y^2}$ (integer or decimal).",
+    "a": "4.123",
+    "d": "easy"
+   },
+   {
+    "q": "The polar point $(r, \\theta) = (2, \\frac{\\pi}{2})$ has Cartesian form $(x, y)$. What is $y$?",
+    "a": "2",
+    "d": "easy"
+   },
+   {
+    "q": "Compute the dot product $\\langle 3, 6 \\rangle \\cdot \\langle 6, 4 \\rangle$.",
+    "a": "42",
+    "d": "easy"
+   },
+   {
+    "q": "The direction angle of $\\langle 3, 1 \\rangle$ is $\\tan^{-1}(b/a)$. Compute it in degrees, to 1 decimal place.",
+    "a": "18.4",
+    "d": "moderate"
+   },
+   {
+    "q": "Scale the vector $\\langle 5, 1 \\rangle$ by $5$. What is the new $x$-component (times 1) plus the new $y$-component (times 1) — i.e. entry sum $k\\cdot a + k \\cdot b$?",
+    "a": "30",
+    "d": "moderate"
+   },
+   {
+    "q": "The point $(0, 3)$ in polar is $(r, \\theta)$ with $\\theta = ?$ Answer like \"pi/3\".",
+    "a": "pi/2",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert polar $(r, \\theta) = (6, pi/4)$ to Cartesian: what is $x = r\\cos\\theta$? (decimal 3 places or exact fraction \"sqrt(3)/2\" styles — for grading enter a decimal).",
+    "a": "4.243",
+    "d": "moderate"
+   },
+   {
+    "q": "Vectors $\\mathbf u = \\langle 9, 5 \\rangle$ and $\\mathbf v = \\langle 4, 3 \\rangle$ — are they perpendicular? Compute $\\mathbf u \\cdot \\mathbf v$: if it is 0 they are. Enter the dot product (number).",
+    "a": "51",
+    "d": "moderate"
+   },
+   {
+    "q": "Compute $|\\langle 6, 6 \\rangle|^2$ (the squared magnitude — integer).",
+    "a": "72",
+    "d": "moderate"
+   },
+   {
+    "q": "The angle between $\\langle 4, 2 \\rangle$ and $\\langle 5, 5 \\rangle$ satisfies $\\cos\\theta = \\frac{u\\cdot v}{|u||v|}$. Compute $\\cos\\theta$ to 3 decimals.",
+    "a": "0.949",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert polar $(4, pi/3)$ to Cartesian $y$-coordinate: $y = r\\sin\\theta$ (decimal 3 places).",
+    "a": "3.464",
+    "d": "hard"
+   },
+   {
+    "q": "Polar conversion: the point $(4, 9)$ has $r = \\sqrt{97}$. Simplify $r$ — integer, or \"sqrt(N)\" with the smallest $N$.",
+    "a": "sqrt(1681)",
+    "d": "hard"
+   },
+   {
+    "q": "Vector $\\mathbf v = \\langle 4, 2 \\rangle$ scaled by $2$: the magnitude scales by the same factor. New magnitude (integer or decimal)?",
+    "a": "8.944",
+    "d": "hard"
+   },
+   {
+    "q": "Convert to polar: the point $(7, 6)$ has $\\theta = \\tan^{-1}(b/a)$. What is $\\theta$ IN RADIANS to 3 decimals?",
+    "a": "0.709",
+    "d": "hard"
+   },
+   {
+    "q": "Vector subtraction: $\\langle 6, 4 \\rangle - \\langle 5, 3 \\rangle$. What is the $x$-component of the result?",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "A vector dotted with itself equals its magnitude squared. Compute $\\langle 5, 6 \\rangle \\cdot \\langle 5, 6 \\rangle$.",
+    "a": "61",
+    "d": "hard"
+   },
+   {
+    "q": "Polar-to-Cartesian: for $(r,\\theta) = (5, pi/4)$, compute $x + y = r\\cos\\theta + r\\sin\\theta$ (3 decimals).",
+    "a": "7.071",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version D-04",
+  "title": "Vectors & Polar Coordinates",
+  "questions": [
+   {
+    "q": "Magnitude of the vector $\\langle 7, 2 \\rangle$ (decimal if not integer).",
+    "a": "7.28",
+    "d": "easy"
+   },
+   {
+    "q": "Add the vectors $\\langle 5, 5 \\rangle$ and $\\langle 3, -1 \\rangle$. Enter the SUM of the components (e.g. \"a-b\").",
+    "a": "8",
+    "d": "easy"
+   },
+   {
+    "q": "Compute the dot product $\\langle 6, 5 \\rangle \\cdot \\langle 6, -5 \\rangle$.",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Convert the point $(6, 6)$ to polar: compute $r = \\sqrt{x^2+y^2}$ (integer or decimal).",
+    "a": "8.485",
+    "d": "easy"
+   },
+   {
+    "q": "The polar point $(r, \\theta) = (3, \\frac{\\pi}{2})$ has Cartesian form $(x, y)$. What is $y$?",
+    "a": "3",
+    "d": "easy"
+   },
+   {
+    "q": "Compute the dot product $\\langle 4, 7 \\rangle \\cdot \\langle 2, 8 \\rangle$.",
+    "a": "64",
+    "d": "easy"
+   },
+   {
+    "q": "The direction angle of $\\langle 5, 6 \\rangle$ is $\\tan^{-1}(b/a)$. Compute it in degrees, to 1 decimal place.",
+    "a": "50.2",
+    "d": "moderate"
+   },
+   {
+    "q": "Scale the vector $\\langle 2, 3 \\rangle$ by $4$. What is the new $x$-component (times 1) plus the new $y$-component (times 1) — i.e. entry sum $k\\cdot a + k \\cdot b$?",
+    "a": "20",
+    "d": "moderate"
+   },
+   {
+    "q": "The point $(0, 2)$ in polar is $(r, \\theta)$ with $\\theta = ?$ Answer like \"pi/3\".",
+    "a": "pi/2",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert polar $(r, \\theta) = (2, pi/4)$ to Cartesian: what is $x = r\\cos\\theta$? (decimal 3 places or exact fraction \"sqrt(3)/2\" styles — for grading enter a decimal).",
+    "a": "1.414",
+    "d": "moderate"
+   },
+   {
+    "q": "Vectors $\\mathbf u = \\langle 6, 7 \\rangle$ and $\\mathbf v = \\langle 7, 7 \\rangle$ — are they perpendicular? Compute $\\mathbf u \\cdot \\mathbf v$: if it is 0 they are. Enter the dot product (number).",
+    "a": "91",
+    "d": "moderate"
+   },
+   {
+    "q": "Compute $|\\langle 7, 6 \\rangle|^2$ (the squared magnitude — integer).",
+    "a": "85",
+    "d": "moderate"
+   },
+   {
+    "q": "The angle between $\\langle 6, 4 \\rangle$ and $\\langle 5, 5 \\rangle$ satisfies $\\cos\\theta = \\frac{u\\cdot v}{|u||v|}$. Compute $\\cos\\theta$ to 3 decimals.",
+    "a": "0.981",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert polar $(4, pi/6)$ to Cartesian $y$-coordinate: $y = r\\sin\\theta$ (decimal 3 places).",
+    "a": "2",
+    "d": "hard"
+   },
+   {
+    "q": "Polar conversion: the point $(6, 9)$ has $r = \\sqrt{117}$. Simplify $r$ — integer, or \"sqrt(N)\" with the smallest $N$.",
+    "a": "sqrt(3681)",
+    "d": "hard"
+   },
+   {
+    "q": "Vector $\\mathbf v = \\langle 2, 3 \\rangle$ scaled by $3$: the magnitude scales by the same factor. New magnitude (integer or decimal)?",
+    "a": "10.817",
+    "d": "hard"
+   },
+   {
+    "q": "Convert to polar: the point $(2, 4)$ has $\\theta = \\tan^{-1}(b/a)$. What is $\\theta$ IN RADIANS to 3 decimals?",
+    "a": "1.107",
+    "d": "hard"
+   },
+   {
+    "q": "Vector subtraction: $\\langle 4, 6 \\rangle - \\langle 4, 3 \\rangle$. What is the $x$-component of the result?",
+    "a": "0",
+    "d": "hard"
+   },
+   {
+    "q": "A vector dotted with itself equals its magnitude squared. Compute $\\langle 6, 3 \\rangle \\cdot \\langle 6, 3 \\rangle$.",
+    "a": "45",
+    "d": "hard"
+   },
+   {
+    "q": "Polar-to-Cartesian: for $(r,\\theta) = (2, pi/3)$, compute $x + y = r\\cos\\theta + r\\sin\\theta$ (3 decimals).",
+    "a": "2.732",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version E-05",
+  "title": "Vectors & Polar Coordinates",
+  "questions": [
+   {
+    "q": "Magnitude of the vector $\\langle 5, 5 \\rangle$ (decimal if not integer).",
+    "a": "7.071",
+    "d": "easy"
+   },
+   {
+    "q": "Add the vectors $\\langle 3, 6 \\rangle$ and $\\langle 3, -1 \\rangle$. Enter the SUM of the components (e.g. \"a-b\").",
+    "a": "6",
+    "d": "easy"
+   },
+   {
+    "q": "Compute the dot product $\\langle 5, 5 \\rangle \\cdot \\langle 5, -5 \\rangle$.",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Convert the point $(5, 4)$ to polar: compute $r = \\sqrt{x^2+y^2}$ (integer or decimal).",
+    "a": "6.403",
+    "d": "easy"
+   },
+   {
+    "q": "The polar point $(r, \\theta) = (2, \\frac{\\pi}{2})$ has Cartesian form $(x, y)$. What is $y$?",
+    "a": "2",
+    "d": "easy"
+   },
+   {
+    "q": "Compute the dot product $\\langle 2, 6 \\rangle \\cdot \\langle 6, 9 \\rangle$.",
+    "a": "66",
+    "d": "easy"
+   },
+   {
+    "q": "The direction angle of $\\langle 8, 2 \\rangle$ is $\\tan^{-1}(b/a)$. Compute it in degrees, to 1 decimal place.",
+    "a": "14",
+    "d": "moderate"
+   },
+   {
+    "q": "Scale the vector $\\langle 1, 3 \\rangle$ by $3$. What is the new $x$-component (times 1) plus the new $y$-component (times 1) — i.e. entry sum $k\\cdot a + k \\cdot b$?",
+    "a": "12",
+    "d": "moderate"
+   },
+   {
+    "q": "The point $(0, 1)$ in polar is $(r, \\theta)$ with $\\theta = ?$ Answer like \"pi/3\".",
+    "a": "pi/2",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert polar $(r, \\theta) = (2, pi/6)$ to Cartesian: what is $x = r\\cos\\theta$? (decimal 3 places or exact fraction \"sqrt(3)/2\" styles — for grading enter a decimal).",
+    "a": "1.732",
+    "d": "moderate"
+   },
+   {
+    "q": "Vectors $\\mathbf u = \\langle 8, 3 \\rangle$ and $\\mathbf v = \\langle 6, 7 \\rangle$ — are they perpendicular? Compute $\\mathbf u \\cdot \\mathbf v$: if it is 0 they are. Enter the dot product (number).",
+    "a": "69",
+    "d": "moderate"
+   },
+   {
+    "q": "Compute $|\\langle 5, 8 \\rangle|^2$ (the squared magnitude — integer).",
+    "a": "89",
+    "d": "moderate"
+   },
+   {
+    "q": "The angle between $\\langle 6, 2 \\rangle$ and $\\langle 5, 5 \\rangle$ satisfies $\\cos\\theta = \\frac{u\\cdot v}{|u||v|}$. Compute $\\cos\\theta$ to 3 decimals.",
+    "a": "0.894",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert polar $(2, pi/3)$ to Cartesian $y$-coordinate: $y = r\\sin\\theta$ (decimal 3 places).",
+    "a": "1.732",
+    "d": "hard"
+   },
+   {
+    "q": "Polar conversion: the point $(7, 4)$ has $r = \\sqrt{65}$. Simplify $r$ — integer, or \"sqrt(N)\" with the smallest $N$.",
+    "a": "sqrt(4916)",
+    "d": "hard"
+   },
+   {
+    "q": "Vector $\\mathbf v = \\langle 2, 6 \\rangle$ scaled by $3$: the magnitude scales by the same factor. New magnitude (integer or decimal)?",
+    "a": "18.974",
+    "d": "hard"
+   },
+   {
+    "q": "Convert to polar: the point $(3, 8)$ has $\\theta = \\tan^{-1}(b/a)$. What is $\\theta$ IN RADIANS to 3 decimals?",
+    "a": "1.212",
+    "d": "hard"
+   },
+   {
+    "q": "Vector subtraction: $\\langle 2, 5 \\rangle - \\langle 6, 6 \\rangle$. What is the $x$-component of the result?",
+    "a": "-4",
+    "d": "hard"
+   },
+   {
+    "q": "A vector dotted with itself equals its magnitude squared. Compute $\\langle 6, 5 \\rangle \\cdot \\langle 6, 5 \\rangle$.",
+    "a": "61",
+    "d": "hard"
+   },
+   {
+    "q": "Polar-to-Cartesian: for $(r,\\theta) = (5, pi/3)$, compute $x + y = r\\cos\\theta + r\\sin\\theta$ (3 decimals).",
+    "a": "6.83",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version F-06",
+  "title": "Vectors & Polar Coordinates",
+  "questions": [
+   {
+    "q": "Magnitude of the vector $\\langle 5, 2 \\rangle$ (decimal if not integer).",
+    "a": "5.385",
+    "d": "easy"
+   },
+   {
+    "q": "Add the vectors $\\langle 8, 8 \\rangle$ and $\\langle 3, -1 \\rangle$. Enter the SUM of the components (e.g. \"a-b\").",
+    "a": "11",
+    "d": "easy"
+   },
+   {
+    "q": "Compute the dot product $\\langle 2, 3 \\rangle \\cdot \\langle 2, -3 \\rangle$.",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Convert the point $(3, 6)$ to polar: compute $r = \\sqrt{x^2+y^2}$ (integer or decimal).",
+    "a": "6.708",
+    "d": "easy"
+   },
+   {
+    "q": "The polar point $(r, \\theta) = (1, \\frac{\\pi}{2})$ has Cartesian form $(x, y)$. What is $y$?",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "Compute the dot product $\\langle 6, 5 \\rangle \\cdot \\langle 4, 3 \\rangle$.",
+    "a": "39",
+    "d": "easy"
+   },
+   {
+    "q": "The direction angle of $\\langle 5, 8 \\rangle$ is $\\tan^{-1}(b/a)$. Compute it in degrees, to 1 decimal place.",
+    "a": "58",
+    "d": "moderate"
+   },
+   {
+    "q": "Scale the vector $\\langle 6, 1 \\rangle$ by $4$. What is the new $x$-component (times 1) plus the new $y$-component (times 1) — i.e. entry sum $k\\cdot a + k \\cdot b$?",
+    "a": "28",
+    "d": "moderate"
+   },
+   {
+    "q": "The point $(0, 1)$ in polar is $(r, \\theta)$ with $\\theta = ?$ Answer like \"pi/3\".",
+    "a": "pi/2",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert polar $(r, \\theta) = (6, pi/3)$ to Cartesian: what is $x = r\\cos\\theta$? (decimal 3 places or exact fraction \"sqrt(3)/2\" styles — for grading enter a decimal).",
+    "a": "3",
+    "d": "moderate"
+   },
+   {
+    "q": "Vectors $\\mathbf u = \\langle 9, 2 \\rangle$ and $\\mathbf v = \\langle 4, 6 \\rangle$ — are they perpendicular? Compute $\\mathbf u \\cdot \\mathbf v$: if it is 0 they are. Enter the dot product (number).",
+    "a": "48",
+    "d": "moderate"
+   },
+   {
+    "q": "Compute $|\\langle 5, 3 \\rangle|^2$ (the squared magnitude — integer).",
+    "a": "34",
+    "d": "moderate"
+   },
+   {
+    "q": "The angle between $\\langle 3, 5 \\rangle$ and $\\langle 2, 4 \\rangle$ satisfies $\\cos\\theta = \\frac{u\\cdot v}{|u||v|}$. Compute $\\cos\\theta$ to 3 decimals.",
+    "a": "0.997",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert polar $(4, pi/3)$ to Cartesian $y$-coordinate: $y = r\\sin\\theta$ (decimal 3 places).",
+    "a": "3.464",
+    "d": "hard"
+   },
+   {
+    "q": "Polar conversion: the point $(9, 7)$ has $r = \\sqrt{130}$. Simplify $r$ — integer, or \"sqrt(N)\" with the smallest $N$.",
+    "a": "sqrt(8149)",
+    "d": "hard"
+   },
+   {
+    "q": "Vector $\\mathbf v = \\langle 5, 5 \\rangle$ scaled by $4$: the magnitude scales by the same factor. New magnitude (integer or decimal)?",
+    "a": "28.284",
+    "d": "hard"
+   },
+   {
+    "q": "Convert to polar: the point $(2, 2)$ has $\\theta = \\tan^{-1}(b/a)$. What is $\\theta$ IN RADIANS to 3 decimals?",
+    "a": "0.785",
+    "d": "hard"
+   },
+   {
+    "q": "Vector subtraction: $\\langle 4, 3 \\rangle - \\langle 2, 5 \\rangle$. What is the $x$-component of the result?",
+    "a": "2",
+    "d": "hard"
+   },
+   {
+    "q": "A vector dotted with itself equals its magnitude squared. Compute $\\langle 6, 2 \\rangle \\cdot \\langle 6, 2 \\rangle$.",
+    "a": "40",
+    "d": "hard"
+   },
+   {
+    "q": "Polar-to-Cartesian: for $(r,\\theta) = (2, pi/4)$, compute $x + y = r\\cos\\theta + r\\sin\\theta$ (3 decimals).",
+    "a": "2.828",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version G-07",
+  "title": "Vectors & Polar Coordinates",
+  "questions": [
+   {
+    "q": "Magnitude of the vector $\\langle 6, 7 \\rangle$ (decimal if not integer).",
+    "a": "9.22",
+    "d": "easy"
+   },
+   {
+    "q": "Add the vectors $\\langle 2, 5 \\rangle$ and $\\langle 3, -1 \\rangle$. Enter the SUM of the components (e.g. \"a-b\").",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "Compute the dot product $\\langle 2, 4 \\rangle \\cdot \\langle 2, -4 \\rangle$.",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Convert the point $(3, 1)$ to polar: compute $r = \\sqrt{x^2+y^2}$ (integer or decimal).",
+    "a": "3.162",
+    "d": "easy"
+   },
+   {
+    "q": "The polar point $(r, \\theta) = (2, \\frac{\\pi}{2})$ has Cartesian form $(x, y)$. What is $y$?",
+    "a": "2",
+    "d": "easy"
+   },
+   {
+    "q": "Compute the dot product $\\langle 6, 6 \\rangle \\cdot \\langle 3, 3 \\rangle$.",
+    "a": "36",
+    "d": "easy"
+   },
+   {
+    "q": "The direction angle of $\\langle 4, 3 \\rangle$ is $\\tan^{-1}(b/a)$. Compute it in degrees, to 1 decimal place.",
+    "a": "36.9",
+    "d": "moderate"
+   },
+   {
+    "q": "Scale the vector $\\langle 2, 5 \\rangle$ by $2$. What is the new $x$-component (times 1) plus the new $y$-component (times 1) — i.e. entry sum $k\\cdot a + k \\cdot b$?",
+    "a": "14",
+    "d": "moderate"
+   },
+   {
+    "q": "The point $(0, 1)$ in polar is $(r, \\theta)$ with $\\theta = ?$ Answer like \"pi/3\".",
+    "a": "pi/2",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert polar $(r, \\theta) = (6, pi/6)$ to Cartesian: what is $x = r\\cos\\theta$? (decimal 3 places or exact fraction \"sqrt(3)/2\" styles — for grading enter a decimal).",
+    "a": "5.196",
+    "d": "moderate"
+   },
+   {
+    "q": "Vectors $\\mathbf u = \\langle 5, 4 \\rangle$ and $\\mathbf v = \\langle 6, 4 \\rangle$ — are they perpendicular? Compute $\\mathbf u \\cdot \\mathbf v$: if it is 0 they are. Enter the dot product (number).",
+    "a": "46",
+    "d": "moderate"
+   },
+   {
+    "q": "Compute $|\\langle 7, 7 \\rangle|^2$ (the squared magnitude — integer).",
+    "a": "98",
+    "d": "moderate"
+   },
+   {
+    "q": "The angle between $\\langle 3, 2 \\rangle$ and $\\langle 2, 4 \\rangle$ satisfies $\\cos\\theta = \\frac{u\\cdot v}{|u||v|}$. Compute $\\cos\\theta$ to 3 decimals.",
+    "a": "0.868",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert polar $(4, pi/3)$ to Cartesian $y$-coordinate: $y = r\\sin\\theta$ (decimal 3 places).",
+    "a": "3.464",
+    "d": "hard"
+   },
+   {
+    "q": "Polar conversion: the point $(4, 8)$ has $r = \\sqrt{80}$. Simplify $r$ — integer, or \"sqrt(N)\" with the smallest $N$.",
+    "a": "sqrt(1664)",
+    "d": "hard"
+   },
+   {
+    "q": "Vector $\\mathbf v = \\langle 6, 5 \\rangle$ scaled by $3$: the magnitude scales by the same factor. New magnitude (integer or decimal)?",
+    "a": "23.431",
+    "d": "hard"
+   },
+   {
+    "q": "Convert to polar: the point $(3, 3)$ has $\\theta = \\tan^{-1}(b/a)$. What is $\\theta$ IN RADIANS to 3 decimals?",
+    "a": "0.785",
+    "d": "hard"
+   },
+   {
+    "q": "Vector subtraction: $\\langle 6, 5 \\rangle - \\langle 2, 2 \\rangle$. What is the $x$-component of the result?",
+    "a": "4",
+    "d": "hard"
+   },
+   {
+    "q": "A vector dotted with itself equals its magnitude squared. Compute $\\langle 4, 2 \\rangle \\cdot \\langle 4, 2 \\rangle$.",
+    "a": "20",
+    "d": "hard"
+   },
+   {
+    "q": "Polar-to-Cartesian: for $(r,\\theta) = (6, pi/4)$, compute $x + y = r\\cos\\theta + r\\sin\\theta$ (3 decimals).",
+    "a": "8.485",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version H-08",
+  "title": "Vectors & Polar Coordinates",
+  "questions": [
+   {
+    "q": "Magnitude of the vector $\\langle 4, 9 \\rangle$ (decimal if not integer).",
+    "a": "9.849",
+    "d": "easy"
+   },
+   {
+    "q": "Add the vectors $\\langle 4, 6 \\rangle$ and $\\langle 3, -1 \\rangle$. Enter the SUM of the components (e.g. \"a-b\").",
+    "a": "7",
+    "d": "easy"
+   },
+   {
+    "q": "Compute the dot product $\\langle 6, 2 \\rangle \\cdot \\langle 6, -2 \\rangle$.",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Convert the point $(1, 1)$ to polar: compute $r = \\sqrt{x^2+y^2}$ (integer or decimal).",
+    "a": "1.414",
+    "d": "easy"
+   },
+   {
+    "q": "The polar point $(r, \\theta) = (1, \\frac{\\pi}{2})$ has Cartesian form $(x, y)$. What is $y$?",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "Compute the dot product $\\langle 8, 2 \\rangle \\cdot \\langle 6, 9 \\rangle$.",
+    "a": "66",
+    "d": "easy"
+   },
+   {
+    "q": "The direction angle of $\\langle 7, 5 \\rangle$ is $\\tan^{-1}(b/a)$. Compute it in degrees, to 1 decimal place.",
+    "a": "35.5",
+    "d": "moderate"
+   },
+   {
+    "q": "Scale the vector $\\langle 5, 5 \\rangle$ by $5$. What is the new $x$-component (times 1) plus the new $y$-component (times 1) — i.e. entry sum $k\\cdot a + k \\cdot b$?",
+    "a": "50",
+    "d": "moderate"
+   },
+   {
+    "q": "The point $(0, 2)$ in polar is $(r, \\theta)$ with $\\theta = ?$ Answer like \"pi/3\".",
+    "a": "pi/2",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert polar $(r, \\theta) = (4, pi/6)$ to Cartesian: what is $x = r\\cos\\theta$? (decimal 3 places or exact fraction \"sqrt(3)/2\" styles — for grading enter a decimal).",
+    "a": "3.464",
+    "d": "moderate"
+   },
+   {
+    "q": "Vectors $\\mathbf u = \\langle 6, 8 \\rangle$ and $\\mathbf v = \\langle 7, 8 \\rangle$ — are they perpendicular? Compute $\\mathbf u \\cdot \\mathbf v$: if it is 0 they are. Enter the dot product (number).",
+    "a": "106",
+    "d": "moderate"
+   },
+   {
+    "q": "Compute $|\\langle 8, 3 \\rangle|^2$ (the squared magnitude — integer).",
+    "a": "73",
+    "d": "moderate"
+   },
+   {
+    "q": "The angle between $\\langle 5, 5 \\rangle$ and $\\langle 2, 2 \\rangle$ satisfies $\\cos\\theta = \\frac{u\\cdot v}{|u||v|}$. Compute $\\cos\\theta$ to 3 decimals.",
+    "a": "1",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert polar $(2, pi/3)$ to Cartesian $y$-coordinate: $y = r\\sin\\theta$ (decimal 3 places).",
+    "a": "1.732",
+    "d": "hard"
+   },
+   {
+    "q": "Polar conversion: the point $(6, 8)$ has $r = \\sqrt{100}$. Simplify $r$ — integer, or \"sqrt(N)\" with the smallest $N$.",
+    "a": "10",
+    "d": "hard"
+   },
+   {
+    "q": "Vector $\\mathbf v = \\langle 6, 6 \\rangle$ scaled by $3$: the magnitude scales by the same factor. New magnitude (integer or decimal)?",
+    "a": "25.456",
+    "d": "hard"
+   },
+   {
+    "q": "Convert to polar: the point $(3, 6)$ has $\\theta = \\tan^{-1}(b/a)$. What is $\\theta$ IN RADIANS to 3 decimals?",
+    "a": "1.107",
+    "d": "hard"
+   },
+   {
+    "q": "Vector subtraction: $\\langle 5, 2 \\rangle - \\langle 4, 3 \\rangle$. What is the $x$-component of the result?",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "A vector dotted with itself equals its magnitude squared. Compute $\\langle 2, 2 \\rangle \\cdot \\langle 2, 2 \\rangle$.",
+    "a": "8",
+    "d": "hard"
+   },
+   {
+    "q": "Polar-to-Cartesian: for $(r,\\theta) = (3, pi/3)$, compute $x + y = r\\cos\\theta + r\\sin\\theta$ (3 decimals).",
+    "a": "4.098",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version I-09",
+  "title": "Vectors & Polar Coordinates",
+  "questions": [
+   {
+    "q": "Magnitude of the vector $\\langle 8, 2 \\rangle$ (decimal if not integer).",
+    "a": "8.246",
+    "d": "easy"
+   },
+   {
+    "q": "Add the vectors $\\langle 8, 7 \\rangle$ and $\\langle 3, -1 \\rangle$. Enter the SUM of the components (e.g. \"a-b\").",
+    "a": "11",
+    "d": "easy"
+   },
+   {
+    "q": "Compute the dot product $\\langle 7, 4 \\rangle \\cdot \\langle 7, -4 \\rangle$.",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Convert the point $(5, 3)$ to polar: compute $r = \\sqrt{x^2+y^2}$ (integer or decimal).",
+    "a": "5.831",
+    "d": "easy"
+   },
+   {
+    "q": "The polar point $(r, \\theta) = (4, \\frac{\\pi}{2})$ has Cartesian form $(x, y)$. What is $y$?",
+    "a": "4",
+    "d": "easy"
+   },
+   {
+    "q": "Compute the dot product $\\langle 4, 9 \\rangle \\cdot \\langle 9, 7 \\rangle$.",
+    "a": "99",
+    "d": "easy"
+   },
+   {
+    "q": "The direction angle of $\\langle 6, 6 \\rangle$ is $\\tan^{-1}(b/a)$. Compute it in degrees, to 1 decimal place.",
+    "a": "45",
+    "d": "moderate"
+   },
+   {
+    "q": "Scale the vector $\\langle 1, 6 \\rangle$ by $5$. What is the new $x$-component (times 1) plus the new $y$-component (times 1) — i.e. entry sum $k\\cdot a + k \\cdot b$?",
+    "a": "35",
+    "d": "moderate"
+   },
+   {
+    "q": "The point $(0, 2)$ in polar is $(r, \\theta)$ with $\\theta = ?$ Answer like \"pi/3\".",
+    "a": "pi/2",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert polar $(r, \\theta) = (2, pi/3)$ to Cartesian: what is $x = r\\cos\\theta$? (decimal 3 places or exact fraction \"sqrt(3)/2\" styles — for grading enter a decimal).",
+    "a": "1",
+    "d": "moderate"
+   },
+   {
+    "q": "Vectors $\\mathbf u = \\langle 2, 7 \\rangle$ and $\\mathbf v = \\langle 5, 5 \\rangle$ — are they perpendicular? Compute $\\mathbf u \\cdot \\mathbf v$: if it is 0 they are. Enter the dot product (number).",
+    "a": "45",
+    "d": "moderate"
+   },
+   {
+    "q": "Compute $|\\langle 3, 3 \\rangle|^2$ (the squared magnitude — integer).",
+    "a": "18",
+    "d": "moderate"
+   },
+   {
+    "q": "The angle between $\\langle 2, 3 \\rangle$ and $\\langle 3, 3 \\rangle$ satisfies $\\cos\\theta = \\frac{u\\cdot v}{|u||v|}$. Compute $\\cos\\theta$ to 3 decimals.",
+    "a": "0.981",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert polar $(2, pi/3)$ to Cartesian $y$-coordinate: $y = r\\sin\\theta$ (decimal 3 places).",
+    "a": "1.732",
+    "d": "hard"
+   },
+   {
+    "q": "Polar conversion: the point $(4, 7)$ has $r = \\sqrt{65}$. Simplify $r$ — integer, or \"sqrt(N)\" with the smallest $N$.",
+    "a": "sqrt(1649)",
+    "d": "hard"
+   },
+   {
+    "q": "Vector $\\mathbf v = \\langle 4, 5 \\rangle$ scaled by $3$: the magnitude scales by the same factor. New magnitude (integer or decimal)?",
+    "a": "19.209",
+    "d": "hard"
+   },
+   {
+    "q": "Convert to polar: the point $(4, 7)$ has $\\theta = \\tan^{-1}(b/a)$. What is $\\theta$ IN RADIANS to 3 decimals?",
+    "a": "1.052",
+    "d": "hard"
+   },
+   {
+    "q": "Vector subtraction: $\\langle 3, 3 \\rangle - \\langle 3, 6 \\rangle$. What is the $x$-component of the result?",
+    "a": "0",
+    "d": "hard"
+   },
+   {
+    "q": "A vector dotted with itself equals its magnitude squared. Compute $\\langle 4, 3 \\rangle \\cdot \\langle 4, 3 \\rangle$.",
+    "a": "25",
+    "d": "hard"
+   },
+   {
+    "q": "Polar-to-Cartesian: for $(r,\\theta) = (6, pi/3)$, compute $x + y = r\\cos\\theta + r\\sin\\theta$ (3 decimals).",
+    "a": "8.196",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version J-010",
+  "title": "Vectors & Polar Coordinates",
+  "questions": [
+   {
+    "q": "Magnitude of the vector $\\langle 5, 7 \\rangle$ (decimal if not integer).",
+    "a": "8.602",
+    "d": "easy"
+   },
+   {
+    "q": "Add the vectors $\\langle 1, 5 \\rangle$ and $\\langle 3, -1 \\rangle$. Enter the SUM of the components (e.g. \"a-b\").",
+    "a": "4",
+    "d": "easy"
+   },
+   {
+    "q": "Compute the dot product $\\langle 2, 2 \\rangle \\cdot \\langle 2, -2 \\rangle$.",
+    "a": "0",
+    "d": "easy"
+   },
+   {
+    "q": "Convert the point $(1, 3)$ to polar: compute $r = \\sqrt{x^2+y^2}$ (integer or decimal).",
+    "a": "3.162",
+    "d": "easy"
+   },
+   {
+    "q": "The polar point $(r, \\theta) = (2, \\frac{\\pi}{2})$ has Cartesian form $(x, y)$. What is $y$?",
+    "a": "2",
+    "d": "easy"
+   },
+   {
+    "q": "Compute the dot product $\\langle 5, 2 \\rangle \\cdot \\langle 4, 2 \\rangle$.",
+    "a": "24",
+    "d": "easy"
+   },
+   {
+    "q": "The direction angle of $\\langle 2, 2 \\rangle$ is $\\tan^{-1}(b/a)$. Compute it in degrees, to 1 decimal place.",
+    "a": "45",
+    "d": "moderate"
+   },
+   {
+    "q": "Scale the vector $\\langle 6, 5 \\rangle$ by $2$. What is the new $x$-component (times 1) plus the new $y$-component (times 1) — i.e. entry sum $k\\cdot a + k \\cdot b$?",
+    "a": "22",
+    "d": "moderate"
+   },
+   {
+    "q": "The point $(0, 2)$ in polar is $(r, \\theta)$ with $\\theta = ?$ Answer like \"pi/3\".",
+    "a": "pi/2",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert polar $(r, \\theta) = (6, pi/4)$ to Cartesian: what is $x = r\\cos\\theta$? (decimal 3 places or exact fraction \"sqrt(3)/2\" styles — for grading enter a decimal).",
+    "a": "4.243",
+    "d": "moderate"
+   },
+   {
+    "q": "Vectors $\\mathbf u = \\langle 2, 3 \\rangle$ and $\\mathbf v = \\langle 2, 2 \\rangle$ — are they perpendicular? Compute $\\mathbf u \\cdot \\mathbf v$: if it is 0 they are. Enter the dot product (number).",
+    "a": "10",
+    "d": "moderate"
+   },
+   {
+    "q": "Compute $|\\langle 6, 4 \\rangle|^2$ (the squared magnitude — integer).",
+    "a": "52",
+    "d": "moderate"
+   },
+   {
+    "q": "The angle between $\\langle 2, 2 \\rangle$ and $\\langle 2, 3 \\rangle$ satisfies $\\cos\\theta = \\frac{u\\cdot v}{|u||v|}$. Compute $\\cos\\theta$ to 3 decimals.",
+    "a": "0.981",
+    "d": "moderate"
+   },
+   {
+    "q": "Convert polar $(4, pi/6)$ to Cartesian $y$-coordinate: $y = r\\sin\\theta$ (decimal 3 places).",
+    "a": "2",
+    "d": "hard"
+   },
+   {
+    "q": "Polar conversion: the point $(3, 5)$ has $r = \\sqrt{34}$. Simplify $r$ — integer, or \"sqrt(N)\" with the smallest $N$.",
+    "a": "sqrt(925)",
+    "d": "hard"
+   },
+   {
+    "q": "Vector $\\mathbf v = \\langle 5, 4 \\rangle$ scaled by $4$: the magnitude scales by the same factor. New magnitude (integer or decimal)?",
+    "a": "25.612",
+    "d": "hard"
+   },
+   {
+    "q": "Convert to polar: the point $(4, 3)$ has $\\theta = \\tan^{-1}(b/a)$. What is $\\theta$ IN RADIANS to 3 decimals?",
+    "a": "0.644",
+    "d": "hard"
+   },
+   {
+    "q": "Vector subtraction: $\\langle 4, 6 \\rangle - \\langle 5, 5 \\rangle$. What is the $x$-component of the result?",
+    "a": "-1",
+    "d": "hard"
+   },
+   {
+    "q": "A vector dotted with itself equals its magnitude squared. Compute $\\langle 2, 4 \\rangle \\cdot \\langle 2, 4 \\rangle$.",
+    "a": "20",
+    "d": "hard"
+   },
+   {
+    "q": "Polar-to-Cartesian: for $(r,\\theta) = (4, pi/3)$, compute $x + y = r\\cos\\theta + r\\sin\\theta$ (3 decimals).",
+    "a": "5.464",
+    "d": "hard"
+   }
+  ]
+ }
+];
+  </script>
+</body>
+</html>

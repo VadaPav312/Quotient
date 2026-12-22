@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculus Unit 9 Practice Test | MathAssist</title>
+  <script src="../profile.js"></script>
+  <script src="../math-format.js" defer></script>
+  <script src="../test-shell.js" defer></script>
+  <link rel="stylesheet" href="../shared-test.css">
+  <style>#ma-version-hint{text-align:center;color:#94a3b8;font-size:.85rem;margin-bottom:.8rem}</style>
+</head>
+<body>
+  <header>
+    <a href="../index.html" class="logo"><span class="logo-text">MathAssist</span></a>
+    <nav><a href="../tests.html" class="ma-quit-test" id="ma-quit-test">Quit Test</a></nav>
+  </header>
+
+  <div class="container">
+    <div class="test-info">
+      <h1 id="unit-title">Polar & Parametric Curve Calculus</h1>
+      <p id="test-id" data-course="Calculus" data-unit="9">Calculus · Unit 9 · Version :</p>
+    </div>
+    <div id="quiz-container"></div>
+    <button id="submit-btn">Finish &amp; Grade</button>
+    <div id="animation-zone">
+      <div id="score-val" class="score-display"></div>
+      <div id="feedback-msg" class="feedback-text"></div>
+    </div>
+  </div>
+
+  <script>
+    const testBank = [
+ {
+  "id": "Test Version A-01",
+  "title": "Polar & Parametric Curve Calculus",
+  "questions": [
+   {
+    "q": "Parametric slope: $x = t$, $y = t^{2}$. Then $\\dfrac{dy}{dx} = {2}t^{1}$. At $t = 1$, the slope is what?",
+    "a": "2",
+    "d": "easy"
+   },
+   {
+    "q": "Polar area: the area inside $r = 1$ (unit circle) is $\\pi$. What is the area inside $r = 2$? (like \"4pi\" or \"3/4pi\")",
+    "a": "4pi",
+    "d": "easy"
+   },
+   {
+    "q": "Parametric: $x = 5t$, $y = t^2$. Slope $= \\dfrac{2t}{5}$. At $t = 2$, compute the slope (decimal).",
+    "a": "0.8",
+    "d": "easy"
+   },
+   {
+    "q": "The polar circle $r = 2$ becomes $x^2 + y^2 = ?$ in Cartesian (enter the number).",
+    "a": "4",
+    "d": "easy"
+   },
+   {
+    "q": "Second derivative (parametric): $x = t^2$, $y = t^3$ gives $\\dfrac{dy}{dx} = \\dfrac{3t}{2}$ and $\\dfrac{d^2y}{dx^2} = \\dfrac{3}{4t}$. At $t = 2$, compute it (decimal).",
+    "a": "0.375",
+    "d": "moderate"
+   },
+   {
+    "q": "Polar area: for $r = \\theta$ on $[0, \\pi]$, $A = \\dfrac{1}{2}\\int_0^{\\pi} \\theta^2 d\\theta = \\dfrac{\\pi^3}{6}$. Enter as a decimal (3 places; $\\pi^3 \\approx 31.006$).",
+    "a": "5.168",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric speed: $x' = 2$, $y' = 2t$; at $t = 1$, speed $= \\sqrt{4 + 4}$ (3 decimals or \"sqrt(N)\").",
+    "a": "sqrt(8)",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric derivative: $x = e^t$, $y = e^{4t}$ gives $\\dfrac{dy}{dx} = 4e^{3t}$. At $t = 0$, the slope is what?",
+    "a": "4",
+    "d": "moderate"
+   },
+   {
+    "q": "The polar curve $r = 2\\cos\\theta$ traces a circle of radius $\\frac{2}{2}$. Its area is $\\dfrac{\\pi4}{4}$. Coefficient of $\\pi$ (decimal).",
+    "a": "1",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric velocity: $x' = 2$, $y' = -3$ (constants). Speed $= \\sqrt{13}$ — enter as \"sqrt(N)\" reduced, or the integer if perfect.",
+    "a": "sqrt(13)",
+    "d": "moderate"
+   },
+   {
+    "q": "The slope of the polar circle $r = 1$ at $\\theta = \\frac{\\pi}{4}$ is $-\\cot\\theta$. Compute it (decimal or fraction).",
+    "a": "-1",
+    "d": "moderate"
+   },
+   {
+    "q": "Arc length (parametric line): $x = t$, $y = 2t$ for $0 \\le t \\le 1$. Enter the length (3 decimals).",
+    "a": "2.236",
+    "d": "hard"
+   },
+   {
+    "q": "The polar curve $r = 5\\sec\\theta$ is the vertical line $x = ?$ (integer)",
+    "a": "5",
+    "d": "hard"
+   },
+   {
+    "q": "Parametric line $x = 4t$, $y = t$ on $[0, 2]$: length $= 2\\sqrt{16 + 1}$. Enter as \"sqrt(N)\" reduced or integer (times the $2$ factor folded in: e.g. \"$2sqrt(5)$\" → use \"2sqrt(5)\" style or the decimal).",
+    "a": "2sqrt(17)",
+    "d": "hard"
+   },
+   {
+    "q": "The polar rose $r = \\sin(4\\theta)$ has how many petals? (even k → 2k petals)",
+    "a": "8",
+    "d": "hard"
+   },
+   {
+    "q": "Parametric acceleration: $x = t^2$, $y = t^3$. At $t = 3$, acceleration is the vector $(2, 6t) = (2, 18)$. Its magnitude (3 decimals).",
+    "a": "18.111",
+    "d": "hard"
+   },
+   {
+    "q": "The polar curves $r = 1$ and $r = 1 + \\cos\\theta$ intersect where $\\cos\\theta = 0$. One intersection is the Cartesian point $(0, 1)$. What is its $y$-coordinate?",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "The parametric curve $x = \\cos(2t)$, $y = \\sin(2t)$ traces a circle. How many full loops does it make on $t \\in [0, 2\\pi)$?",
+    "a": "2",
+    "d": "hard"
+   },
+   {
+    "q": "Polar annulus: area between $r = 4$ and $r = 3$ is $\\pi\\left((4)^2 - 9\\right) = \\pi\\cdot7$. Coefficient of $\\pi$ (integer)?",
+    "a": "7",
+    "d": "hard"
+   },
+   {
+    "q": "Integrating velocity: $v_x = 2t$, $v_y = 3t^2$, starting at the origin, gives position $x = t^2$, $y = t^3$. At $t = 2$, what is $y$?",
+    "a": "8",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version B-02",
+  "title": "Polar & Parametric Curve Calculus",
+  "questions": [
+   {
+    "q": "Parametric slope: $x = t$, $y = t^{3}$. Then $\\dfrac{dy}{dx} = {3}t^{2}$. At $t = 1$, the slope is what?",
+    "a": "3",
+    "d": "easy"
+   },
+   {
+    "q": "Polar area: the area inside $r = 1$ (unit circle) is $\\pi$. What is the area inside $r = 2$? (like \"4pi\" or \"3/4pi\")",
+    "a": "4pi",
+    "d": "easy"
+   },
+   {
+    "q": "Parametric: $x = 2t$, $y = t^2$. Slope $= \\dfrac{2t}{2}$. At $t = 1$, compute the slope (decimal).",
+    "a": "1",
+    "d": "easy"
+   },
+   {
+    "q": "The polar circle $r = 4$ becomes $x^2 + y^2 = ?$ in Cartesian (enter the number).",
+    "a": "16",
+    "d": "easy"
+   },
+   {
+    "q": "Second derivative (parametric): $x = t^2$, $y = t^3$ gives $\\dfrac{dy}{dx} = \\dfrac{3t}{2}$ and $\\dfrac{d^2y}{dx^2} = \\dfrac{3}{4t}$. At $t = 2$, compute it (decimal).",
+    "a": "0.375",
+    "d": "moderate"
+   },
+   {
+    "q": "Polar area: for $r = \\theta$ on $[0, \\pi]$, $A = \\dfrac{1}{2}\\int_0^{\\pi} \\theta^2 d\\theta = \\dfrac{\\pi^3}{6}$. Enter as a decimal (3 places; $\\pi^3 \\approx 31.006$).",
+    "a": "5.168",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric speed: $x' = 3$, $y' = 2t$; at $t = 1$, speed $= \\sqrt{9 + 4}$ (3 decimals or \"sqrt(N)\").",
+    "a": "sqrt(13)",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric derivative: $x = e^t$, $y = e^{2t}$ gives $\\dfrac{dy}{dx} = 2e^{1t}$. At $t = 0$, the slope is what?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "The polar curve $r = 1\\cos\\theta$ traces a circle of radius $\\frac{1}{2}$. Its area is $\\dfrac{\\pi1}{4}$. Coefficient of $\\pi$ (decimal).",
+    "a": "0.25",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric velocity: $x' = 3$, $y' = 1$ (constants). Speed $= \\sqrt{10}$ — enter as \"sqrt(N)\" reduced, or the integer if perfect.",
+    "a": "sqrt(10)",
+    "d": "moderate"
+   },
+   {
+    "q": "The slope of the polar circle $r = 1$ at $\\theta = \\frac{\\pi}{4}$ is $-\\cot\\theta$. Compute it (decimal or fraction).",
+    "a": "-1",
+    "d": "moderate"
+   },
+   {
+    "q": "Arc length (parametric line): $x = t$, $y = 5t$ for $0 \\le t \\le 2$. Enter the length (3 decimals).",
+    "a": "10.198",
+    "d": "hard"
+   },
+   {
+    "q": "The polar curve $r = 2\\sec\\theta$ is the vertical line $x = ?$ (integer)",
+    "a": "2",
+    "d": "hard"
+   },
+   {
+    "q": "Parametric line $x = 4t$, $y = t$ on $[0, 1]$: length $= 1\\sqrt{16 + 1}$. Enter as \"sqrt(N)\" reduced or integer (times the $1$ factor folded in: e.g. \"$2sqrt(5)$\" → use \"2sqrt(5)\" style or the decimal).",
+    "a": "sqrt(17)",
+    "d": "hard"
+   },
+   {
+    "q": "The polar rose $r = \\sin(2\\theta)$ has how many petals? (even k → 2k petals)",
+    "a": "4",
+    "d": "hard"
+   },
+   {
+    "q": "Parametric acceleration: $x = t^2$, $y = t^3$. At $t = 1$, acceleration is the vector $(2, 6t) = (2, 6)$. Its magnitude (3 decimals).",
+    "a": "6.325",
+    "d": "hard"
+   },
+   {
+    "q": "The polar curves $r = 1$ and $r = 1 + \\cos\\theta$ intersect where $\\cos\\theta = 0$. One intersection is the Cartesian point $(0, 1)$. What is its $y$-coordinate?",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "The parametric curve $x = \\cos(3t)$, $y = \\sin(3t)$ traces a circle. How many full loops does it make on $t \\in [0, 2\\pi)$?",
+    "a": "3",
+    "d": "hard"
+   },
+   {
+    "q": "Polar annulus: area between $r = 5$ and $r = 4$ is $\\pi\\left((5)^2 - 16\\right) = \\pi\\cdot9$. Coefficient of $\\pi$ (integer)?",
+    "a": "9",
+    "d": "hard"
+   },
+   {
+    "q": "Integrating velocity: $v_x = 2t$, $v_y = 3t^2$, starting at the origin, gives position $x = t^2$, $y = t^3$. At $t = 1$, what is $y$?",
+    "a": "1",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version C-03",
+  "title": "Polar & Parametric Curve Calculus",
+  "questions": [
+   {
+    "q": "Parametric slope: $x = t$, $y = t^{4}$. Then $\\dfrac{dy}{dx} = {4}t^{3}$. At $t = 1$, the slope is what?",
+    "a": "4",
+    "d": "easy"
+   },
+   {
+    "q": "Polar area: the area inside $r = 1$ (unit circle) is $\\pi$. What is the area inside $r = 2$? (like \"4pi\" or \"3/4pi\")",
+    "a": "4pi",
+    "d": "easy"
+   },
+   {
+    "q": "Parametric: $x = 2t$, $y = t^2$. Slope $= \\dfrac{2t}{2}$. At $t = 3$, compute the slope (decimal).",
+    "a": "3",
+    "d": "easy"
+   },
+   {
+    "q": "The polar circle $r = 3$ becomes $x^2 + y^2 = ?$ in Cartesian (enter the number).",
+    "a": "9",
+    "d": "easy"
+   },
+   {
+    "q": "Second derivative (parametric): $x = t^2$, $y = t^3$ gives $\\dfrac{dy}{dx} = \\dfrac{3t}{2}$ and $\\dfrac{d^2y}{dx^2} = \\dfrac{3}{4t}$. At $t = 2$, compute it (decimal).",
+    "a": "0.375",
+    "d": "moderate"
+   },
+   {
+    "q": "Polar area: for $r = \\theta$ on $[0, \\pi]$, $A = \\dfrac{1}{2}\\int_0^{\\pi} \\theta^2 d\\theta = \\dfrac{\\pi^3}{6}$. Enter as a decimal (3 places; $\\pi^3 \\approx 31.006$).",
+    "a": "5.168",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric speed: $x' = 1$, $y' = 2t$; at $t = 1$, speed $= \\sqrt{1 + 4}$ (3 decimals or \"sqrt(N)\").",
+    "a": "sqrt(5)",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric derivative: $x = e^t$, $y = e^{6t}$ gives $\\dfrac{dy}{dx} = 6e^{5t}$. At $t = 0$, the slope is what?",
+    "a": "6",
+    "d": "moderate"
+   },
+   {
+    "q": "The polar curve $r = 4\\cos\\theta$ traces a circle of radius $\\frac{4}{2}$. Its area is $\\dfrac{\\pi16}{4}$. Coefficient of $\\pi$ (decimal).",
+    "a": "4",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric velocity: $x' = 1$, $y' = 2$ (constants). Speed $= \\sqrt{5}$ — enter as \"sqrt(N)\" reduced, or the integer if perfect.",
+    "a": "sqrt(5)",
+    "d": "moderate"
+   },
+   {
+    "q": "The slope of the polar circle $r = 1$ at $\\theta = \\frac{\\pi}{4}$ is $-\\cot\\theta$. Compute it (decimal or fraction).",
+    "a": "-1",
+    "d": "moderate"
+   },
+   {
+    "q": "Arc length (parametric line): $x = t$, $y = 5t$ for $0 \\le t \\le 1$. Enter the length (3 decimals).",
+    "a": "5.099",
+    "d": "hard"
+   },
+   {
+    "q": "The polar curve $r = 3\\sec\\theta$ is the vertical line $x = ?$ (integer)",
+    "a": "3",
+    "d": "hard"
+   },
+   {
+    "q": "Parametric line $x = 2t$, $y = t$ on $[0, 1]$: length $= 1\\sqrt{4 + 1}$. Enter as \"sqrt(N)\" reduced or integer (times the $1$ factor folded in: e.g. \"$2sqrt(5)$\" → use \"2sqrt(5)\" style or the decimal).",
+    "a": "sqrt(5)",
+    "d": "hard"
+   },
+   {
+    "q": "The polar rose $r = \\sin(1\\theta)$ has how many petals? (odd k → k petals)",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "Parametric acceleration: $x = t^2$, $y = t^3$. At $t = 2$, acceleration is the vector $(2, 6t) = (2, 12)$. Its magnitude (3 decimals).",
+    "a": "12.166",
+    "d": "hard"
+   },
+   {
+    "q": "The polar curves $r = 1$ and $r = 1 + \\cos\\theta$ intersect where $\\cos\\theta = 0$. One intersection is the Cartesian point $(0, 1)$. What is its $y$-coordinate?",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "The parametric curve $x = \\cos(4t)$, $y = \\sin(4t)$ traces a circle. How many full loops does it make on $t \\in [0, 2\\pi)$?",
+    "a": "4",
+    "d": "hard"
+   },
+   {
+    "q": "Polar annulus: area between $r = 3$ and $r = 2$ is $\\pi\\left((3)^2 - 4\\right) = \\pi\\cdot5$. Coefficient of $\\pi$ (integer)?",
+    "a": "5",
+    "d": "hard"
+   },
+   {
+    "q": "Integrating velocity: $v_x = 2t$, $v_y = 3t^2$, starting at the origin, gives position $x = t^2$, $y = t^3$. At $t = 3$, what is $y$?",
+    "a": "27",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version D-04",
+  "title": "Polar & Parametric Curve Calculus",
+  "questions": [
+   {
+    "q": "Parametric slope: $x = t$, $y = t^{3}$. Then $\\dfrac{dy}{dx} = {3}t^{2}$. At $t = 1$, the slope is what?",
+    "a": "3",
+    "d": "easy"
+   },
+   {
+    "q": "Polar area: the area inside $r = 1$ (unit circle) is $\\pi$. What is the area inside $r = 2$? (like \"4pi\" or \"3/4pi\")",
+    "a": "4pi",
+    "d": "easy"
+   },
+   {
+    "q": "Parametric: $x = 3t$, $y = t^2$. Slope $= \\dfrac{2t}{3}$. At $t = 2$, compute the slope (decimal).",
+    "a": "1.333",
+    "d": "easy"
+   },
+   {
+    "q": "The polar circle $r = 5$ becomes $x^2 + y^2 = ?$ in Cartesian (enter the number).",
+    "a": "25",
+    "d": "easy"
+   },
+   {
+    "q": "Second derivative (parametric): $x = t^2$, $y = t^3$ gives $\\dfrac{dy}{dx} = \\dfrac{3t}{2}$ and $\\dfrac{d^2y}{dx^2} = \\dfrac{3}{4t}$. At $t = 2$, compute it (decimal).",
+    "a": "0.375",
+    "d": "moderate"
+   },
+   {
+    "q": "Polar area: for $r = \\theta$ on $[0, \\pi]$, $A = \\dfrac{1}{2}\\int_0^{\\pi} \\theta^2 d\\theta = \\dfrac{\\pi^3}{6}$. Enter as a decimal (3 places; $\\pi^3 \\approx 31.006$).",
+    "a": "5.168",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric speed: $x' = 4$, $y' = 2t$; at $t = 1$, speed $= \\sqrt{16 + 4}$ (3 decimals or \"sqrt(N)\").",
+    "a": "sqrt(20)",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric derivative: $x = e^t$, $y = e^{2t}$ gives $\\dfrac{dy}{dx} = 2e^{1t}$. At $t = 0$, the slope is what?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "The polar curve $r = 3\\cos\\theta$ traces a circle of radius $\\frac{3}{2}$. Its area is $\\dfrac{\\pi9}{4}$. Coefficient of $\\pi$ (decimal).",
+    "a": "2.25",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric velocity: $x' = 2$, $y' = 1$ (constants). Speed $= \\sqrt{5}$ — enter as \"sqrt(N)\" reduced, or the integer if perfect.",
+    "a": "sqrt(5)",
+    "d": "moderate"
+   },
+   {
+    "q": "The slope of the polar circle $r = 1$ at $\\theta = \\frac{\\pi}{4}$ is $-\\cot\\theta$. Compute it (decimal or fraction).",
+    "a": "-1",
+    "d": "moderate"
+   },
+   {
+    "q": "Arc length (parametric line): $x = t$, $y = 1t$ for $0 \\le t \\le 1$. Enter the length (3 decimals).",
+    "a": "1.414",
+    "d": "hard"
+   },
+   {
+    "q": "The polar curve $r = 1\\sec\\theta$ is the vertical line $x = ?$ (integer)",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "Parametric line $x = 4t$, $y = t$ on $[0, 3]$: length $= 3\\sqrt{16 + 1}$. Enter as \"sqrt(N)\" reduced or integer (times the $3$ factor folded in: e.g. \"$2sqrt(5)$\" → use \"2sqrt(5)\" style or the decimal).",
+    "a": "3sqrt(17)",
+    "d": "hard"
+   },
+   {
+    "q": "The polar rose $r = \\sin(3\\theta)$ has how many petals? (odd k → k petals)",
+    "a": "3",
+    "d": "hard"
+   },
+   {
+    "q": "Parametric acceleration: $x = t^2$, $y = t^3$. At $t = 2$, acceleration is the vector $(2, 6t) = (2, 12)$. Its magnitude (3 decimals).",
+    "a": "12.166",
+    "d": "hard"
+   },
+   {
+    "q": "The polar curves $r = 1$ and $r = 1 + \\cos\\theta$ intersect where $\\cos\\theta = 0$. One intersection is the Cartesian point $(0, 1)$. What is its $y$-coordinate?",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "The parametric curve $x = \\cos(4t)$, $y = \\sin(4t)$ traces a circle. How many full loops does it make on $t \\in [0, 2\\pi)$?",
+    "a": "4",
+    "d": "hard"
+   },
+   {
+    "q": "Polar annulus: area between $r = 2$ and $r = 1$ is $\\pi\\left((2)^2 - 1\\right) = \\pi\\cdot3$. Coefficient of $\\pi$ (integer)?",
+    "a": "3",
+    "d": "hard"
+   },
+   {
+    "q": "Integrating velocity: $v_x = 2t$, $v_y = 3t^2$, starting at the origin, gives position $x = t^2$, $y = t^3$. At $t = 3$, what is $y$?",
+    "a": "27",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version E-05",
+  "title": "Polar & Parametric Curve Calculus",
+  "questions": [
+   {
+    "q": "Parametric slope: $x = t$, $y = t^{2}$. Then $\\dfrac{dy}{dx} = {2}t^{1}$. At $t = 1$, the slope is what?",
+    "a": "2",
+    "d": "easy"
+   },
+   {
+    "q": "Polar area: the area inside $r = 1$ (unit circle) is $\\pi$. What is the area inside $r = 2$? (like \"4pi\" or \"3/4pi\")",
+    "a": "4pi",
+    "d": "easy"
+   },
+   {
+    "q": "Parametric: $x = 5t$, $y = t^2$. Slope $= \\dfrac{2t}{5}$. At $t = 1$, compute the slope (decimal).",
+    "a": "0.4",
+    "d": "easy"
+   },
+   {
+    "q": "The polar circle $r = 4$ becomes $x^2 + y^2 = ?$ in Cartesian (enter the number).",
+    "a": "16",
+    "d": "easy"
+   },
+   {
+    "q": "Second derivative (parametric): $x = t^2$, $y = t^3$ gives $\\dfrac{dy}{dx} = \\dfrac{3t}{2}$ and $\\dfrac{d^2y}{dx^2} = \\dfrac{3}{4t}$. At $t = 2$, compute it (decimal).",
+    "a": "0.375",
+    "d": "moderate"
+   },
+   {
+    "q": "Polar area: for $r = \\theta$ on $[0, \\pi]$, $A = \\dfrac{1}{2}\\int_0^{\\pi} \\theta^2 d\\theta = \\dfrac{\\pi^3}{6}$. Enter as a decimal (3 places; $\\pi^3 \\approx 31.006$).",
+    "a": "5.168",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric speed: $x' = 5$, $y' = 2t$; at $t = 1$, speed $= \\sqrt{25 + 4}$ (3 decimals or \"sqrt(N)\").",
+    "a": "sqrt(29)",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric derivative: $x = e^t$, $y = e^{6t}$ gives $\\dfrac{dy}{dx} = 6e^{5t}$. At $t = 0$, the slope is what?",
+    "a": "6",
+    "d": "moderate"
+   },
+   {
+    "q": "The polar curve $r = 2\\cos\\theta$ traces a circle of radius $\\frac{2}{2}$. Its area is $\\dfrac{\\pi4}{4}$. Coefficient of $\\pi$ (decimal).",
+    "a": "1",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric velocity: $x' = 2$, $y' = -2$ (constants). Speed $= \\sqrt{8}$ — enter as \"sqrt(N)\" reduced, or the integer if perfect.",
+    "a": "sqrt(8)",
+    "d": "moderate"
+   },
+   {
+    "q": "The slope of the polar circle $r = 1$ at $\\theta = \\frac{\\pi}{4}$ is $-\\cot\\theta$. Compute it (decimal or fraction).",
+    "a": "-1",
+    "d": "moderate"
+   },
+   {
+    "q": "Arc length (parametric line): $x = t$, $y = 1t$ for $0 \\le t \\le 2$. Enter the length (3 decimals).",
+    "a": "2.828",
+    "d": "hard"
+   },
+   {
+    "q": "The polar curve $r = 4\\sec\\theta$ is the vertical line $x = ?$ (integer)",
+    "a": "4",
+    "d": "hard"
+   },
+   {
+    "q": "Parametric line $x = 3t$, $y = t$ on $[0, 1]$: length $= 1\\sqrt{9 + 1}$. Enter as \"sqrt(N)\" reduced or integer (times the $1$ factor folded in: e.g. \"$2sqrt(5)$\" → use \"2sqrt(5)\" style or the decimal).",
+    "a": "sqrt(10)",
+    "d": "hard"
+   },
+   {
+    "q": "The polar rose $r = \\sin(2\\theta)$ has how many petals? (even k → 2k petals)",
+    "a": "4",
+    "d": "hard"
+   },
+   {
+    "q": "Parametric acceleration: $x = t^2$, $y = t^3$. At $t = 3$, acceleration is the vector $(2, 6t) = (2, 18)$. Its magnitude (3 decimals).",
+    "a": "18.111",
+    "d": "hard"
+   },
+   {
+    "q": "The polar curves $r = 1$ and $r = 1 + \\cos\\theta$ intersect where $\\cos\\theta = 0$. One intersection is the Cartesian point $(0, 1)$. What is its $y$-coordinate?",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "The parametric curve $x = \\cos(2t)$, $y = \\sin(2t)$ traces a circle. How many full loops does it make on $t \\in [0, 2\\pi)$?",
+    "a": "2",
+    "d": "hard"
+   },
+   {
+    "q": "Polar annulus: area between $r = 5$ and $r = 4$ is $\\pi\\left((5)^2 - 16\\right) = \\pi\\cdot9$. Coefficient of $\\pi$ (integer)?",
+    "a": "9",
+    "d": "hard"
+   },
+   {
+    "q": "Integrating velocity: $v_x = 2t$, $v_y = 3t^2$, starting at the origin, gives position $x = t^2$, $y = t^3$. At $t = 2$, what is $y$?",
+    "a": "8",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version F-06",
+  "title": "Polar & Parametric Curve Calculus",
+  "questions": [
+   {
+    "q": "Parametric slope: $x = t$, $y = t^{2}$. Then $\\dfrac{dy}{dx} = {2}t^{1}$. At $t = 1$, the slope is what?",
+    "a": "2",
+    "d": "easy"
+   },
+   {
+    "q": "Polar area: the area inside $r = 1$ (unit circle) is $\\pi$. What is the area inside $r = 2$? (like \"4pi\" or \"3/4pi\")",
+    "a": "4pi",
+    "d": "easy"
+   },
+   {
+    "q": "Parametric: $x = 4t$, $y = t^2$. Slope $= \\dfrac{2t}{4}$. At $t = 3$, compute the slope (decimal).",
+    "a": "1.5",
+    "d": "easy"
+   },
+   {
+    "q": "The polar circle $r = 5$ becomes $x^2 + y^2 = ?$ in Cartesian (enter the number).",
+    "a": "25",
+    "d": "easy"
+   },
+   {
+    "q": "Second derivative (parametric): $x = t^2$, $y = t^3$ gives $\\dfrac{dy}{dx} = \\dfrac{3t}{2}$ and $\\dfrac{d^2y}{dx^2} = \\dfrac{3}{4t}$. At $t = 2$, compute it (decimal).",
+    "a": "0.375",
+    "d": "moderate"
+   },
+   {
+    "q": "Polar area: for $r = \\theta$ on $[0, \\pi]$, $A = \\dfrac{1}{2}\\int_0^{\\pi} \\theta^2 d\\theta = \\dfrac{\\pi^3}{6}$. Enter as a decimal (3 places; $\\pi^3 \\approx 31.006$).",
+    "a": "5.168",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric speed: $x' = 4$, $y' = 2t$; at $t = 1$, speed $= \\sqrt{16 + 4}$ (3 decimals or \"sqrt(N)\").",
+    "a": "sqrt(20)",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric derivative: $x = e^t$, $y = e^{2t}$ gives $\\dfrac{dy}{dx} = 2e^{1t}$. At $t = 0$, the slope is what?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "The polar curve $r = 2\\cos\\theta$ traces a circle of radius $\\frac{2}{2}$. Its area is $\\dfrac{\\pi4}{4}$. Coefficient of $\\pi$ (decimal).",
+    "a": "1",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric velocity: $x' = 3$, $y' = 3$ (constants). Speed $= \\sqrt{18}$ — enter as \"sqrt(N)\" reduced, or the integer if perfect.",
+    "a": "sqrt(18)",
+    "d": "moderate"
+   },
+   {
+    "q": "The slope of the polar circle $r = 1$ at $\\theta = \\frac{\\pi}{4}$ is $-\\cot\\theta$. Compute it (decimal or fraction).",
+    "a": "-1",
+    "d": "moderate"
+   },
+   {
+    "q": "Arc length (parametric line): $x = t$, $y = 2t$ for $0 \\le t \\le 3$. Enter the length (3 decimals).",
+    "a": "6.708",
+    "d": "hard"
+   },
+   {
+    "q": "The polar curve $r = 1\\sec\\theta$ is the vertical line $x = ?$ (integer)",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "Parametric line $x = 1t$, $y = t$ on $[0, 1]$: length $= 1\\sqrt{1 + 1}$. Enter as \"sqrt(N)\" reduced or integer (times the $1$ factor folded in: e.g. \"$2sqrt(5)$\" → use \"2sqrt(5)\" style or the decimal).",
+    "a": "sqrt(2)",
+    "d": "hard"
+   },
+   {
+    "q": "The polar rose $r = \\sin(1\\theta)$ has how many petals? (odd k → k petals)",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "Parametric acceleration: $x = t^2$, $y = t^3$. At $t = 2$, acceleration is the vector $(2, 6t) = (2, 12)$. Its magnitude (3 decimals).",
+    "a": "12.166",
+    "d": "hard"
+   },
+   {
+    "q": "The polar curves $r = 1$ and $r = 1 + \\cos\\theta$ intersect where $\\cos\\theta = 0$. One intersection is the Cartesian point $(0, 1)$. What is its $y$-coordinate?",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "The parametric curve $x = \\cos(4t)$, $y = \\sin(4t)$ traces a circle. How many full loops does it make on $t \\in [0, 2\\pi)$?",
+    "a": "4",
+    "d": "hard"
+   },
+   {
+    "q": "Polar annulus: area between $r = 2$ and $r = 1$ is $\\pi\\left((2)^2 - 1\\right) = \\pi\\cdot3$. Coefficient of $\\pi$ (integer)?",
+    "a": "3",
+    "d": "hard"
+   },
+   {
+    "q": "Integrating velocity: $v_x = 2t$, $v_y = 3t^2$, starting at the origin, gives position $x = t^2$, $y = t^3$. At $t = 2$, what is $y$?",
+    "a": "8",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version G-07",
+  "title": "Polar & Parametric Curve Calculus",
+  "questions": [
+   {
+    "q": "Parametric slope: $x = t$, $y = t^{2}$. Then $\\dfrac{dy}{dx} = {2}t^{1}$. At $t = 1$, the slope is what?",
+    "a": "2",
+    "d": "easy"
+   },
+   {
+    "q": "Polar area: the area inside $r = 1$ (unit circle) is $\\pi$. What is the area inside $r = 2$? (like \"4pi\" or \"3/4pi\")",
+    "a": "4pi",
+    "d": "easy"
+   },
+   {
+    "q": "Parametric: $x = 2t$, $y = t^2$. Slope $= \\dfrac{2t}{2}$. At $t = 2$, compute the slope (decimal).",
+    "a": "2",
+    "d": "easy"
+   },
+   {
+    "q": "The polar circle $r = 3$ becomes $x^2 + y^2 = ?$ in Cartesian (enter the number).",
+    "a": "9",
+    "d": "easy"
+   },
+   {
+    "q": "Second derivative (parametric): $x = t^2$, $y = t^3$ gives $\\dfrac{dy}{dx} = \\dfrac{3t}{2}$ and $\\dfrac{d^2y}{dx^2} = \\dfrac{3}{4t}$. At $t = 2$, compute it (decimal).",
+    "a": "0.375",
+    "d": "moderate"
+   },
+   {
+    "q": "Polar area: for $r = \\theta$ on $[0, \\pi]$, $A = \\dfrac{1}{2}\\int_0^{\\pi} \\theta^2 d\\theta = \\dfrac{\\pi^3}{6}$. Enter as a decimal (3 places; $\\pi^3 \\approx 31.006$).",
+    "a": "5.168",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric speed: $x' = 3$, $y' = 2t$; at $t = 1$, speed $= \\sqrt{9 + 4}$ (3 decimals or \"sqrt(N)\").",
+    "a": "sqrt(13)",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric derivative: $x = e^t$, $y = e^{2t}$ gives $\\dfrac{dy}{dx} = 2e^{1t}$. At $t = 0$, the slope is what?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "The polar curve $r = 2\\cos\\theta$ traces a circle of radius $\\frac{2}{2}$. Its area is $\\dfrac{\\pi4}{4}$. Coefficient of $\\pi$ (decimal).",
+    "a": "1",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric velocity: $x' = 3$, $y' = -1$ (constants). Speed $= \\sqrt{10}$ — enter as \"sqrt(N)\" reduced, or the integer if perfect.",
+    "a": "sqrt(10)",
+    "d": "moderate"
+   },
+   {
+    "q": "The slope of the polar circle $r = 1$ at $\\theta = \\frac{\\pi}{4}$ is $-\\cot\\theta$. Compute it (decimal or fraction).",
+    "a": "-1",
+    "d": "moderate"
+   },
+   {
+    "q": "Arc length (parametric line): $x = t$, $y = 5t$ for $0 \\le t \\le 3$. Enter the length (3 decimals).",
+    "a": "15.297",
+    "d": "hard"
+   },
+   {
+    "q": "The polar curve $r = 1\\sec\\theta$ is the vertical line $x = ?$ (integer)",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "Parametric line $x = 5t$, $y = t$ on $[0, 2]$: length $= 2\\sqrt{25 + 1}$. Enter as \"sqrt(N)\" reduced or integer (times the $2$ factor folded in: e.g. \"$2sqrt(5)$\" → use \"2sqrt(5)\" style or the decimal).",
+    "a": "2sqrt(26)",
+    "d": "hard"
+   },
+   {
+    "q": "The polar rose $r = \\sin(3\\theta)$ has how many petals? (odd k → k petals)",
+    "a": "3",
+    "d": "hard"
+   },
+   {
+    "q": "Parametric acceleration: $x = t^2$, $y = t^3$. At $t = 1$, acceleration is the vector $(2, 6t) = (2, 6)$. Its magnitude (3 decimals).",
+    "a": "6.325",
+    "d": "hard"
+   },
+   {
+    "q": "The polar curves $r = 1$ and $r = 1 + \\cos\\theta$ intersect where $\\cos\\theta = 0$. One intersection is the Cartesian point $(0, 1)$. What is its $y$-coordinate?",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "The parametric curve $x = \\cos(3t)$, $y = \\sin(3t)$ traces a circle. How many full loops does it make on $t \\in [0, 2\\pi)$?",
+    "a": "3",
+    "d": "hard"
+   },
+   {
+    "q": "Polar annulus: area between $r = 2$ and $r = 1$ is $\\pi\\left((2)^2 - 1\\right) = \\pi\\cdot3$. Coefficient of $\\pi$ (integer)?",
+    "a": "3",
+    "d": "hard"
+   },
+   {
+    "q": "Integrating velocity: $v_x = 2t$, $v_y = 3t^2$, starting at the origin, gives position $x = t^2$, $y = t^3$. At $t = 1$, what is $y$?",
+    "a": "1",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version H-08",
+  "title": "Polar & Parametric Curve Calculus",
+  "questions": [
+   {
+    "q": "Parametric slope: $x = t$, $y = t^{2}$. Then $\\dfrac{dy}{dx} = {2}t^{1}$. At $t = 1$, the slope is what?",
+    "a": "2",
+    "d": "easy"
+   },
+   {
+    "q": "Polar area: the area inside $r = 1$ (unit circle) is $\\pi$. What is the area inside $r = 2$? (like \"4pi\" or \"3/4pi\")",
+    "a": "4pi",
+    "d": "easy"
+   },
+   {
+    "q": "Parametric: $x = 4t$, $y = t^2$. Slope $= \\dfrac{2t}{4}$. At $t = 1$, compute the slope (decimal).",
+    "a": "0.5",
+    "d": "easy"
+   },
+   {
+    "q": "The polar circle $r = 2$ becomes $x^2 + y^2 = ?$ in Cartesian (enter the number).",
+    "a": "4",
+    "d": "easy"
+   },
+   {
+    "q": "Second derivative (parametric): $x = t^2$, $y = t^3$ gives $\\dfrac{dy}{dx} = \\dfrac{3t}{2}$ and $\\dfrac{d^2y}{dx^2} = \\dfrac{3}{4t}$. At $t = 2$, compute it (decimal).",
+    "a": "0.375",
+    "d": "moderate"
+   },
+   {
+    "q": "Polar area: for $r = \\theta$ on $[0, \\pi]$, $A = \\dfrac{1}{2}\\int_0^{\\pi} \\theta^2 d\\theta = \\dfrac{\\pi^3}{6}$. Enter as a decimal (3 places; $\\pi^3 \\approx 31.006$).",
+    "a": "5.168",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric speed: $x' = 1$, $y' = 2t$; at $t = 1$, speed $= \\sqrt{1 + 4}$ (3 decimals or \"sqrt(N)\").",
+    "a": "sqrt(5)",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric derivative: $x = e^t$, $y = e^{6t}$ gives $\\dfrac{dy}{dx} = 6e^{5t}$. At $t = 0$, the slope is what?",
+    "a": "6",
+    "d": "moderate"
+   },
+   {
+    "q": "The polar curve $r = 3\\cos\\theta$ traces a circle of radius $\\frac{3}{2}$. Its area is $\\dfrac{\\pi9}{4}$. Coefficient of $\\pi$ (decimal).",
+    "a": "2.25",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric velocity: $x' = 1$, $y' = 3$ (constants). Speed $= \\sqrt{10}$ — enter as \"sqrt(N)\" reduced, or the integer if perfect.",
+    "a": "sqrt(10)",
+    "d": "moderate"
+   },
+   {
+    "q": "The slope of the polar circle $r = 1$ at $\\theta = \\frac{\\pi}{4}$ is $-\\cot\\theta$. Compute it (decimal or fraction).",
+    "a": "-1",
+    "d": "moderate"
+   },
+   {
+    "q": "Arc length (parametric line): $x = t$, $y = 4t$ for $0 \\le t \\le 2$. Enter the length (3 decimals).",
+    "a": "8.246",
+    "d": "hard"
+   },
+   {
+    "q": "The polar curve $r = 4\\sec\\theta$ is the vertical line $x = ?$ (integer)",
+    "a": "4",
+    "d": "hard"
+   },
+   {
+    "q": "Parametric line $x = 3t$, $y = t$ on $[0, 2]$: length $= 2\\sqrt{9 + 1}$. Enter as \"sqrt(N)\" reduced or integer (times the $2$ factor folded in: e.g. \"$2sqrt(5)$\" → use \"2sqrt(5)\" style or the decimal).",
+    "a": "2sqrt(10)",
+    "d": "hard"
+   },
+   {
+    "q": "The polar rose $r = \\sin(1\\theta)$ has how many petals? (odd k → k petals)",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "Parametric acceleration: $x = t^2$, $y = t^3$. At $t = 2$, acceleration is the vector $(2, 6t) = (2, 12)$. Its magnitude (3 decimals).",
+    "a": "12.166",
+    "d": "hard"
+   },
+   {
+    "q": "The polar curves $r = 1$ and $r = 1 + \\cos\\theta$ intersect where $\\cos\\theta = 0$. One intersection is the Cartesian point $(0, 1)$. What is its $y$-coordinate?",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "The parametric curve $x = \\cos(2t)$, $y = \\sin(2t)$ traces a circle. How many full loops does it make on $t \\in [0, 2\\pi)$?",
+    "a": "2",
+    "d": "hard"
+   },
+   {
+    "q": "Polar annulus: area between $r = 4$ and $r = 3$ is $\\pi\\left((4)^2 - 9\\right) = \\pi\\cdot7$. Coefficient of $\\pi$ (integer)?",
+    "a": "7",
+    "d": "hard"
+   },
+   {
+    "q": "Integrating velocity: $v_x = 2t$, $v_y = 3t^2$, starting at the origin, gives position $x = t^2$, $y = t^3$. At $t = 2$, what is $y$?",
+    "a": "8",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version I-09",
+  "title": "Polar & Parametric Curve Calculus",
+  "questions": [
+   {
+    "q": "Parametric slope: $x = t$, $y = t^{3}$. Then $\\dfrac{dy}{dx} = {3}t^{2}$. At $t = 1$, the slope is what?",
+    "a": "3",
+    "d": "easy"
+   },
+   {
+    "q": "Polar area: the area inside $r = 1$ (unit circle) is $\\pi$. What is the area inside $r = 2$? (like \"4pi\" or \"3/4pi\")",
+    "a": "4pi",
+    "d": "easy"
+   },
+   {
+    "q": "Parametric: $x = 3t$, $y = t^2$. Slope $= \\dfrac{2t}{3}$. At $t = 1$, compute the slope (decimal).",
+    "a": "0.667",
+    "d": "easy"
+   },
+   {
+    "q": "The polar circle $r = 3$ becomes $x^2 + y^2 = ?$ in Cartesian (enter the number).",
+    "a": "9",
+    "d": "easy"
+   },
+   {
+    "q": "Second derivative (parametric): $x = t^2$, $y = t^3$ gives $\\dfrac{dy}{dx} = \\dfrac{3t}{2}$ and $\\dfrac{d^2y}{dx^2} = \\dfrac{3}{4t}$. At $t = 2$, compute it (decimal).",
+    "a": "0.375",
+    "d": "moderate"
+   },
+   {
+    "q": "Polar area: for $r = \\theta$ on $[0, \\pi]$, $A = \\dfrac{1}{2}\\int_0^{\\pi} \\theta^2 d\\theta = \\dfrac{\\pi^3}{6}$. Enter as a decimal (3 places; $\\pi^3 \\approx 31.006$).",
+    "a": "5.168",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric speed: $x' = 3$, $y' = 2t$; at $t = 1$, speed $= \\sqrt{9 + 4}$ (3 decimals or \"sqrt(N)\").",
+    "a": "sqrt(13)",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric derivative: $x = e^t$, $y = e^{2t}$ gives $\\dfrac{dy}{dx} = 2e^{1t}$. At $t = 0$, the slope is what?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "The polar curve $r = 3\\cos\\theta$ traces a circle of radius $\\frac{3}{2}$. Its area is $\\dfrac{\\pi9}{4}$. Coefficient of $\\pi$ (decimal).",
+    "a": "2.25",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric velocity: $x' = 2$, $y' = 2$ (constants). Speed $= \\sqrt{8}$ — enter as \"sqrt(N)\" reduced, or the integer if perfect.",
+    "a": "sqrt(8)",
+    "d": "moderate"
+   },
+   {
+    "q": "The slope of the polar circle $r = 1$ at $\\theta = \\frac{\\pi}{4}$ is $-\\cot\\theta$. Compute it (decimal or fraction).",
+    "a": "-1",
+    "d": "moderate"
+   },
+   {
+    "q": "Arc length (parametric line): $x = t$, $y = 3t$ for $0 \\le t \\le 2$. Enter the length (3 decimals).",
+    "a": "6.325",
+    "d": "hard"
+   },
+   {
+    "q": "The polar curve $r = 2\\sec\\theta$ is the vertical line $x = ?$ (integer)",
+    "a": "2",
+    "d": "hard"
+   },
+   {
+    "q": "Parametric line $x = 1t$, $y = t$ on $[0, 3]$: length $= 3\\sqrt{1 + 1}$. Enter as \"sqrt(N)\" reduced or integer (times the $3$ factor folded in: e.g. \"$2sqrt(5)$\" → use \"2sqrt(5)\" style or the decimal).",
+    "a": "3sqrt(2)",
+    "d": "hard"
+   },
+   {
+    "q": "The polar rose $r = \\sin(3\\theta)$ has how many petals? (odd k → k petals)",
+    "a": "3",
+    "d": "hard"
+   },
+   {
+    "q": "Parametric acceleration: $x = t^2$, $y = t^3$. At $t = 2$, acceleration is the vector $(2, 6t) = (2, 12)$. Its magnitude (3 decimals).",
+    "a": "12.166",
+    "d": "hard"
+   },
+   {
+    "q": "The polar curves $r = 1$ and $r = 1 + \\cos\\theta$ intersect where $\\cos\\theta = 0$. One intersection is the Cartesian point $(0, 1)$. What is its $y$-coordinate?",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "The parametric curve $x = \\cos(3t)$, $y = \\sin(3t)$ traces a circle. How many full loops does it make on $t \\in [0, 2\\pi)$?",
+    "a": "3",
+    "d": "hard"
+   },
+   {
+    "q": "Polar annulus: area between $r = 2$ and $r = 1$ is $\\pi\\left((2)^2 - 1\\right) = \\pi\\cdot3$. Coefficient of $\\pi$ (integer)?",
+    "a": "3",
+    "d": "hard"
+   },
+   {
+    "q": "Integrating velocity: $v_x = 2t$, $v_y = 3t^2$, starting at the origin, gives position $x = t^2$, $y = t^3$. At $t = 2$, what is $y$?",
+    "a": "8",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version J-010",
+  "title": "Polar & Parametric Curve Calculus",
+  "questions": [
+   {
+    "q": "Parametric slope: $x = t$, $y = t^{2}$. Then $\\dfrac{dy}{dx} = {2}t^{1}$. At $t = 1$, the slope is what?",
+    "a": "2",
+    "d": "easy"
+   },
+   {
+    "q": "Polar area: the area inside $r = 1$ (unit circle) is $\\pi$. What is the area inside $r = 2$? (like \"4pi\" or \"3/4pi\")",
+    "a": "4pi",
+    "d": "easy"
+   },
+   {
+    "q": "Parametric: $x = 3t$, $y = t^2$. Slope $= \\dfrac{2t}{3}$. At $t = 3$, compute the slope (decimal).",
+    "a": "2",
+    "d": "easy"
+   },
+   {
+    "q": "The polar circle $r = 5$ becomes $x^2 + y^2 = ?$ in Cartesian (enter the number).",
+    "a": "25",
+    "d": "easy"
+   },
+   {
+    "q": "Second derivative (parametric): $x = t^2$, $y = t^3$ gives $\\dfrac{dy}{dx} = \\dfrac{3t}{2}$ and $\\dfrac{d^2y}{dx^2} = \\dfrac{3}{4t}$. At $t = 2$, compute it (decimal).",
+    "a": "0.375",
+    "d": "moderate"
+   },
+   {
+    "q": "Polar area: for $r = \\theta$ on $[0, \\pi]$, $A = \\dfrac{1}{2}\\int_0^{\\pi} \\theta^2 d\\theta = \\dfrac{\\pi^3}{6}$. Enter as a decimal (3 places; $\\pi^3 \\approx 31.006$).",
+    "a": "5.168",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric speed: $x' = 3$, $y' = 2t$; at $t = 1$, speed $= \\sqrt{9 + 4}$ (3 decimals or \"sqrt(N)\").",
+    "a": "sqrt(13)",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric derivative: $x = e^t$, $y = e^{2t}$ gives $\\dfrac{dy}{dx} = 2e^{1t}$. At $t = 0$, the slope is what?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "The polar curve $r = 3\\cos\\theta$ traces a circle of radius $\\frac{3}{2}$. Its area is $\\dfrac{\\pi9}{4}$. Coefficient of $\\pi$ (decimal).",
+    "a": "2.25",
+    "d": "moderate"
+   },
+   {
+    "q": "Parametric velocity: $x' = 3$, $y' = -2$ (constants). Speed $= \\sqrt{13}$ — enter as \"sqrt(N)\" reduced, or the integer if perfect.",
+    "a": "sqrt(13)",
+    "d": "moderate"
+   },
+   {
+    "q": "The slope of the polar circle $r = 1$ at $\\theta = \\frac{\\pi}{4}$ is $-\\cot\\theta$. Compute it (decimal or fraction).",
+    "a": "-1",
+    "d": "moderate"
+   },
+   {
+    "q": "Arc length (parametric line): $x = t$, $y = 3t$ for $0 \\le t \\le 3$. Enter the length (3 decimals).",
+    "a": "9.487",
+    "d": "hard"
+   },
+   {
+    "q": "The polar curve $r = 4\\sec\\theta$ is the vertical line $x = ?$ (integer)",
+    "a": "4",
+    "d": "hard"
+   },
+   {
+    "q": "Parametric line $x = 5t$, $y = t$ on $[0, 3]$: length $= 3\\sqrt{25 + 1}$. Enter as \"sqrt(N)\" reduced or integer (times the $3$ factor folded in: e.g. \"$2sqrt(5)$\" → use \"2sqrt(5)\" style or the decimal).",
+    "a": "3sqrt(26)",
+    "d": "hard"
+   },
+   {
+    "q": "The polar rose $r = \\sin(3\\theta)$ has how many petals? (odd k → k petals)",
+    "a": "3",
+    "d": "hard"
+   },
+   {
+    "q": "Parametric acceleration: $x = t^2$, $y = t^3$. At $t = 3$, acceleration is the vector $(2, 6t) = (2, 18)$. Its magnitude (3 decimals).",
+    "a": "18.111",
+    "d": "hard"
+   },
+   {
+    "q": "The polar curves $r = 1$ and $r = 1 + \\cos\\theta$ intersect where $\\cos\\theta = 0$. One intersection is the Cartesian point $(0, 1)$. What is its $y$-coordinate?",
+    "a": "1",
+    "d": "hard"
+   },
+   {
+    "q": "The parametric curve $x = \\cos(2t)$, $y = \\sin(2t)$ traces a circle. How many full loops does it make on $t \\in [0, 2\\pi)$?",
+    "a": "2",
+    "d": "hard"
+   },
+   {
+    "q": "Polar annulus: area between $r = 4$ and $r = 3$ is $\\pi\\left((4)^2 - 9\\right) = \\pi\\cdot7$. Coefficient of $\\pi$ (integer)?",
+    "a": "7",
+    "d": "hard"
+   },
+   {
+    "q": "Integrating velocity: $v_x = 2t$, $v_y = 3t^2$, starting at the origin, gives position $x = t^2$, $y = t^3$. At $t = 2$, what is $y$?",
+    "a": "8",
+    "d": "hard"
+   }
+  ]
+ }
+];
+  </script>
+</body>
+</html>

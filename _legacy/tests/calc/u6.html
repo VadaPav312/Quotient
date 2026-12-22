@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculus Unit 6 Practice Test | MathAssist</title>
+  <script src="../profile.js"></script>
+  <script src="../math-format.js" defer></script>
+  <script src="../test-shell.js" defer></script>
+  <link rel="stylesheet" href="../shared-test.css">
+  <style>#ma-version-hint{text-align:center;color:#94a3b8;font-size:.85rem;margin-bottom:.8rem}</style>
+</head>
+<body>
+  <header>
+    <a href="../index.html" class="logo"><span class="logo-text">MathAssist</span></a>
+    <nav><a href="../tests.html" class="ma-quit-test" id="ma-quit-test">Quit Test</a></nav>
+  </header>
+
+  <div class="container">
+    <div class="test-info">
+      <h1 id="unit-title">Differential Equations & Growth Models</h1>
+      <p id="test-id" data-course="Calculus" data-unit="6">Calculus · Unit 6 · Version :</p>
+    </div>
+    <div id="quiz-container"></div>
+    <button id="submit-btn">Finish &amp; Grade</button>
+    <div id="animation-zone">
+      <div id="score-val" class="score-display"></div>
+      <div id="feedback-msg" class="feedback-text"></div>
+    </div>
+  </div>
+
+  <script>
+    const testBank = [
+ {
+  "id": "Test Version A-01",
+  "title": "Differential Equations & Growth Models",
+  "questions": [
+   {
+    "q": "The differential equation $y' = 3$ says $y$ grows linearly. The general solution is $y = 3x + C$. If $y(0) = 5$, what is $C$?",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "Solve $y' = ky$: $y = Ce^{kx}$. If $y(0) = 4$, then $C = ?$",
+    "a": "4",
+    "d": "easy"
+   },
+   {
+    "q": "Exponential growth: $y = 5e^{0.5x}$ has initial value (at $x=0$) of what?",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "A population grows exponentially: $P(t) = P_0 e^{rt}$ with $P_0 = 200$. At $t = 0$, what is $P$?",
+    "a": "200",
+    "d": "easy"
+   },
+   {
+    "q": "Half-life: with $r = -\\ln 2 / T$, if $T = 10$ years then $r \\approx -0.0693$. The DECAY RATE magnitude to 4 decimal places (e.g. 0.0693) is what?",
+    "a": "0.0693",
+    "d": "easy"
+   },
+   {
+    "q": "Separable: $\\frac{dy}{dx} = ky$ with $y(0) = 3$. The solution is $y = Ce^{kx}$, so $C = y(0) = 3$. What is $y(1)$ (decimal 3 places, i.e. $3e^{2}$)?",
+    "a": "22.167",
+    "d": "moderate"
+   },
+   {
+    "q": "Continuous compounding: $A = Pe^{rt}$ with $P = 200$, $r = 0.1$, $t = 2$. Compute $A$ to 2 decimals.",
+    "a": "244.28",
+    "d": "moderate"
+   },
+   {
+    "q": "An exponential model $y = 92e^{2x}$ grows by a factor of $e^{2}$ each unit of $x$. Compute that factor (decimal, 3 places).",
+    "a": "7.389",
+    "d": "moderate"
+   },
+   {
+    "q": "Solve the IVP $y' = 4x$, $y(0) = 1$: integrate to $y = \\frac{}{2}x^2 + C$ with $C = 1$. Then $y(1) = \\frac{4}{2} + 1$. Enter it (decimal).",
+    "a": "3",
+    "d": "moderate"
+   },
+   {
+    "q": "A sample of $80$g decays with half-life $5$ years. After $10$ years (two half-lives), how many grams remain?",
+    "a": "20",
+    "d": "moderate"
+   },
+   {
+    "q": "The differential equation $\\frac{dP}{dt} = kP$ describes exponential growth. If $k = 3$ and $P(0) = 10$, then $P(t) = 10e^{3t}$. What is $P'(0)$? ($= k\\cdot10$)",
+    "a": "30",
+    "d": "moderate"
+   },
+   {
+    "q": "The general solution of $y'' = 0$ is $y = mx + b$. How many constants (integrate twice)?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "Doubling: a quantity starts at $8$ and doubles every unit of time. What is its value after $3$ units (three doublings)?",
+    "a": "64",
+    "d": "moderate"
+   },
+   {
+    "q": "Separable equation $\\frac{dy}{dx} = \\frac{x}{y}$ gives $y\\,dy = x\\,dx$, so $\\frac{y^2}{2} = \\frac{x^2}{2} + C$. With $y(2) = 5$: $C = \\frac{25 - 4}{2}$. Enter $C$ (decimal or fraction).",
+    "a": "10.5",
+    "d": "hard"
+   },
+   {
+    "q": "Logistic-ish (just exponential here): $y = y_0 e^{kt}$ with $y_0 = 5$, $k = 3$. The value doubles at $t = \\frac{\\ln 2}{k}$ (decimal 3 places).",
+    "a": "0.231",
+    "d": "hard"
+   },
+   {
+    "q": "The solution to $y' = y$ with $y(0) = 1$ is $y = e^x$. What is $y(1)$ to 3 decimals?",
+    "a": "2.718",
+    "d": "hard"
+   },
+   {
+    "q": "Decay model: $A(t) = 80e^{-4t}$. At $t = 0$, what is $A$?",
+    "a": "80",
+    "d": "hard"
+   },
+   {
+    "q": "A tank drains so that $\\frac{dV}{dt} = -k\\sqrt{V}$ — hard analytic form; skip: with $k = 1$, at $V = 4$ the instantaneous rate is $-1\\sqrt{4}$. Compute it.",
+    "a": "-2",
+    "d": "hard"
+   },
+   {
+    "q": "Bacterial growth: $N = N_0\\cdot2^{t}$ per hour. If $N_0 = 9$ and $t = 2$ hours, $N = ?$ (integer)",
+    "a": "36",
+    "d": "hard"
+   },
+   {
+    "q": "Integrate $y' = e^{3x}$: $y = \\frac{1}{3}e^{3x} + C$. If $C = \\frac{1}{3}$, what is $y(0) = \\frac{2}{3}$? (decimal, 3 places)",
+    "a": "0.667",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version B-02",
+  "title": "Differential Equations & Growth Models",
+  "questions": [
+   {
+    "q": "The differential equation $y' = 2$ says $y$ grows linearly. The general solution is $y = 2x + C$. If $y(0) = 5$, what is $C$?",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "Solve $y' = ky$: $y = Ce^{kx}$. If $y(0) = 6$, then $C = ?$",
+    "a": "6",
+    "d": "easy"
+   },
+   {
+    "q": "Exponential growth: $y = 5e^{0.5x}$ has initial value (at $x=0$) of what?",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "A population grows exponentially: $P(t) = P_0 e^{rt}$ with $P_0 = 500$. At $t = 0$, what is $P$?",
+    "a": "500",
+    "d": "easy"
+   },
+   {
+    "q": "Half-life: with $r = -\\ln 2 / T$, if $T = 10$ years then $r \\approx -0.0693$. The DECAY RATE magnitude to 4 decimal places (e.g. 0.0693) is what?",
+    "a": "0.0693",
+    "d": "easy"
+   },
+   {
+    "q": "Separable: $\\frac{dy}{dx} = ky$ with $y(0) = 4$. The solution is $y = Ce^{kx}$, so $C = y(0) = 4$. What is $y(1)$ (decimal 3 places, i.e. $4e^{2}$)?",
+    "a": "29.556",
+    "d": "moderate"
+   },
+   {
+    "q": "Continuous compounding: $A = Pe^{rt}$ with $P = 300$, $r = 0.05$, $t = 2$. Compute $A$ to 2 decimals.",
+    "a": "331.55",
+    "d": "moderate"
+   },
+   {
+    "q": "An exponential model $y = 76e^{2x}$ grows by a factor of $e^{2}$ each unit of $x$. Compute that factor (decimal, 3 places).",
+    "a": "7.389",
+    "d": "moderate"
+   },
+   {
+    "q": "Solve the IVP $y' = 3x$, $y(0) = 3$: integrate to $y = \\frac{}{2}x^2 + C$ with $C = 3$. Then $y(1) = \\frac{3}{2} + 3$. Enter it (decimal).",
+    "a": "4.5",
+    "d": "moderate"
+   },
+   {
+    "q": "A sample of $80$g decays with half-life $10$ years. After $20$ years (two half-lives), how many grams remain?",
+    "a": "20",
+    "d": "moderate"
+   },
+   {
+    "q": "The differential equation $\\frac{dP}{dt} = kP$ describes exponential growth. If $k = 2$ and $P(0) = 10$, then $P(t) = 10e^{2t}$. What is $P'(0)$? ($= k\\cdot10$)",
+    "a": "20",
+    "d": "moderate"
+   },
+   {
+    "q": "The general solution of $y'' = 0$ is $y = mx + b$. How many constants (integrate twice)?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "Doubling: a quantity starts at $2$ and doubles every unit of time. What is its value after $3$ units (three doublings)?",
+    "a": "16",
+    "d": "moderate"
+   },
+   {
+    "q": "Separable equation $\\frac{dy}{dx} = \\frac{x}{y}$ gives $y\\,dy = x\\,dx$, so $\\frac{y^2}{2} = \\frac{x^2}{2} + C$. With $y(1) = 8$: $C = \\frac{64 - 1}{2}$. Enter $C$ (decimal or fraction).",
+    "a": "31.5",
+    "d": "hard"
+   },
+   {
+    "q": "Logistic-ish (just exponential here): $y = y_0 e^{kt}$ with $y_0 = 19$, $k = 2$. The value doubles at $t = \\frac{\\ln 2}{k}$ (decimal 3 places).",
+    "a": "0.347",
+    "d": "hard"
+   },
+   {
+    "q": "The solution to $y' = y$ with $y(0) = 1$ is $y = e^x$. What is $y(1)$ to 3 decimals?",
+    "a": "2.718",
+    "d": "hard"
+   },
+   {
+    "q": "Decay model: $A(t) = 10e^{-4t}$. At $t = 0$, what is $A$?",
+    "a": "10",
+    "d": "hard"
+   },
+   {
+    "q": "A tank drains so that $\\frac{dV}{dt} = -k\\sqrt{V}$ — hard analytic form; skip: with $k = 3$, at $V = 4$ the instantaneous rate is $-3\\sqrt{4}$. Compute it.",
+    "a": "-6",
+    "d": "hard"
+   },
+   {
+    "q": "Bacterial growth: $N = N_0\\cdot2^{t}$ per hour. If $N_0 = 5$ and $t = 2$ hours, $N = ?$ (integer)",
+    "a": "20",
+    "d": "hard"
+   },
+   {
+    "q": "Integrate $y' = e^{2x}$: $y = \\frac{1}{2}e^{2x} + C$. If $C = \\frac{1}{2}$, what is $y(0) = \\frac{2}{2}$? (decimal, 3 places)",
+    "a": "1",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version C-03",
+  "title": "Differential Equations & Growth Models",
+  "questions": [
+   {
+    "q": "The differential equation $y' = 4$ says $y$ grows linearly. The general solution is $y = 4x + C$. If $y(0) = 5$, what is $C$?",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "Solve $y' = ky$: $y = Ce^{kx}$. If $y(0) = 2$, then $C = ?$",
+    "a": "2",
+    "d": "easy"
+   },
+   {
+    "q": "Exponential growth: $y = 5e^{0.5x}$ has initial value (at $x=0$) of what?",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "A population grows exponentially: $P(t) = P_0 e^{rt}$ with $P_0 = 100$. At $t = 0$, what is $P$?",
+    "a": "100",
+    "d": "easy"
+   },
+   {
+    "q": "Half-life: with $r = -\\ln 2 / T$, if $T = 10$ years then $r \\approx -0.0693$. The DECAY RATE magnitude to 4 decimal places (e.g. 0.0693) is what?",
+    "a": "0.0693",
+    "d": "easy"
+   },
+   {
+    "q": "Separable: $\\frac{dy}{dx} = ky$ with $y(0) = 7$. The solution is $y = Ce^{kx}$, so $C = y(0) = 7$. What is $y(1)$ (decimal 3 places, i.e. $7e^{1}$)?",
+    "a": "19.028",
+    "d": "moderate"
+   },
+   {
+    "q": "Continuous compounding: $A = Pe^{rt}$ with $P = 200$, $r = 0.05$, $t = 1$. Compute $A$ to 2 decimals.",
+    "a": "210.25",
+    "d": "moderate"
+   },
+   {
+    "q": "An exponential model $y = 62e^{1x}$ grows by a factor of $e^{1}$ each unit of $x$. Compute that factor (decimal, 3 places).",
+    "a": "2.718",
+    "d": "moderate"
+   },
+   {
+    "q": "Solve the IVP $y' = 1x$, $y(0) = 4$: integrate to $y = \\frac{}{2}x^2 + C$ with $C = 4$. Then $y(1) = \\frac{1}{2} + 4$. Enter it (decimal).",
+    "a": "4.5",
+    "d": "moderate"
+   },
+   {
+    "q": "A sample of $80$g decays with half-life $20$ years. After $40$ years (two half-lives), how many grams remain?",
+    "a": "20",
+    "d": "moderate"
+   },
+   {
+    "q": "The differential equation $\\frac{dP}{dt} = kP$ describes exponential growth. If $k = 1$ and $P(0) = 10$, then $P(t) = 10e^{1t}$. What is $P'(0)$? ($= k\\cdot10$)",
+    "a": "10",
+    "d": "moderate"
+   },
+   {
+    "q": "The general solution of $y'' = 0$ is $y = mx + b$. How many constants (integrate twice)?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "Doubling: a quantity starts at $6$ and doubles every unit of time. What is its value after $3$ units (three doublings)?",
+    "a": "48",
+    "d": "moderate"
+   },
+   {
+    "q": "Separable equation $\\frac{dy}{dx} = \\frac{x}{y}$ gives $y\\,dy = x\\,dx$, so $\\frac{y^2}{2} = \\frac{x^2}{2} + C$. With $y(3) = 2$: $C = \\frac{4 - 9}{2}$. Enter $C$ (decimal or fraction).",
+    "a": "-2.5",
+    "d": "hard"
+   },
+   {
+    "q": "Logistic-ish (just exponential here): $y = y_0 e^{kt}$ with $y_0 = 12$, $k = 2$. The value doubles at $t = \\frac{\\ln 2}{k}$ (decimal 3 places).",
+    "a": "0.347",
+    "d": "hard"
+   },
+   {
+    "q": "The solution to $y' = y$ with $y(0) = 1$ is $y = e^x$. What is $y(1)$ to 3 decimals?",
+    "a": "2.718",
+    "d": "hard"
+   },
+   {
+    "q": "Decay model: $A(t) = 80e^{-3t}$. At $t = 0$, what is $A$?",
+    "a": "80",
+    "d": "hard"
+   },
+   {
+    "q": "A tank drains so that $\\frac{dV}{dt} = -k\\sqrt{V}$ — hard analytic form; skip: with $k = 4$, at $V = 4$ the instantaneous rate is $-4\\sqrt{4}$. Compute it.",
+    "a": "-8",
+    "d": "hard"
+   },
+   {
+    "q": "Bacterial growth: $N = N_0\\cdot2^{t}$ per hour. If $N_0 = 8$ and $t = 3$ hours, $N = ?$ (integer)",
+    "a": "64",
+    "d": "hard"
+   },
+   {
+    "q": "Integrate $y' = e^{1x}$: $y = \\frac{1}{1}e^{1x} + C$. If $C = \\frac{1}{1}$, what is $y(0) = \\frac{2}{1}$? (decimal, 3 places)",
+    "a": "2",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version D-04",
+  "title": "Differential Equations & Growth Models",
+  "questions": [
+   {
+    "q": "The differential equation $y' = 1$ says $y$ grows linearly. The general solution is $y = 1x + C$. If $y(0) = 5$, what is $C$?",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "Solve $y' = ky$: $y = Ce^{kx}$. If $y(0) = 4$, then $C = ?$",
+    "a": "4",
+    "d": "easy"
+   },
+   {
+    "q": "Exponential growth: $y = 5e^{0.5x}$ has initial value (at $x=0$) of what?",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "A population grows exponentially: $P(t) = P_0 e^{rt}$ with $P_0 = 500$. At $t = 0$, what is $P$?",
+    "a": "500",
+    "d": "easy"
+   },
+   {
+    "q": "Half-life: with $r = -\\ln 2 / T$, if $T = 10$ years then $r \\approx -0.0693$. The DECAY RATE magnitude to 4 decimal places (e.g. 0.0693) is what?",
+    "a": "0.0693",
+    "d": "easy"
+   },
+   {
+    "q": "Separable: $\\frac{dy}{dx} = ky$ with $y(0) = 4$. The solution is $y = Ce^{kx}$, so $C = y(0) = 4$. What is $y(1)$ (decimal 3 places, i.e. $4e^{3}$)?",
+    "a": "80.342",
+    "d": "moderate"
+   },
+   {
+    "q": "Continuous compounding: $A = Pe^{rt}$ with $P = 400$, $r = 0.1$, $t = 3$. Compute $A$ to 2 decimals.",
+    "a": "539.94",
+    "d": "moderate"
+   },
+   {
+    "q": "An exponential model $y = 28e^{1x}$ grows by a factor of $e^{1}$ each unit of $x$. Compute that factor (decimal, 3 places).",
+    "a": "2.718",
+    "d": "moderate"
+   },
+   {
+    "q": "Solve the IVP $y' = 2x$, $y(0) = 3$: integrate to $y = \\frac{}{2}x^2 + C$ with $C = 3$. Then $y(1) = \\frac{2}{2} + 3$. Enter it (decimal).",
+    "a": "4",
+    "d": "moderate"
+   },
+   {
+    "q": "A sample of $160$g decays with half-life $20$ years. After $40$ years (two half-lives), how many grams remain?",
+    "a": "40",
+    "d": "moderate"
+   },
+   {
+    "q": "The differential equation $\\frac{dP}{dt} = kP$ describes exponential growth. If $k = 2$ and $P(0) = 10$, then $P(t) = 10e^{2t}$. What is $P'(0)$? ($= k\\cdot10$)",
+    "a": "20",
+    "d": "moderate"
+   },
+   {
+    "q": "The general solution of $y'' = 0$ is $y = mx + b$. How many constants (integrate twice)?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "Doubling: a quantity starts at $7$ and doubles every unit of time. What is its value after $3$ units (three doublings)?",
+    "a": "56",
+    "d": "moderate"
+   },
+   {
+    "q": "Separable equation $\\frac{dy}{dx} = \\frac{x}{y}$ gives $y\\,dy = x\\,dx$, so $\\frac{y^2}{2} = \\frac{x^2}{2} + C$. With $y(1) = 9$: $C = \\frac{81 - 1}{2}$. Enter $C$ (decimal or fraction).",
+    "a": "40",
+    "d": "hard"
+   },
+   {
+    "q": "Logistic-ish (just exponential here): $y = y_0 e^{kt}$ with $y_0 = 11$, $k = 2$. The value doubles at $t = \\frac{\\ln 2}{k}$ (decimal 3 places).",
+    "a": "0.347",
+    "d": "hard"
+   },
+   {
+    "q": "The solution to $y' = y$ with $y(0) = 1$ is $y = e^x$. What is $y(1)$ to 3 decimals?",
+    "a": "2.718",
+    "d": "hard"
+   },
+   {
+    "q": "Decay model: $A(t) = 10e^{-1t}$. At $t = 0$, what is $A$?",
+    "a": "10",
+    "d": "hard"
+   },
+   {
+    "q": "A tank drains so that $\\frac{dV}{dt} = -k\\sqrt{V}$ — hard analytic form; skip: with $k = 2$, at $V = 4$ the instantaneous rate is $-2\\sqrt{4}$. Compute it.",
+    "a": "-4",
+    "d": "hard"
+   },
+   {
+    "q": "Bacterial growth: $N = N_0\\cdot2^{t}$ per hour. If $N_0 = 9$ and $t = 3$ hours, $N = ?$ (integer)",
+    "a": "72",
+    "d": "hard"
+   },
+   {
+    "q": "Integrate $y' = e^{2x}$: $y = \\frac{1}{2}e^{2x} + C$. If $C = \\frac{1}{2}$, what is $y(0) = \\frac{2}{2}$? (decimal, 3 places)",
+    "a": "1",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version E-05",
+  "title": "Differential Equations & Growth Models",
+  "questions": [
+   {
+    "q": "The differential equation $y' = 1$ says $y$ grows linearly. The general solution is $y = 1x + C$. If $y(0) = 5$, what is $C$?",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "Solve $y' = ky$: $y = Ce^{kx}$. If $y(0) = 2$, then $C = ?$",
+    "a": "2",
+    "d": "easy"
+   },
+   {
+    "q": "Exponential growth: $y = 5e^{0.5x}$ has initial value (at $x=0$) of what?",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "A population grows exponentially: $P(t) = P_0 e^{rt}$ with $P_0 = 100$. At $t = 0$, what is $P$?",
+    "a": "100",
+    "d": "easy"
+   },
+   {
+    "q": "Half-life: with $r = -\\ln 2 / T$, if $T = 10$ years then $r \\approx -0.0693$. The DECAY RATE magnitude to 4 decimal places (e.g. 0.0693) is what?",
+    "a": "0.0693",
+    "d": "easy"
+   },
+   {
+    "q": "Separable: $\\frac{dy}{dx} = ky$ with $y(0) = 6$. The solution is $y = Ce^{kx}$, so $C = y(0) = 6$. What is $y(1)$ (decimal 3 places, i.e. $6e^{3}$)?",
+    "a": "120.513",
+    "d": "moderate"
+   },
+   {
+    "q": "Continuous compounding: $A = Pe^{rt}$ with $P = 400$, $r = 0.2$, $t = 3$. Compute $A$ to 2 decimals.",
+    "a": "728.85",
+    "d": "moderate"
+   },
+   {
+    "q": "An exponential model $y = 21e^{3x}$ grows by a factor of $e^{3}$ each unit of $x$. Compute that factor (decimal, 3 places).",
+    "a": "20.086",
+    "d": "moderate"
+   },
+   {
+    "q": "Solve the IVP $y' = 1x$, $y(0) = 5$: integrate to $y = \\frac{}{2}x^2 + C$ with $C = 5$. Then $y(1) = \\frac{1}{2} + 5$. Enter it (decimal).",
+    "a": "5.5",
+    "d": "moderate"
+   },
+   {
+    "q": "A sample of $40$g decays with half-life $5$ years. After $10$ years (two half-lives), how many grams remain?",
+    "a": "10",
+    "d": "moderate"
+   },
+   {
+    "q": "The differential equation $\\frac{dP}{dt} = kP$ describes exponential growth. If $k = 2$ and $P(0) = 10$, then $P(t) = 10e^{2t}$. What is $P'(0)$? ($= k\\cdot10$)",
+    "a": "20",
+    "d": "moderate"
+   },
+   {
+    "q": "The general solution of $y'' = 0$ is $y = mx + b$. How many constants (integrate twice)?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "Doubling: a quantity starts at $3$ and doubles every unit of time. What is its value after $3$ units (three doublings)?",
+    "a": "24",
+    "d": "moderate"
+   },
+   {
+    "q": "Separable equation $\\frac{dy}{dx} = \\frac{x}{y}$ gives $y\\,dy = x\\,dx$, so $\\frac{y^2}{2} = \\frac{x^2}{2} + C$. With $y(1) = 7$: $C = \\frac{49 - 1}{2}$. Enter $C$ (decimal or fraction).",
+    "a": "24",
+    "d": "hard"
+   },
+   {
+    "q": "Logistic-ish (just exponential here): $y = y_0 e^{kt}$ with $y_0 = 13$, $k = 1$. The value doubles at $t = \\frac{\\ln 2}{k}$ (decimal 3 places).",
+    "a": "0.693",
+    "d": "hard"
+   },
+   {
+    "q": "The solution to $y' = y$ with $y(0) = 1$ is $y = e^x$. What is $y(1)$ to 3 decimals?",
+    "a": "2.718",
+    "d": "hard"
+   },
+   {
+    "q": "Decay model: $A(t) = 70e^{-3t}$. At $t = 0$, what is $A$?",
+    "a": "70",
+    "d": "hard"
+   },
+   {
+    "q": "A tank drains so that $\\frac{dV}{dt} = -k\\sqrt{V}$ — hard analytic form; skip: with $k = 4$, at $V = 4$ the instantaneous rate is $-4\\sqrt{4}$. Compute it.",
+    "a": "-8",
+    "d": "hard"
+   },
+   {
+    "q": "Bacterial growth: $N = N_0\\cdot2^{t}$ per hour. If $N_0 = 8$ and $t = 2$ hours, $N = ?$ (integer)",
+    "a": "32",
+    "d": "hard"
+   },
+   {
+    "q": "Integrate $y' = e^{3x}$: $y = \\frac{1}{3}e^{3x} + C$. If $C = \\frac{1}{3}$, what is $y(0) = \\frac{2}{3}$? (decimal, 3 places)",
+    "a": "0.667",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version F-06",
+  "title": "Differential Equations & Growth Models",
+  "questions": [
+   {
+    "q": "The differential equation $y' = 2$ says $y$ grows linearly. The general solution is $y = 2x + C$. If $y(0) = 5$, what is $C$?",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "Solve $y' = ky$: $y = Ce^{kx}$. If $y(0) = 4$, then $C = ?$",
+    "a": "4",
+    "d": "easy"
+   },
+   {
+    "q": "Exponential growth: $y = 5e^{0.5x}$ has initial value (at $x=0$) of what?",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "A population grows exponentially: $P(t) = P_0 e^{rt}$ with $P_0 = 500$. At $t = 0$, what is $P$?",
+    "a": "500",
+    "d": "easy"
+   },
+   {
+    "q": "Half-life: with $r = -\\ln 2 / T$, if $T = 10$ years then $r \\approx -0.0693$. The DECAY RATE magnitude to 4 decimal places (e.g. 0.0693) is what?",
+    "a": "0.0693",
+    "d": "easy"
+   },
+   {
+    "q": "Separable: $\\frac{dy}{dx} = ky$ with $y(0) = 9$. The solution is $y = Ce^{kx}$, so $C = y(0) = 9$. What is $y(1)$ (decimal 3 places, i.e. $9e^{3}$)?",
+    "a": "180.77",
+    "d": "moderate"
+   },
+   {
+    "q": "Continuous compounding: $A = Pe^{rt}$ with $P = 200$, $r = 0.2$, $t = 2$. Compute $A$ to 2 decimals.",
+    "a": "298.36",
+    "d": "moderate"
+   },
+   {
+    "q": "An exponential model $y = 98e^{2x}$ grows by a factor of $e^{2}$ each unit of $x$. Compute that factor (decimal, 3 places).",
+    "a": "7.389",
+    "d": "moderate"
+   },
+   {
+    "q": "Solve the IVP $y' = 3x$, $y(0) = 4$: integrate to $y = \\frac{}{2}x^2 + C$ with $C = 4$. Then $y(1) = \\frac{3}{2} + 4$. Enter it (decimal).",
+    "a": "5.5",
+    "d": "moderate"
+   },
+   {
+    "q": "A sample of $40$g decays with half-life $20$ years. After $40$ years (two half-lives), how many grams remain?",
+    "a": "10",
+    "d": "moderate"
+   },
+   {
+    "q": "The differential equation $\\frac{dP}{dt} = kP$ describes exponential growth. If $k = 2$ and $P(0) = 10$, then $P(t) = 10e^{2t}$. What is $P'(0)$? ($= k\\cdot10$)",
+    "a": "20",
+    "d": "moderate"
+   },
+   {
+    "q": "The general solution of $y'' = 0$ is $y = mx + b$. How many constants (integrate twice)?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "Doubling: a quantity starts at $5$ and doubles every unit of time. What is its value after $3$ units (three doublings)?",
+    "a": "40",
+    "d": "moderate"
+   },
+   {
+    "q": "Separable equation $\\frac{dy}{dx} = \\frac{x}{y}$ gives $y\\,dy = x\\,dx$, so $\\frac{y^2}{2} = \\frac{x^2}{2} + C$. With $y(3) = 9$: $C = \\frac{81 - 9}{2}$. Enter $C$ (decimal or fraction).",
+    "a": "36",
+    "d": "hard"
+   },
+   {
+    "q": "Logistic-ish (just exponential here): $y = y_0 e^{kt}$ with $y_0 = 7$, $k = 3$. The value doubles at $t = \\frac{\\ln 2}{k}$ (decimal 3 places).",
+    "a": "0.231",
+    "d": "hard"
+   },
+   {
+    "q": "The solution to $y' = y$ with $y(0) = 1$ is $y = e^x$. What is $y(1)$ to 3 decimals?",
+    "a": "2.718",
+    "d": "hard"
+   },
+   {
+    "q": "Decay model: $A(t) = 50e^{-3t}$. At $t = 0$, what is $A$?",
+    "a": "50",
+    "d": "hard"
+   },
+   {
+    "q": "A tank drains so that $\\frac{dV}{dt} = -k\\sqrt{V}$ — hard analytic form; skip: with $k = 4$, at $V = 4$ the instantaneous rate is $-4\\sqrt{4}$. Compute it.",
+    "a": "-8",
+    "d": "hard"
+   },
+   {
+    "q": "Bacterial growth: $N = N_0\\cdot2^{t}$ per hour. If $N_0 = 2$ and $t = 3$ hours, $N = ?$ (integer)",
+    "a": "16",
+    "d": "hard"
+   },
+   {
+    "q": "Integrate $y' = e^{1x}$: $y = \\frac{1}{1}e^{1x} + C$. If $C = \\frac{1}{1}$, what is $y(0) = \\frac{2}{1}$? (decimal, 3 places)",
+    "a": "2",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version G-07",
+  "title": "Differential Equations & Growth Models",
+  "questions": [
+   {
+    "q": "The differential equation $y' = 4$ says $y$ grows linearly. The general solution is $y = 4x + C$. If $y(0) = 5$, what is $C$?",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "Solve $y' = ky$: $y = Ce^{kx}$. If $y(0) = 4$, then $C = ?$",
+    "a": "4",
+    "d": "easy"
+   },
+   {
+    "q": "Exponential growth: $y = 5e^{0.5x}$ has initial value (at $x=0$) of what?",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "A population grows exponentially: $P(t) = P_0 e^{rt}$ with $P_0 = 500$. At $t = 0$, what is $P$?",
+    "a": "500",
+    "d": "easy"
+   },
+   {
+    "q": "Half-life: with $r = -\\ln 2 / T$, if $T = 10$ years then $r \\approx -0.0693$. The DECAY RATE magnitude to 4 decimal places (e.g. 0.0693) is what?",
+    "a": "0.0693",
+    "d": "easy"
+   },
+   {
+    "q": "Separable: $\\frac{dy}{dx} = ky$ with $y(0) = 8$. The solution is $y = Ce^{kx}$, so $C = y(0) = 8$. What is $y(1)$ (decimal 3 places, i.e. $8e^{2}$)?",
+    "a": "59.112",
+    "d": "moderate"
+   },
+   {
+    "q": "Continuous compounding: $A = Pe^{rt}$ with $P = 100$, $r = 0.2$, $t = 2$. Compute $A$ to 2 decimals.",
+    "a": "149.18",
+    "d": "moderate"
+   },
+   {
+    "q": "An exponential model $y = 37e^{3x}$ grows by a factor of $e^{3}$ each unit of $x$. Compute that factor (decimal, 3 places).",
+    "a": "20.086",
+    "d": "moderate"
+   },
+   {
+    "q": "Solve the IVP $y' = 1x$, $y(0) = 2$: integrate to $y = \\frac{}{2}x^2 + C$ with $C = 2$. Then $y(1) = \\frac{1}{2} + 2$. Enter it (decimal).",
+    "a": "2.5",
+    "d": "moderate"
+   },
+   {
+    "q": "A sample of $40$g decays with half-life $10$ years. After $20$ years (two half-lives), how many grams remain?",
+    "a": "10",
+    "d": "moderate"
+   },
+   {
+    "q": "The differential equation $\\frac{dP}{dt} = kP$ describes exponential growth. If $k = 3$ and $P(0) = 10$, then $P(t) = 10e^{3t}$. What is $P'(0)$? ($= k\\cdot10$)",
+    "a": "30",
+    "d": "moderate"
+   },
+   {
+    "q": "The general solution of $y'' = 0$ is $y = mx + b$. How many constants (integrate twice)?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "Doubling: a quantity starts at $4$ and doubles every unit of time. What is its value after $3$ units (three doublings)?",
+    "a": "32",
+    "d": "moderate"
+   },
+   {
+    "q": "Separable equation $\\frac{dy}{dx} = \\frac{x}{y}$ gives $y\\,dy = x\\,dx$, so $\\frac{y^2}{2} = \\frac{x^2}{2} + C$. With $y(1) = 4$: $C = \\frac{16 - 1}{2}$. Enter $C$ (decimal or fraction).",
+    "a": "7.5",
+    "d": "hard"
+   },
+   {
+    "q": "Logistic-ish (just exponential here): $y = y_0 e^{kt}$ with $y_0 = 15$, $k = 3$. The value doubles at $t = \\frac{\\ln 2}{k}$ (decimal 3 places).",
+    "a": "0.231",
+    "d": "hard"
+   },
+   {
+    "q": "The solution to $y' = y$ with $y(0) = 1$ is $y = e^x$. What is $y(1)$ to 3 decimals?",
+    "a": "2.718",
+    "d": "hard"
+   },
+   {
+    "q": "Decay model: $A(t) = 90e^{-1t}$. At $t = 0$, what is $A$?",
+    "a": "90",
+    "d": "hard"
+   },
+   {
+    "q": "A tank drains so that $\\frac{dV}{dt} = -k\\sqrt{V}$ — hard analytic form; skip: with $k = 1$, at $V = 4$ the instantaneous rate is $-1\\sqrt{4}$. Compute it.",
+    "a": "-2",
+    "d": "hard"
+   },
+   {
+    "q": "Bacterial growth: $N = N_0\\cdot2^{t}$ per hour. If $N_0 = 7$ and $t = 3$ hours, $N = ?$ (integer)",
+    "a": "56",
+    "d": "hard"
+   },
+   {
+    "q": "Integrate $y' = e^{1x}$: $y = \\frac{1}{1}e^{1x} + C$. If $C = \\frac{1}{1}$, what is $y(0) = \\frac{2}{1}$? (decimal, 3 places)",
+    "a": "2",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version H-08",
+  "title": "Differential Equations & Growth Models",
+  "questions": [
+   {
+    "q": "The differential equation $y' = 3$ says $y$ grows linearly. The general solution is $y = 3x + C$. If $y(0) = 5$, what is $C$?",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "Solve $y' = ky$: $y = Ce^{kx}$. If $y(0) = 6$, then $C = ?$",
+    "a": "6",
+    "d": "easy"
+   },
+   {
+    "q": "Exponential growth: $y = 5e^{0.5x}$ has initial value (at $x=0$) of what?",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "A population grows exponentially: $P(t) = P_0 e^{rt}$ with $P_0 = 500$. At $t = 0$, what is $P$?",
+    "a": "500",
+    "d": "easy"
+   },
+   {
+    "q": "Half-life: with $r = -\\ln 2 / T$, if $T = 10$ years then $r \\approx -0.0693$. The DECAY RATE magnitude to 4 decimal places (e.g. 0.0693) is what?",
+    "a": "0.0693",
+    "d": "easy"
+   },
+   {
+    "q": "Separable: $\\frac{dy}{dx} = ky$ with $y(0) = 2$. The solution is $y = Ce^{kx}$, so $C = y(0) = 2$. What is $y(1)$ (decimal 3 places, i.e. $2e^{2}$)?",
+    "a": "14.778",
+    "d": "moderate"
+   },
+   {
+    "q": "Continuous compounding: $A = Pe^{rt}$ with $P = 100$, $r = 0.05$, $t = 1$. Compute $A$ to 2 decimals.",
+    "a": "105.13",
+    "d": "moderate"
+   },
+   {
+    "q": "An exponential model $y = 86e^{3x}$ grows by a factor of $e^{3}$ each unit of $x$. Compute that factor (decimal, 3 places).",
+    "a": "20.086",
+    "d": "moderate"
+   },
+   {
+    "q": "Solve the IVP $y' = 2x$, $y(0) = 4$: integrate to $y = \\frac{}{2}x^2 + C$ with $C = 4$. Then $y(1) = \\frac{2}{2} + 4$. Enter it (decimal).",
+    "a": "5",
+    "d": "moderate"
+   },
+   {
+    "q": "A sample of $160$g decays with half-life $10$ years. After $20$ years (two half-lives), how many grams remain?",
+    "a": "40",
+    "d": "moderate"
+   },
+   {
+    "q": "The differential equation $\\frac{dP}{dt} = kP$ describes exponential growth. If $k = 2$ and $P(0) = 10$, then $P(t) = 10e^{2t}$. What is $P'(0)$? ($= k\\cdot10$)",
+    "a": "20",
+    "d": "moderate"
+   },
+   {
+    "q": "The general solution of $y'' = 0$ is $y = mx + b$. How many constants (integrate twice)?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "Doubling: a quantity starts at $8$ and doubles every unit of time. What is its value after $3$ units (three doublings)?",
+    "a": "64",
+    "d": "moderate"
+   },
+   {
+    "q": "Separable equation $\\frac{dy}{dx} = \\frac{x}{y}$ gives $y\\,dy = x\\,dx$, so $\\frac{y^2}{2} = \\frac{x^2}{2} + C$. With $y(2) = 1$: $C = \\frac{1 - 4}{2}$. Enter $C$ (decimal or fraction).",
+    "a": "-1.5",
+    "d": "hard"
+   },
+   {
+    "q": "Logistic-ish (just exponential here): $y = y_0 e^{kt}$ with $y_0 = 18$, $k = 3$. The value doubles at $t = \\frac{\\ln 2}{k}$ (decimal 3 places).",
+    "a": "0.231",
+    "d": "hard"
+   },
+   {
+    "q": "The solution to $y' = y$ with $y(0) = 1$ is $y = e^x$. What is $y(1)$ to 3 decimals?",
+    "a": "2.718",
+    "d": "hard"
+   },
+   {
+    "q": "Decay model: $A(t) = 10e^{-2t}$. At $t = 0$, what is $A$?",
+    "a": "10",
+    "d": "hard"
+   },
+   {
+    "q": "A tank drains so that $\\frac{dV}{dt} = -k\\sqrt{V}$ — hard analytic form; skip: with $k = 3$, at $V = 4$ the instantaneous rate is $-3\\sqrt{4}$. Compute it.",
+    "a": "-6",
+    "d": "hard"
+   },
+   {
+    "q": "Bacterial growth: $N = N_0\\cdot2^{t}$ per hour. If $N_0 = 1$ and $t = 3$ hours, $N = ?$ (integer)",
+    "a": "8",
+    "d": "hard"
+   },
+   {
+    "q": "Integrate $y' = e^{1x}$: $y = \\frac{1}{1}e^{1x} + C$. If $C = \\frac{1}{1}$, what is $y(0) = \\frac{2}{1}$? (decimal, 3 places)",
+    "a": "2",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version I-09",
+  "title": "Differential Equations & Growth Models",
+  "questions": [
+   {
+    "q": "The differential equation $y' = 3$ says $y$ grows linearly. The general solution is $y = 3x + C$. If $y(0) = 5$, what is $C$?",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "Solve $y' = ky$: $y = Ce^{kx}$. If $y(0) = 6$, then $C = ?$",
+    "a": "6",
+    "d": "easy"
+   },
+   {
+    "q": "Exponential growth: $y = 5e^{0.5x}$ has initial value (at $x=0$) of what?",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "A population grows exponentially: $P(t) = P_0 e^{rt}$ with $P_0 = 200$. At $t = 0$, what is $P$?",
+    "a": "200",
+    "d": "easy"
+   },
+   {
+    "q": "Half-life: with $r = -\\ln 2 / T$, if $T = 10$ years then $r \\approx -0.0693$. The DECAY RATE magnitude to 4 decimal places (e.g. 0.0693) is what?",
+    "a": "0.0693",
+    "d": "easy"
+   },
+   {
+    "q": "Separable: $\\frac{dy}{dx} = ky$ with $y(0) = 9$. The solution is $y = Ce^{kx}$, so $C = y(0) = 9$. What is $y(1)$ (decimal 3 places, i.e. $9e^{2}$)?",
+    "a": "66.502",
+    "d": "moderate"
+   },
+   {
+    "q": "Continuous compounding: $A = Pe^{rt}$ with $P = 100$, $r = 0.05$, $t = 3$. Compute $A$ to 2 decimals.",
+    "a": "116.18",
+    "d": "moderate"
+   },
+   {
+    "q": "An exponential model $y = 42e^{3x}$ grows by a factor of $e^{3}$ each unit of $x$. Compute that factor (decimal, 3 places).",
+    "a": "20.086",
+    "d": "moderate"
+   },
+   {
+    "q": "Solve the IVP $y' = 2x$, $y(0) = 5$: integrate to $y = \\frac{}{2}x^2 + C$ with $C = 5$. Then $y(1) = \\frac{2}{2} + 5$. Enter it (decimal).",
+    "a": "6",
+    "d": "moderate"
+   },
+   {
+    "q": "A sample of $160$g decays with half-life $5$ years. After $10$ years (two half-lives), how many grams remain?",
+    "a": "40",
+    "d": "moderate"
+   },
+   {
+    "q": "The differential equation $\\frac{dP}{dt} = kP$ describes exponential growth. If $k = 1$ and $P(0) = 10$, then $P(t) = 10e^{1t}$. What is $P'(0)$? ($= k\\cdot10$)",
+    "a": "10",
+    "d": "moderate"
+   },
+   {
+    "q": "The general solution of $y'' = 0$ is $y = mx + b$. How many constants (integrate twice)?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "Doubling: a quantity starts at $4$ and doubles every unit of time. What is its value after $3$ units (three doublings)?",
+    "a": "32",
+    "d": "moderate"
+   },
+   {
+    "q": "Separable equation $\\frac{dy}{dx} = \\frac{x}{y}$ gives $y\\,dy = x\\,dx$, so $\\frac{y^2}{2} = \\frac{x^2}{2} + C$. With $y(3) = 5$: $C = \\frac{25 - 9}{2}$. Enter $C$ (decimal or fraction).",
+    "a": "8",
+    "d": "hard"
+   },
+   {
+    "q": "Logistic-ish (just exponential here): $y = y_0 e^{kt}$ with $y_0 = 11$, $k = 3$. The value doubles at $t = \\frac{\\ln 2}{k}$ (decimal 3 places).",
+    "a": "0.231",
+    "d": "hard"
+   },
+   {
+    "q": "The solution to $y' = y$ with $y(0) = 1$ is $y = e^x$. What is $y(1)$ to 3 decimals?",
+    "a": "2.718",
+    "d": "hard"
+   },
+   {
+    "q": "Decay model: $A(t) = 40e^{-4t}$. At $t = 0$, what is $A$?",
+    "a": "40",
+    "d": "hard"
+   },
+   {
+    "q": "A tank drains so that $\\frac{dV}{dt} = -k\\sqrt{V}$ — hard analytic form; skip: with $k = 1$, at $V = 4$ the instantaneous rate is $-1\\sqrt{4}$. Compute it.",
+    "a": "-2",
+    "d": "hard"
+   },
+   {
+    "q": "Bacterial growth: $N = N_0\\cdot2^{t}$ per hour. If $N_0 = 3$ and $t = 3$ hours, $N = ?$ (integer)",
+    "a": "24",
+    "d": "hard"
+   },
+   {
+    "q": "Integrate $y' = e^{1x}$: $y = \\frac{1}{1}e^{1x} + C$. If $C = \\frac{1}{1}$, what is $y(0) = \\frac{2}{1}$? (decimal, 3 places)",
+    "a": "2",
+    "d": "hard"
+   }
+  ]
+ },
+ {
+  "id": "Test Version J-010",
+  "title": "Differential Equations & Growth Models",
+  "questions": [
+   {
+    "q": "The differential equation $y' = 1$ says $y$ grows linearly. The general solution is $y = 1x + C$. If $y(0) = 5$, what is $C$?",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "Solve $y' = ky$: $y = Ce^{kx}$. If $y(0) = 6$, then $C = ?$",
+    "a": "6",
+    "d": "easy"
+   },
+   {
+    "q": "Exponential growth: $y = 5e^{0.5x}$ has initial value (at $x=0$) of what?",
+    "a": "5",
+    "d": "easy"
+   },
+   {
+    "q": "A population grows exponentially: $P(t) = P_0 e^{rt}$ with $P_0 = 200$. At $t = 0$, what is $P$?",
+    "a": "200",
+    "d": "easy"
+   },
+   {
+    "q": "Half-life: with $r = -\\ln 2 / T$, if $T = 10$ years then $r \\approx -0.0693$. The DECAY RATE magnitude to 4 decimal places (e.g. 0.0693) is what?",
+    "a": "0.0693",
+    "d": "easy"
+   },
+   {
+    "q": "Separable: $\\frac{dy}{dx} = ky$ with $y(0) = 5$. The solution is $y = Ce^{kx}$, so $C = y(0) = 5$. What is $y(1)$ (decimal 3 places, i.e. $5e^{3}$)?",
+    "a": "100.428",
+    "d": "moderate"
+   },
+   {
+    "q": "Continuous compounding: $A = Pe^{rt}$ with $P = 100$, $r = 0.05$, $t = 2$. Compute $A$ to 2 decimals.",
+    "a": "110.52",
+    "d": "moderate"
+   },
+   {
+    "q": "An exponential model $y = 64e^{1x}$ grows by a factor of $e^{1}$ each unit of $x$. Compute that factor (decimal, 3 places).",
+    "a": "2.718",
+    "d": "moderate"
+   },
+   {
+    "q": "Solve the IVP $y' = 1x$, $y(0) = 3$: integrate to $y = \\frac{}{2}x^2 + C$ with $C = 3$. Then $y(1) = \\frac{1}{2} + 3$. Enter it (decimal).",
+    "a": "3.5",
+    "d": "moderate"
+   },
+   {
+    "q": "A sample of $40$g decays with half-life $20$ years. After $40$ years (two half-lives), how many grams remain?",
+    "a": "10",
+    "d": "moderate"
+   },
+   {
+    "q": "The differential equation $\\frac{dP}{dt} = kP$ describes exponential growth. If $k = 1$ and $P(0) = 10$, then $P(t) = 10e^{1t}$. What is $P'(0)$? ($= k\\cdot10$)",
+    "a": "10",
+    "d": "moderate"
+   },
+   {
+    "q": "The general solution of $y'' = 0$ is $y = mx + b$. How many constants (integrate twice)?",
+    "a": "2",
+    "d": "moderate"
+   },
+   {
+    "q": "Doubling: a quantity starts at $5$ and doubles every unit of time. What is its value after $3$ units (three doublings)?",
+    "a": "40",
+    "d": "moderate"
+   },
+   {
+    "q": "Separable equation $\\frac{dy}{dx} = \\frac{x}{y}$ gives $y\\,dy = x\\,dx$, so $\\frac{y^2}{2} = \\frac{x^2}{2} + C$. With $y(3) = 7$: $C = \\frac{49 - 9}{2}$. Enter $C$ (decimal or fraction).",
+    "a": "20",
+    "d": "hard"
+   },
+   {
+    "q": "Logistic-ish (just exponential here): $y = y_0 e^{kt}$ with $y_0 = 13$, $k = 3$. The value doubles at $t = \\frac{\\ln 2}{k}$ (decimal 3 places).",
+    "a": "0.231",
+    "d": "hard"
+   },
+   {
+    "q": "The solution to $y' = y$ with $y(0) = 1$ is $y = e^x$. What is $y(1)$ to 3 decimals?",
+    "a": "2.718",
+    "d": "hard"
+   },
+   {
+    "q": "Decay model: $A(t) = 80e^{-1t}$. At $t = 0$, what is $A$?",
+    "a": "80",
+    "d": "hard"
+   },
+   {
+    "q": "A tank drains so that $\\frac{dV}{dt} = -k\\sqrt{V}$ — hard analytic form; skip: with $k = 1$, at $V = 4$ the instantaneous rate is $-1\\sqrt{4}$. Compute it.",
+    "a": "-2",
+    "d": "hard"
+   },
+   {
+    "q": "Bacterial growth: $N = N_0\\cdot2^{t}$ per hour. If $N_0 = 4$ and $t = 2$ hours, $N = ?$ (integer)",
+    "a": "16",
+    "d": "hard"
+   },
+   {
+    "q": "Integrate $y' = e^{2x}$: $y = \\frac{1}{2}e^{2x} + C$. If $C = \\frac{1}{2}$, what is $y(0) = \\frac{2}{2}$? (decimal, 3 places)",
+    "a": "1",
+    "d": "hard"
+   }
+  ]
+ }
+];
+  </script>
+</body>
+</html>
