@@ -29,17 +29,13 @@
 
 .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
 .tool { display: flex; flex-direction: column; overflow: hidden; color: var(--ink); grid-column: span 2; }
-.tool.t-learn, .tool.t-practice { grid-column: span 3; }
-.tool.t-cards, .tool.t-import { grid-column: span 2; }
+.tool.t-practice, .tool.t-board, .tool.t-import, .tool.t-ann { grid-column: span 3; }
 .tool-art { height: 180px; background: var(--surface-2); border-bottom: 1px solid var(--line); display: grid; place-items: center; position: relative; overflow: hidden; color: var(--ink); }
 .tool-art svg { width: 82%; height: 80%; overflow: visible; }
 .tool-body { padding: 18px 20px 22px; }
 .tool-body h3 { font-size: 17px; margin-bottom: 6px; }
 .tool-body p { font-size: 14px; line-height: 1.55; }
 
-.art-path .node { fill: var(--surface); stroke: var(--line-2); stroke-width: 2; }
-.art-path .node.done { fill: var(--ink); stroke: var(--ink); }
-.art-path .node.now { fill: var(--accent); stroke: var(--accent); }
 .t-calc .curve { stroke: var(--accent); }
 .t-calc .curve2 { stroke: var(--c-alg2); }
 .t-calc .grid-lines { color: var(--line-2); }
@@ -89,7 +85,8 @@
   .stat { border-top: 1px solid var(--line); }
   .stat:nth-child(-n+2) { border-top: 0; }
   .bento { grid-template-columns: 1fr 1fr; }
-  .tool, .tool.t-learn, .tool.t-practice, .tool.t-cards, .tool.t-import { grid-column: span 1; }
+  .tool, .tool.t-board, .tool.t-import, .tool.t-ann { grid-column: span 1; }
+  .tool.t-practice { grid-column: 1 / -1; }
   .course-row { grid-template-columns: 40px 1fr auto; }
   .course-units { display: none; }
 }
@@ -191,7 +188,6 @@
 @media (max-width: 1100px) { .idea-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 960px) {
   .ap-grid, .solve-sec { grid-template-columns: 1fr; gap: 32px; }
-  .tool.t-ann { grid-column: span 1; }
 }
 @media (max-width: 600px) {
   .idea-grid { grid-template-columns: 1fr; }

@@ -2,7 +2,7 @@
   "name": "mathpath",
   "version": "2.0.0",
   "private": true,
-  "description": "Math study app: AI practice, interactive course, whiteboard checker, graphing calculator, timed tests and shared flashcards.",
+  "description": "Math study app: AI practice, whiteboard checker, graphing calculator, timed tests and shared flashcards.",
   "type": "module",
   "main": "server.js",
   "scripts": {

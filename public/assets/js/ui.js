@@ -93,7 +93,6 @@ store.del('stats'); // XP and streaks were removed; clear what older versions sa
 
 // ── Nav ──────────────────────────────────────────────────────────────────
 export const PAGES = [
-  ['learn', 'Learn', '/learn'],
   ['practice', 'Practice', '/practice'],
   ['whiteboard', 'Whiteboard', '/whiteboard'],
   ['calculator', 'Calculator', '/calculator'],

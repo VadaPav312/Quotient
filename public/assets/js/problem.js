@@ -1,4 +1,4 @@
-// Problem widget shared by Learn, Practice and Tests.
+// Problem widget shared by Practice, Tests and Import.
 // Works with generator problems (trusted TeX) and AI/imported problems
 // (untrusted text with $...$ math), normalized by fromAi().
 import { esc, icon, $, $$, animate, stagger, reduced, shake, h } from './ui.js';
