@@ -14,7 +14,7 @@ $('#chat-clear').innerHTML = icon('refresh');
 let mode = 'ai';
 let history = store.get('practice:history', []); // [{role, content}]
 let aiSet = store.get('practice:set', null); // {title, problems:[raw AI problems]}
-let bankSel = store.get('practice:bank', { course: 'alg1', topic: 'alg1.multi-step', diff: 0 });
+let bankSel = store.get('practice:topic', { course: 'alg1', topic: 'alg1.multi-step', diff: 0 });
 let score = { right: 0, tried: 0 };
 let busy = false;
 
@@ -232,7 +232,7 @@ bc.addEventListener('change', () => { bankSel.course = bc.value; bankSel.topic =
 bt.addEventListener('change', () => { bankSel.topic = bt.value; renderBank(true); });
 
 function renderBank(animateIn = false) {
-  store.set('practice:bank', bankSel);
+  store.set('practice:topic', bankSel);
   score = { right: 0, tried: 0 }; renderScore();
   const t = topicById(bankSel.topic);
   const list = bank(t);

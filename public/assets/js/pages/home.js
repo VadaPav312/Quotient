@@ -1,7 +1,7 @@
 import { initPage, animate, stagger, utils, spring, reduced, $, $$, icon, countUp, esc } from '../ui.js';
 import { createDrawable, createTimeline } from '../../vendor/anime.js';
 import { rich, tex } from '../math.js';
-import { COURSES, TOPICS, BANK_SIZE, courseById, topicById, generate } from '../topics/index.js';
+import { COURSES, TOPICS, BANK_SIZE, topicById, generate } from '../topics/index.js';
 
 initPage('', { footer: true });
 const SVGNS = 'http://www.w3.org/2000/svg';
@@ -232,8 +232,7 @@ ideaCard($('[data-idea="waves"]'), {
 });
 
 // ── Unit map ──────────────────────────────────────────────────────────
-$('#unit-grid').innerHTML = ['alg1', 'geo', 'alg2', 'precalc'].map((id) => {
-  const c = courseById(id);
+$('#unit-grid').innerHTML = COURSES.map((c) => {
   return `<div class="unit-col" style="--c:${c.color}">
     <div class="unit-head" data-reveal><span class="course-swatch" style="background:${c.color}"></span><h3>${esc(c.name)}</h3><span class="faint">${c.units.length} units · ${c.units.reduce((s, u) => s + u.topics.length, 0)} topics</span></div>
     <ol class="unit-list"><span class="unit-rail"><i></i></span>
@@ -242,7 +241,7 @@ $('#unit-grid').innerHTML = ['alg1', 'geo', 'alg2', 'precalc'].map((id) => {
         <div><h4>${esc(u.title)}</h4><div class="unit-topics">${u.topics.map((t) => `<a class="chip chip-outline" href="/practice?topic=${t.id}">${esc(t.title)}</a>`).join('')}</div></div>
       </li>`).join('')}
     </ol>
-    <a class="btn btn-sm unit-go" href="/learn?course=${id}">Open ${esc(c.short)} ${icon('arrow')}</a>
+    <a class="btn btn-sm unit-go" href="/learn?course=${c.id}">Open ${esc(c.short)} ${icon('arrow')}</a>
   </div>`;
 }).join('');
 const rails = $$('.unit-rail i');
@@ -255,7 +254,7 @@ function railProgress() {
 }
 
 // ── Live solver: real course problems, solved step by step ─────────────
-const DEMO = ['alg1.multi-step', 'geo.pythagorean', 'alg2.log-eq', 'precalc.trig-eq', 'alg1.systems', 'geo.circle-eq', 'alg2.radical-eq', 'precalc.law-sines-cosines', 'alg1.solve-quad', 'geo.similar', 'alg2.complex'].filter(topicById);
+const DEMO = ['alg1.multi-step', 'geo.pythagorean', 'alg2.log-eq', 'precalc.trig-eq', 'alg1.systems', 'geo.circle-eq', 'alg2.radical-eq', 'precalc.law-sines-cosines', 'alg1.solve-quad', 'geo.similar', 'alg2.complex', 'calcab.power-rule', 'calcbc.geo-series'].filter(topicById);
 let demoIndex = 0, solverOn = false, solverBusy = false, solverTimer = null;
 function runSolver() {
   if (!solverOn) { solverBusy = false; return; }

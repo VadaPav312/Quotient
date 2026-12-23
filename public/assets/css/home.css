@@ -145,7 +145,7 @@
 .idea .edge { stroke: var(--accent); stroke-width: 2; }
 
 /* ── Unit map ── */
-.unit-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; align-items: start; }
+.unit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 28px; align-items: start; }
 .unit-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
 .unit-head h3 { font-family: var(--serif); font-weight: 400; font-size: 34px; }
 .unit-head .faint { margin-left: auto; font-size: 13px; }
