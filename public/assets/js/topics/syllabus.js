@@ -40,17 +40,17 @@ export const SYLLABUS = {
     ['Probability & Statistics', ['counting', 'perm-comb', 'prob-rules', 'cond-prob', 'normal']]
   ],
   precalc: [
-    ['AP Unit 1A · Functions & Rates of Change', ['domain', 'transformations', 'even-odd', 'increasing', 'ap-rates']],
-    ['AP Unit 1B · Polynomial Functions', ['multiplicity', 'synth-div', 'poly-ineq', 'binomial']],
-    ['AP Unit 1C · Rational Functions & Modeling', ['rational', 'holes', 'slant', 'limits-intro', 'one-sided', 'model-select']],
-    ['AP Unit 2A · Sequences & Exponential Functions', ['seq-recursive', 'seq-models', 'inf-geo', 'exp-model']],
-    ['AP Unit 2B · Logarithmic Functions & Data', ['log-domain', 'exp-log-eq', 'log-model', 'semi-log', 'residuals']],
-    ['AP Unit 3A · Angles, the Unit Circle & Sinusoids', ['radians', 'arc-length', 'ref-angle', 'unit-circle', 'trig-graphs', 'period-amp', 'sinusoid-model']],
-    ['AP Unit 3B · Tangent, Inverse Trig & Identities', ['tan-graphs', 'inverse-trig', 'identities', 'sum-diff', 'double-angle', 'trig-eq']],
-    ['AP Unit 3C · Polar Functions', ['polar', 'polar-convert', 'polar-graphs', 'polar-rates', 'complex-polar']],
-    ['AP Unit 4A · Parametric Functions & Conics', ['parametric', 'parabola-focus', 'ellipse', 'hyperbola', 'conics']],
-    ['AP Unit 4B · Vectors & Triangles', ['vectors', 'dot-product', 'law-sines-cosines', 'tri-area']],
-    ['AP Unit 4C · Matrices', ['matrices', 'determinant', 'matrix-mult', 'matrix-transform']]
+    ['Functions & Rates of Change', ['domain', 'transformations', 'even-odd', 'increasing', 'ap-rates']],
+    ['Polynomial Functions', ['multiplicity', 'synth-div', 'poly-ineq', 'binomial']],
+    ['Rational Functions & Modeling', ['rational', 'holes', 'slant', 'limits-intro', 'one-sided', 'model-select']],
+    ['Sequences & Exponential Functions', ['seq-recursive', 'seq-models', 'inf-geo', 'exp-model']],
+    ['Logarithmic Functions & Data', ['log-domain', 'exp-log-eq', 'log-model', 'semi-log', 'residuals']],
+    ['Angles, the Unit Circle & Sinusoids', ['radians', 'arc-length', 'ref-angle', 'unit-circle', 'trig-graphs', 'period-amp', 'sinusoid-model']],
+    ['Tangent, Inverse Trig & Identities', ['tan-graphs', 'inverse-trig', 'identities', 'sum-diff', 'double-angle', 'trig-eq']],
+    ['Polar Functions', ['polar', 'polar-convert', 'polar-graphs', 'polar-rates', 'complex-polar']],
+    ['Parametric Functions & Conics', ['parametric', 'parabola-focus', 'ellipse', 'hyperbola', 'conics']],
+    ['Vectors & Triangles', ['vectors', 'dot-product', 'law-sines-cosines', 'tri-area']],
+    ['Matrices', ['matrices', 'determinant', 'matrix-mult', 'matrix-transform']]
   ],
   calcab: [
     ['Limits & Continuity', ['limits', 'limit-laws', 'squeeze', 'limits-inf', 'continuity', 'disc-types', 'ivt']],

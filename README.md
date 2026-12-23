@@ -1,6 +1,6 @@
 # Quotient
 
-A math study site for Algebra 1, Geometry, Algebra 2, Precalculus, Calculus AB and Calculus BC. There are no accounts: progress lives in the browser, and shared flashcard decks live in the cloud.
+A high school math study site for Algebra 1, Geometry, Algebra 2 and Precalculus, with Calculus AB and BC for students who take them. There are no accounts: progress lives in the browser, and shared flashcard decks live in the cloud.
 
 | Page | What it does |
 | --- | --- |

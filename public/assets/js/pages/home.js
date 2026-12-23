@@ -41,15 +41,12 @@ function whenVisible(el, on, off) {
 const W = 520, H = 300, X0 = -0.3, X1 = 7, Y0 = -1.25, Y1 = 3.05;
 const px = (x) => ((x - X0) / (X1 - X0)) * W;
 const py = (y) => H - ((y - Y0) / (Y1 - Y0)) * H;
-const f = (x) => 0.9 * Math.sin(x) + 0.18 * x + 0.9;
-const df = (x) => 0.9 * Math.cos(x) + 0.18;
-const F = (x) => -0.9 * Math.cos(x) + 0.09 * x * x + 0.9 * x;
 const pathOf = (g, a = X0, b = X1, n = 160) => {
   let d = '';
   for (let k = 0; k <= n; k++) { const x = a + ((b - a) * k) / n; const y = Math.max(-6, Math.min(9, g(x))); d += `${k ? 'L' : 'M'}${px(x).toFixed(1)} ${py(y).toFixed(1)}`; }
   return d;
 };
-const st = { curve: $('#st-curve'), base: $('#st-base'), approx: $('#st-approx'), line: $('#st-line'), area: $('#st-area'), rects: $('#st-rects'), dots: $('#st-dots'), tex: $('#stage-tex'), read: $('#stage-read') };
+const st = { curve: $('#st-curve'), base: $('#st-base'), approx: $('#st-approx'), line: $('#st-line'), area: $('#st-area'), dots: $('#st-dots'), tex: $('#stage-tex'), read: $('#stage-read') };
 
 (() => {
   let g = '';
@@ -64,80 +61,65 @@ function dot(x, y, cls = '') {
   st.dots.append(c);
   return c;
 }
-function setLine(x, y, m, half = 9) {
-  const a = x - half, b = x + half;
-  st.line.setAttribute('x1', px(a)); st.line.setAttribute('y1', py(y + m * (a - x)));
-  st.line.setAttribute('x2', px(b)); st.line.setAttribute('y2', py(y + m * (b - x)));
-}
 const moveDot = (c, x, y) => { c.setAttribute('cx', px(x)); c.setAttribute('cy', py(y)); };
 const setTex = (src) => { st.tex.innerHTML = tex(src); };
 
 function clearStage() {
-  st.rects.innerHTML = ''; st.dots.innerHTML = '';
-  ['base', 'approx', 'area'].forEach((k) => st[k].setAttribute('d', ''));
+  st.dots.innerHTML = '';
+  ['curve', 'base', 'approx', 'area'].forEach((k) => st[k].setAttribute('d', ''));
   ['x1', 'x2'].forEach((a) => st.line.setAttribute(a, 0)); ['y1', 'y2'].forEach((a) => st.line.setAttribute(a, -10));
-  st.curve.setAttribute('d', pathOf(f));
 }
+const poly = (pts, close = '') => `M${pts.map(([x, y]) => `${px(x).toFixed(1)} ${py(y).toFixed(1)}`).join('L')}${close}`;
 
-// Taylor polynomial of sin about π. t counts terms continuously: t = 2.4
-// means two full terms plus 40% of the third, so the curve morphs smoothly.
-const fact = (n) => (n <= 1 ? 1 : n * fact(n - 1));
-const tterm = (u, k) => (k % 2 ? 1 : -1) * u ** (2 * k + 1) / fact(2 * k + 1);
-function taylor(x, t) {
-  const u = x - Math.PI, whole = Math.floor(t), frac = t - whole;
-  let s = 0;
-  for (let k = 0; k < whole; k++) s += tterm(u, k);
-  return s + frac * tterm(u, whole);
-}
-
+// One scene per core course.
 const SCENES = [
-  { dur: 6200, setup() { // Limits: secant → tangent
-    setTex('f\'(a) = \\lim_{h\\to 0}\\dfrac{f(a+h)-f(a)}{h}');
-    const a = 1.2;
-    dot(a, f(a)); const q = dot(a + 3, f(a + 3), 'hollow');
-    st.line.classList.add('sec');
-    return { from: { h: 3.2 }, to: { h: 0.002 }, ease: 'inOutCubic', draw: ({ h }) => {
-      const m = (f(a + h) - f(a)) / h;
-      moveDot(q, a + h, f(a + h)); setLine(a, f(a), m);
-      st.read.innerHTML = `<span>h = <b>${fx(h)}</b></span><span>slope <b>${fx(m, 3)}</b></span>`;
+  { dur: 6200, setup() { // Algebra 1: slope as rise over run
+    setTex('y = mx + b,\\quad m = \\dfrac{\\text{rise}}{\\text{run}}');
+    const b = 1, x1 = 1, x2 = 3;
+    dot(0, b, 'hollow'); const p = dot(x1, b), q = dot(x2, b);
+    return { from: { m: -0.6 }, to: { m: 0.6 }, ease: 'inOutSine', draw: ({ m }) => {
+      const y = (x) => m * x + b;
+      st.curve.setAttribute('d', pathOf(y, X0, X1, 1));
+      st.base.setAttribute('d', poly([[x1, y(x1)], [x2, y(x1)], [x2, y(x2)]]));
+      moveDot(p, x1, y(x1)); moveDot(q, x2, y(x2));
+      st.read.innerHTML = `<span>rise <b>${fx(m * (x2 - x1))}</b>, run <b>${x2 - x1}</b></span><span class="${m >= 0 ? 'up' : 'down'}">slope <b>${fx(m)}</b></span>`;
     } };
   } },
-  { dur: 7000, setup() { // Derivatives: tangent slides and traces f'
-    setTex('\\dfrac{dy}{dx}\\ \\text{is the slope of the tangent}');
-    const p = dot(0.3, f(0.3));
-    st.line.classList.remove('sec');
-    return { from: { t: 0.3 }, to: { t: 6.6 }, ease: 'inOutSine', draw: ({ t }) => {
-      moveDot(p, t, f(t)); setLine(t, f(t), df(t), 1.3);
-      st.approx.setAttribute('d', pathOf(df, 0.3, t, 120));
-      const m = df(t);
-      st.read.innerHTML = `<span>x = <b>${fx(t)}</b></span><span class="${m >= 0 ? 'up' : 'down'}">f′(x) <b>${fx(m)}</b></span><span class="faint">dashed: f′</span>`;
+  { dur: 6200, setup() { // Geometry: the Pythagorean theorem
+    setTex('a^2 + b^2 = c^2');
+    const x0 = 0.8, y0 = 0, b = 2;
+    const p = dot(x0 + 1, y0); dot(x0, y0 + b);
+    return { from: { a: 1 }, to: { a: 5 }, ease: 'inOutSine', draw: ({ a }) => {
+      const tri = [[x0, y0], [x0 + a, y0], [x0, y0 + b]], s = 0.2;
+      st.area.setAttribute('d', poly(tri, 'Z')); st.curve.setAttribute('d', poly(tri, 'Z'));
+      st.base.setAttribute('d', poly([[x0 + s, y0], [x0 + s, y0 + s], [x0, y0 + s]]));
+      moveDot(p, x0 + a, y0);
+      st.read.innerHTML = `<span>a = <b>${fx(a)}</b>, b = <b>${fx(b)}</b></span><span>c = <b>${fx(Math.hypot(a, b))}</b></span>`;
     } };
   } },
-  { dur: 7200, setup() { // Integrals: Riemann sums
-    setTex('\\int_{0.5}^{6.2} f(x)\\,dx = \\lim_{n\\to\\infty}\\sum_{i=1}^{n} f(x_i)\\,\\Delta x');
-    const a = 0.5, b = 6.2, exact = F(b) - F(a);
-    let lastN = 0;
-    return { from: { k: 0 }, to: { k: 5.99 }, ease: 'linear', draw: ({ k }) => {
-      const n = 4 * 2 ** Math.floor(k);
-      if (n === lastN) return;
-      lastN = n;
-      const dx = (b - a) / n; let sum = 0, html = '';
-      for (let i = 0; i < n; i++) {
-        const x = a + i * dx, y = f(x + dx / 2); sum += y * dx;
-        html += `<rect x="${px(x)}" y="${py(y)}" width="${Math.max(0.6, px(x + dx) - px(x) - (n > 64 ? 0 : 1))}" height="${py(0) - py(y)}"/>`;
-      }
-      st.rects.innerHTML = html;
-      if (!reduced) animate(st.rects.children, { scaleY: [0, 1], duration: 520, delay: stagger(Math.min(24, 380 / n)), ease: 'outExpo' });
-      st.read.innerHTML = `<span>n = <b>${n}</b></span><span>Σ <b>${fx(sum, 3)}</b></span><span class="faint">exact ${fx(exact, 3)}</span>`;
+  { dur: 7000, setup() { // Algebra 2: a parabola's vertex and zeros
+    setTex('y = \\tfrac12(x - h)^2 + k');
+    const v = dot(2, 1), r1 = dot(2, 0, 'hollow'), r2 = dot(2, 0, 'hollow');
+    return { from: { t: 0 }, to: { t: 1 }, ease: 'inOutSine', draw: ({ t }) => {
+      const h = 2 + 2.6 * t, k = 1 - 2 * t, w = k <= 0 ? Math.sqrt(-2 * k) : null;
+      st.curve.setAttribute('d', pathOf((x) => 0.5 * (x - h) ** 2 + k));
+      moveDot(v, h, k);
+      [[r1, -1], [r2, 1]].forEach(([c, s]) => { c.style.opacity = w === null ? 0 : 1; if (w !== null) moveDot(c, h + s * w, 0); });
+      st.read.innerHTML = `<span>vertex <b>(${fx(h)}, ${fx(k)})</b></span><span>${w === null ? 'no real zeros' : `zeros <b>${fx(h - w)}</b>, <b>${fx(h + w)}</b>`}</span>`;
     } };
   } },
-  { dur: 7400, setup() { // Series: Taylor polynomials hug sin x
-    setTex('\\sin x = \\sum_{n=0}^{\\infty} \\dfrac{(-1)^{n+1}(x-\\pi)^{2n+1}}{(2n+1)!}');
-    st.curve.setAttribute('d', pathOf(Math.sin));
-    return { from: { t: 1 }, to: { t: 7 }, ease: 'inOutSine', draw: ({ t }) => {
-      st.approx.setAttribute('d', pathOf((x) => taylor(x, t), X0, X1, 220));
-      const terms = Math.max(1, Math.round(t));
-      st.read.innerHTML = `<span>degree <b>${2 * terms - 1}</b></span><span class="faint">Taylor polynomial at π</span>`;
+  { dur: 7400, setup() { // Precalculus: the unit circle unrolls into a sine wave
+    setTex('y = \\sin\\theta');
+    const cx = 1.1, cy = 1, wx = 2.5, k = 0.68;
+    const p = dot(cx + 1, cy), q = dot(wx, cy);
+    const ring = poly(Array.from({ length: 73 }, (_, i) => [cx + Math.cos(i * Math.PI / 36), cy + Math.sin(i * Math.PI / 36)]), 'Z');
+    return { from: { t: 0 }, to: { t: 2 * Math.PI }, ease: 'linear', draw: ({ t }) => {
+      const x = cx + Math.cos(t), y = cy + Math.sin(t), X = wx + k * t;
+      st.base.setAttribute('d', ring + poly([[cx, cy], [x, y]]));
+      st.approx.setAttribute('d', pathOf((u) => cy + Math.sin((u - wx) / k), wx, X, 120));
+      st.line.setAttribute('x1', px(x)); st.line.setAttribute('x2', px(X)); st.line.setAttribute('y1', py(y)); st.line.setAttribute('y2', py(y));
+      moveDot(p, x, y); moveDot(q, X, y);
+      st.read.innerHTML = `<span>θ = <b>${Math.round(t * 180 / Math.PI)}°</b></span><span>sin θ = <b>${fx(Math.sin(t))}</b></span>`;
     } };
   } }
 ];
@@ -149,11 +131,9 @@ function playScene(i) {
   stage.anim?.pause(); stage.bar?.pause(); clearTimeout(stage.timer);
   tabs.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', String(k === i)); utils.set($('i', b), { scaleX: 0 }); });
   clearStage();
-  st.approx.classList.toggle('deriv', i === 1);
   const sc = SCENES[i], cfg = sc.setup();
   const state = { ...cfg.from };
   if (reduced) { cfg.draw(cfg.to); utils.set($('i', tabs[i]), { scaleX: 1 }); return; }
-  if (i === 0 || i === 3) animate(createDrawable(st.curve), { draw: ['0 0', '0 1'], duration: 900, ease: 'inOutQuart' });
   animate([st.tex, st.read], { opacity: [0, 1], y: [6, 0], duration: 500, ease: 'outExpo' });
   cfg.draw(state);
   stage.bar = animate($('i', tabs[i]), { scaleX: [0, 1], duration: sc.dur + 1700, ease: 'linear' });
@@ -172,11 +152,10 @@ whenVisible($('#stage'), () => {
 }, () => { stage.running = false; stage.anim?.pause(); stage.bar?.pause(); clearTimeout(stage.timer); });
 
 // ── Stats count-up (computed from the real course data) ─────────────────
-const calcTopics = TOPICS.filter((t) => t.course.id.startsWith('calc')).length;
 const statIO = new IntersectionObserver((es) => es.forEach((e) => {
   if (!e.isIntersecting) return;
   statIO.disconnect();
-  [['#st-calc-topics', calcTopics], ['#st-topics', TOPICS.length], ['#st-problems', TOPICS.length * BANK_SIZE]].forEach(([sel, v], i) => setTimeout(() => countUp($(sel), v, { duration: 1400 }), i * 90));
+  [['#st-courses', COURSES.length], ['#st-topics', TOPICS.length], ['#st-problems', TOPICS.length * BANK_SIZE]].forEach(([sel, v], i) => setTimeout(() => countUp($(sel), v, { duration: 1400 }), i * 90));
 }), { threshold: 0.4 });
 statIO.observe($('.stats'));
 
@@ -210,69 +189,63 @@ function ideaCard(card, cfg) {
   });
   card.addEventListener('pointerleave', () => { hovering = false; setTimeout(startIdle, 500); });
 }
-ideaCard($('[data-idea="limit"]'), {
-  x: [-0.6, 2.6], y: [0, 3.8], idle: [0.05, 0.49],
-  init: ({ $: q, path, sx, sy }) => {
-    q('.c').setAttribute('d', path((x) => x + 1));
-    q('.hole').setAttribute('cx', sx(1)); q('.hole').setAttribute('cy', sy(2));
-    const g = q('.guide'); g.setAttribute('x1', sx(1)); g.setAttribute('x2', sx(1)); g.setAttribute('y1', sy(0)); g.setAttribute('y2', sy(2));
-  },
+ideaCard($('[data-idea="systems"]'), {
+  x: [0, 6], y: [0, 4], idle: [0.05, 0.95],
+  init: ({ $: q, path }) => q('.c').setAttribute('d', path((x) => 3.5 - 0.5 * x, 0, 6, 1)),
   draw: ({ $: q, sx, sy, read }, u) => {
-    const x = u < 0.5 ? -0.5 + (u / 0.5) * 1.49 : 2.5 - ((1 - u) / 0.5) * 1.49;
-    q('.pt').setAttribute('cx', sx(x)); q('.pt').setAttribute('cy', sy(x + 1));
-    read.innerHTML = `x = ${fx(x, 3)}, f(x) = <b>${fx(x + 1, 3)}</b> → 2`;
-  }
-});
-ideaCard($('[data-idea="deriv"]'), {
-  x: [-2.3, 2.3], y: [-1.9, 1.9], idle: [0.08, 0.92],
-  init: ({ $: q, path }) => q('.c').setAttribute('d', path((x) => x ** 3 / 3 - x)),
-  draw: ({ $: q, sx, sy, read }, u) => {
-    const x = -2.1 + 4.2 * u, y = x ** 3 / 3 - x, m = x * x - 1, w = 0.75;
+    // y = mx + 0.5 meets y = 3.5 - 0.5x at x = 3 / (m + 0.5)
+    const m = 0.1 + 1.4 * u, x = 3 / (m + 0.5), y = m * x + 0.5, end = Math.min(6, 3.5 / m);
     const t = q('.tan');
-    t.setAttribute('x1', sx(x - w)); t.setAttribute('y1', sy(y - m * w)); t.setAttribute('x2', sx(x + w)); t.setAttribute('y2', sy(y + m * w));
-    t.classList.toggle('neg', m < 0);
+    t.setAttribute('x1', sx(0)); t.setAttribute('y1', sy(0.5)); t.setAttribute('x2', sx(end)); t.setAttribute('y2', sy(m * end + 0.5));
     q('.pt').setAttribute('cx', sx(x)); q('.pt').setAttribute('cy', sy(y));
-    read.innerHTML = `slope = <b>${fx(m)}</b>`;
+    read.innerHTML = `solution <b>(${fx(x)}, ${fx(y)})</b>`;
   }
 });
-ideaCard($('[data-idea="integral"]'), {
-  x: [0, 4.2], y: [0, 2.4], idle: [0.06, 0.97],
-  init: ({ $: q, path }) => q('.c').setAttribute('d', path((x) => 1 + 0.5 * Math.sin(2 * x) + 0.15 * x)),
-  draw: ({ $: q, sx, sy, path, read }, u) => {
-    const g = (x) => 1 + 0.5 * Math.sin(2 * x) + 0.15 * x, G = (x) => x - 0.25 * Math.cos(2 * x) + 0.075 * x * x;
-    const b = 0.05 + 4.1 * u;
-    q('.fill').setAttribute('d', `${path(g, 0, b, 60)}L${sx(b)} ${sy(0)}L${sx(0)} ${sy(0)}Z`);
-    const e = q('.edge'); e.setAttribute('x1', sx(b)); e.setAttribute('x2', sx(b)); e.setAttribute('y1', sy(0)); e.setAttribute('y2', sy(g(b)));
-    read.innerHTML = `area to x = ${fx(b, 1)}: <b>${fx(G(b) - G(0))}</b>`;
+ideaCard($('[data-idea="triangle"]'), {
+  x: [0, 10], y: [0, 5.75], idle: [0.12, 0.88], // equal scales, so the angles look right
+  draw: ({ $: q, sx, sy, read }, u) => {
+    const L = 1, R = 9, x = 10 * u, y = 4.6;
+    const d = `M${sx(L)} ${sy(0)}L${sx(R)} ${sy(0)}L${sx(x)} ${sy(y)}Z`;
+    q('.fill').setAttribute('d', d); q('.c').setAttribute('d', d);
+    q('.pt').setAttribute('cx', sx(x)); q('.pt').setAttribute('cy', sy(y));
+    const deg = (r) => Math.round(r * 180 / Math.PI), A = deg(Math.atan2(y, x - L)), B = deg(Math.atan2(y, R - x));
+    read.innerHTML = `${A}° + ${B}° + ${180 - A - B}° = <b>180°</b>`;
   }
 });
-ideaCard($('[data-idea="series"]'), {
-  x: [0, 1], y: [0, 1.15], idle: [0, 1],
-  init: ({ $: q, sy }) => { const l = q('.one'); l.setAttribute('x1', 10); l.setAttribute('x2', IW - 10); l.setAttribute('y1', sy(1)); l.setAttribute('y2', sy(1)); },
-  draw: ({ $: q, sy, read }, u) => {
-    const n = 1 + Math.round(u * 11), bw = (IW - 40) / 12;
-    let html = '';
-    for (let k = 1; k <= n; k++) { const s = 1 - 2 ** -k; html += `<rect x="${20 + (k - 1) * bw}" y="${sy(s)}" width="${bw - 4}" height="${sy(0) - sy(s)}" rx="3"/>`; }
-    q('.bars').innerHTML = html;
-    read.innerHTML = `½ + ¼ + … (${n} terms) = <b>${fx(1 - 2 ** -n, 4)}</b>`;
+ideaCard($('[data-idea="growth"]'), {
+  x: [0, 4], y: [0, 16], idle: [0.05, 0.95],
+  init: ({ $: q, path }) => q('.c').setAttribute('d', path((x) => 2 ** x)),
+  draw: ({ $: q, sx, sy, read }, u) => {
+    const x = 4 * u, y = 2 ** x, g = q('.guide');
+    g.setAttribute('x1', sx(x)); g.setAttribute('x2', sx(x)); g.setAttribute('y1', sy(0)); g.setAttribute('y2', sy(y));
+    q('.pt').setAttribute('cx', sx(x)); q('.pt').setAttribute('cy', sy(y));
+    read.innerHTML = `2<sup>${fx(x, 1)}</sup> = <b>${fx(y, 1)}</b>`;
+  }
+});
+ideaCard($('[data-idea="waves"]'), {
+  x: [0, 360], y: [-1.3, 1.3], idle: [0, 1],
+  draw: ({ $: q, path, read }, u) => {
+    const b = 1 + 3 * u;
+    q('.c').setAttribute('d', path((x) => Math.sin(b * x * Math.PI / 180), 0, 360, 140));
+    read.innerHTML = `y = sin(${fx(b, 1)}x), period <b>${Math.round(360 / b)}°</b>`;
   }
 });
 
-// ── AP unit map ──────────────────────────────────────────────────────────
-$('#ap-grid').innerHTML = ['precalc', 'calcab', 'calcbc'].map((id) => {
+// ── Unit map ──────────────────────────────────────────────────────────
+$('#unit-grid').innerHTML = ['alg1', 'geo', 'alg2', 'precalc'].map((id) => {
   const c = courseById(id);
-  return `<div class="ap-col" style="--c:${c.color}">
-    <div class="ap-head" data-reveal><span class="course-swatch" style="background:${c.color}"></span><h3>${esc(c.name)}</h3><span class="faint">${c.units.length} units · ${c.units.reduce((s, u) => s + u.topics.length, 0)} topics</span></div>
-    <ol class="ap-units"><span class="ap-rail"><i></i></span>
-      ${c.units.map((u, i) => `<li class="ap-unit" data-reveal>
-        <span class="ap-n">${String(i + 1).padStart(2, '0')}</span>
-        <div><h4>${esc(u.title)}</h4><div class="ap-topics">${u.topics.map((t) => `<a class="chip chip-outline" href="/practice?topic=${t.id}">${esc(t.title)}</a>`).join('')}</div></div>
+  return `<div class="unit-col" style="--c:${c.color}">
+    <div class="unit-head" data-reveal><span class="course-swatch" style="background:${c.color}"></span><h3>${esc(c.name)}</h3><span class="faint">${c.units.length} units · ${c.units.reduce((s, u) => s + u.topics.length, 0)} topics</span></div>
+    <ol class="unit-list"><span class="unit-rail"><i></i></span>
+      ${c.units.map((u, i) => `<li class="unit-item" data-reveal>
+        <span class="unit-n">${String(i + 1).padStart(2, '0')}</span>
+        <div><h4>${esc(u.title)}</h4><div class="unit-topics">${u.topics.map((t) => `<a class="chip chip-outline" href="/practice?topic=${t.id}">${esc(t.title)}</a>`).join('')}</div></div>
       </li>`).join('')}
     </ol>
-    <a class="btn btn-sm ap-go" href="/learn?course=${id}">Open ${esc(c.short)} ${icon('arrow')}</a>
+    <a class="btn btn-sm unit-go" href="/learn?course=${id}">Open ${esc(c.short)} ${icon('arrow')}</a>
   </div>`;
 }).join('');
-const rails = $$('.ap-rail i');
+const rails = $$('.unit-rail i');
 function railProgress() {
   rails.forEach((r) => {
     const box = r.parentElement.getBoundingClientRect();
@@ -281,8 +254,8 @@ function railProgress() {
   });
 }
 
-// ── Live solver: real calculus problems, solved step by step ─────────────
-const DEMO = ['calcab.chain-rule', 'calcab.limits', 'calcab.definite', 'calcbc.lhopital', 'calcab.implicit', 'calcbc.parts', 'calcab.u-sub', 'calcbc.geo-series', 'calcab.tangent', 'calcbc.maclaurin', 'calcab.extrema'].filter(topicById);
+// ── Live solver: real course problems, solved step by step ─────────────
+const DEMO = ['alg1.multi-step', 'geo.pythagorean', 'alg2.log-eq', 'precalc.trig-eq', 'alg1.systems', 'geo.circle-eq', 'alg2.radical-eq', 'precalc.law-sines-cosines', 'alg1.solve-quad', 'geo.similar', 'alg2.complex'].filter(topicById);
 let demoIndex = 0, solverOn = false, solverBusy = false, solverTimer = null;
 function runSolver() {
   if (!solverOn) { solverBusy = false; return; }
@@ -309,7 +282,7 @@ function runSolver() {
 whenVisible($('.solver'), () => { solverOn = true; if (!solverBusy) runSolver(); }, () => { solverOn = false; });
 
 // ── Bento hover animations ───────────────────────────────────────────────
-$('#fc-tex').innerHTML = tex('\\int x^2\\,dx');
+$('#fc-tex').innerHTML = tex('a^2 + b^2 = c^2');
 $('#mini-cal').innerHTML = Array.from({ length: 21 }, (_, i) => `<i class="${[2, 4, 8, 9, 13, 16].includes(i) ? 'on' : ''}${i === 9 ? ' today' : ''}"></i>`).join('');
 $$('.tool').forEach((card) => {
   const draws = $$('.draw', card).map((p) => createDrawable(p)[0]);
@@ -336,9 +309,9 @@ $$('.tool').forEach((card) => {
 
 // ── Course list ──────────────────────────────────────────────────────────
 $('#course-list').innerHTML = COURSES.map((c, i) => `
-  <a class="course-row${c.id.startsWith('calc') ? ' is-calc' : ''}" href="/learn?course=${c.id}">
+  <a class="course-row" href="/learn?course=${c.id}">
     <span class="course-num">${String(i + 1).padStart(2, '0')}</span>
-    <h3><span class="course-swatch" style="background:${c.color}"></span>${c.name}${c.id.startsWith('calc') || c.id === 'precalc' ? '<span class="chip chip-accent">AP</span>' : ''}</h3>
+    <h3><span class="course-swatch" style="background:${c.color}"></span>${c.name}${c.id.startsWith('calc') ? '<span class="chip chip-accent">AP</span>' : ''}</h3>
     <div class="course-units"><b>${c.units.length} units · ${c.units.reduce((s, u) => s + u.topics.length, 0)} topics.</b> ${esc(c.blurb || '')}</div>
     <span class="course-go">${icon('arrow')}</span>
   </a>`).join('');
@@ -355,14 +328,13 @@ const FW = 1000, FH = 260;
 const fg = (x) => 180 - 40 * Math.sin(x / 140) - 18 * Math.sin(x / 47 + 1) - x * 0.03;
 const finPath = (a, b) => { let d = ''; for (let x = a; x <= b; x += 5) d += `${x === a ? 'M' : 'L'}${x} ${fg(x).toFixed(1)}`; return d; };
 $('#fin-curve').setAttribute('d', finPath(0, FW));
-const finArea = (b) => { let s = 0; for (let x = 0; x < b; x += 5) s += (FH - fg(x)) * 5; return s / 1000; };
 function finale() {
   const box = $('#finale').getBoundingClientRect();
   const p = reduced ? 1 : Math.max(0, Math.min(1, (innerHeight - box.top) / box.height));
   const b = Math.max(5, Math.round((p * FW) / 5) * 5);
   $('#fin-area').setAttribute('d', `${finPath(0, b)}L${b} ${FH}L0 ${FH}Z`);
   const e = $('#fin-edge'); e.setAttribute('x1', b); e.setAttribute('x2', b); e.setAttribute('y1', fg(b)); e.setAttribute('y2', FH);
-  $('#fin-read').textContent = p >= 1 ? `∫ total accumulated: ${finArea(FW).toFixed(1)}` : `∫₀ˣ f(t) dt = ${finArea(b).toFixed(1)}`;
+  $('#fin-read').textContent = `x = ${(b / 100).toFixed(1)}, f(x) = ${((FH - fg(b)) / 100).toFixed(2)}`;
 }
 
 let ticking = false;

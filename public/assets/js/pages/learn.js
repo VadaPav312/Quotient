@@ -7,7 +7,7 @@ import { visualFor, mountVisual } from '../visuals/index.js';
 initPage('learn');
 
 const params = new URLSearchParams(location.search);
-let course = courseById(params.get('course')) || courseById(store.get('learn:last')) || courseById('calcab');
+let course = courseById(params.get('course')) || courseById(store.get('learn:last')) || courseById('alg1');
 
 // ── Hearts: 5 max, one regenerates every 20 minutes ──────────────────────
 const MAX_HEARTS = 5, REGEN_MS = 20 * 60 * 1000;

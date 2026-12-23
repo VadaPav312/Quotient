@@ -24,8 +24,8 @@ const plainExact = (k) => ({ '0': '0', '1/2': '1/2', '-1/2': '-1/2', s2: 'sqrt(2
 const plainTan = (k) => ({ '0': '0', '1': '1', '-1': '-1', r3: 'sqrt(3)', '-r3': '-sqrt(3)', i3: 'sqrt(3)/3', '-i3': '-sqrt(3)/3' }[k]);
 
 export default {
-  id: 'precalc', name: 'AP Precalculus', short: 'AP Precalc', color: 'var(--c-precalc)',
-  blurb: 'The full AP Precalculus course: polynomial, rational, exponential, logarithmic, trigonometric and polar functions, then parametrics, vectors and matrices.',
+  id: 'precalc', name: 'Precalculus', short: 'Precalc', color: 'var(--c-precalc)',
+  blurb: 'Polynomial, rational, exponential, logarithmic, trigonometric and polar functions, then parametrics, vectors and matrices.',
   units: [
     { title: 'Functions', topics: [
       T('domain', 'Domain of Functions',

@@ -14,16 +14,16 @@ $('#chat-clear').innerHTML = icon('refresh');
 let mode = 'ai';
 let history = store.get('practice:history', []); // [{role, content}]
 let aiSet = store.get('practice:set', null); // {title, problems:[raw AI problems]}
-let bankSel = store.get('practice:bank', { course: 'calcab', topic: 'calcab.limits', diff: 0 });
+let bankSel = store.get('practice:bank', { course: 'alg1', topic: 'alg1.multi-step', diff: 0 });
 let score = { right: 0, tried: 0 };
 let busy = false;
 
 // Chat ---------------------------------------------------------------------
 const SUGGEST = [
-  'Derivatives with the chain rule, mixed difficulty',
-  '5 integrals like ∫ x·e^(x²) dx (u-substitution)',
-  'Related rates word problems, AP style',
-  'Does Σ 1/n² converge? Give me more series tests'
+  'Multi-step equations, mixed difficulty',
+  '5 problems like x² − 5x + 6 = 0 (factoring)',
+  'Right triangle word problems with sine and cosine',
+  'How do I solve a system by elimination? Give me some to try'
 ];
 function renderLog() {
   log.innerHTML = '';
@@ -203,7 +203,7 @@ function renderAi(animateIn = false) {
   if (!aiSet?.problems?.length) {
     body.innerHTML = `<div class="empty-art">
       <div><h2>Your problems show up here.</h2><p>Tell the generator what you're working on. Every problem comes with a hint and a worked solution.</p>
-      <div class="sample"><div>"Problems like <b>2(x−3) = 4x + 8</b>"</div><div>"Harder <b>u-substitution</b> integrals"</div><div>"10 mixed <b>SOH-CAH-TOA</b> word problems"</div></div>
+      <div class="sample"><div>"Problems like <b>2(x−3) = 4x + 8</b>"</div><div>"Harder <b>factoring</b> problems"</div><div>"10 mixed <b>SOH-CAH-TOA</b> word problems"</div></div>
       <p style="margin-top:28px"><button class="btn" id="go-bank">${icon('book')}Or browse 1,260 prebuilt problems</button></p></div></div>`;
     $('#go-bank').addEventListener('click', () => setMode('bank'));
     return;

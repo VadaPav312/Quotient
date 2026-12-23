@@ -764,11 +764,11 @@ const EXAMPLES = [
   ['Transformations', ['y = a (x - h)^2 + k', 'a = 1', 'h = 0', 'k = 0']],
   ['Sine waves', ['y = A sin(B (x - C))', 'A = 2', 'B = 1', 'C = 0']],
   ['Unit circle', ['x^2 + y^2 = 1', '(cos(t), sin(t))', '(cos(a), sin(a))', 'a = 0.8']],
-  ['Tangent line', ['f(x) = x^3 - 3x', 'y = f(a) + (3a^2 - 3)(x - a)', '(a, f(a))', 'a = 1.5']],
+  ['Slope and intercept', ['y = m x + b', '(0, b)', 'm = 2', 'b = 1']],
   ['Rose curve', ['r = 3 cos(n θ)', 'n = 4']],
   ['Inequalities', ['y > x^2 - 4', 'y < 2 - x']],
   ['Exponential vs log', ['y = e^x', 'y = ln(x)', 'y = x']],
-  ['Riemann idea', ['f(x) = sin(x) + 2', 'y <= f(x)', 'y >= 0']]
+  ['System of equations', ['y = 2x - 1', 'x + y = 5']]
 ];
 $('#examples').addEventListener('click', async () => {
   const pick = await modal({

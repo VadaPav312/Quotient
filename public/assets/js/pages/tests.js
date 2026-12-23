@@ -17,7 +17,7 @@ const MIXES = {
 const LENGTHS = [10, 15, 20, 30];
 
 const allUnits = (id) => courseById(id).units.map((_, i) => i);
-let cfg = store.get('tests:cfg', null) || { course: 'calcab', units: allUnits('calcab'), n: 15, mix: 'balanced' };
+let cfg = store.get('tests:cfg', null) || { course: 'alg1', units: allUnits('alg1'), n: 15, mix: 'balanced' };
 cfg.units = cfg.units.filter((i) => i < courseById(cfg.course).units.length);
 
 function counts(n, mix) {

@@ -373,8 +373,8 @@ export default [
         steps: [`Left: $${L}$. Right: $${R}$.`, L === R ? `Equal: the limit is $${L}$.` : 'Different: the limit does not exist.'] });
     }, 'Thinking the limit must equal $f(c)$. The limit ignores the value at $c$ itself.'),
 
-  // ── AP Precalculus topics ──────────────────────────────────────────────
-  T('ap-rates', 'Rates of Change (AP 1.1–1.3)',
+  // ── Modeling, polar and matrix topics ──────────────────────────────────────────────
+  T('ap-rates', 'Rates of Change',
     'The average rate of change of $f$ on $[a, b]$ is $\\frac{f(b) - f(a)}{b - a}$. If these rates keep growing over equal-length intervals, $f$ is concave up; if they shrink, concave down. Linear functions have a constant rate of change.',
     (r, d) => {
       const co = [r.nz(-3, 3), r.i(-5, 5), r.i(-6, 6)], ev = (x) => co[0] * x * x + co[1] * x + co[2];
@@ -390,7 +390,7 @@ export default [
         steps: [`Differences: $${ys.slice(1).map((y, i) => y - ys[i]).join(', ')}$.`, kind === 'linear' ? 'Constant differences: linear.' : kind === 'up' ? 'Differences grow: concave up.' : 'Differences shrink: concave down.'] });
     }, 'Confusing "increasing" with "concave up". A function can increase while its rate of change decreases.'),
 
-  T('multiplicity', 'Zeros & Multiplicity (AP 1.5)',
+  T('multiplicity', 'Zeros & Multiplicity',
     'If $(x - a)^k$ is a factor of a polynomial, $a$ is a zero of multiplicity $k$. With odd $k$ the graph crosses the $x$-axis; with even $k$ it touches and turns back. A degree-$n$ polynomial has exactly $n$ complex zeros counted with multiplicity.',
     (r, d) => {
       const a = r.nz(-5, 5), b = r.nz(-5, 5), j = r.i(1, 3), k = r.i(1, 3);
@@ -404,7 +404,7 @@ export default [
       return numQ(r, { d, q: `A degree-$${n}$ polynomial with real coefficients has exactly $${real}$ real zeros (counted with multiplicity). How many non-real zeros does it have?`, v: n - real, wrong: [real, n, n - real + 1], hint: 'Non-real zeros come in conjugate pairs.', steps: [`Total $${n}$ zeros; $${n} - ${real} = ${n - real}$ are non-real.`] });
     }, 'Counting a repeated zero once when finding the degree or the total number of zeros.'),
 
-  T('model-select', 'Choosing a Function Model (AP 1.13, 2.5)',
+  T('model-select', 'Choosing a Function Model',
     'Equal input steps with constant differences in output suggest a linear model; constant second differences, quadratic; constant ratios, exponential. Context matters too: repeated percent change is exponential, periodic behavior is sinusoidal.',
     (r, d) => {
       const kind = r.pick(['linear', 'quadratic', 'exponential']), a = r.i(2, 6), b = r.i(1, 9), g = r.pick([2, 3]);
@@ -421,7 +421,7 @@ export default [
       return choiceQ(r, { d, q: `Which type of model best fits this situation? ${ctx[0]}`, a: ans, wrong: ['\\text{linear}', '\\text{quadratic}', '\\text{exponential}', '\\text{sinusoidal}'].filter((w) => w !== ans), hint: 'Constant change, percent change, or repeating?', steps: [`This is ${ctx[1]}.`] });
     }, 'Calling data exponential because it grows fast. Check for a constant ratio.'),
 
-  T('seq-models', 'Sequences as Functions (AP 2.1–2.3)',
+  T('seq-models', 'Sequences as Functions',
     'An arithmetic sequence is a linear function on the integers: $a_n = a_0 + dn$. A geometric sequence is exponential: $g_n = g_0 r^n$. Over equal input steps, linear models add a constant and exponential models multiply by one.',
     (r, d) => {
       const g0 = r.i(2, 9), rr = r.pick([2, 3, 0.5]), n = r.i(2, 5);
@@ -431,7 +431,7 @@ export default [
       return numQ(r, { d, q: `An exponential function has $f(0) = ${g0}$ and $f(${k}) = ${num(v1)}$. Find $f(${2 * k})$.`, v: v1 * rr ** k, wrong: [2 * v1, v1 + (v1 - g0), v1 * rr], hint: 'Equal input steps multiply by the same factor.', steps: [`From $0$ to $${k}$ the output is multiplied by $${num(rr ** k)}$.`, `$f(${2 * k}) = ${num(v1)} \\cdot ${num(rr ** k)} = ${num(v1 * rr ** k)}$.`] });
     }, 'Adding the ratio in a geometric sequence. Geometric sequences multiply.'),
 
-  T('semi-log', 'Semi-Log Plots (AP 2.15)',
+  T('semi-log', 'Semi-Log Plots',
     'On a semi-log plot the $y$-axis is logarithmic. Exponential data $y = ab^x$ appears linear because $\\log y = \\log a + x\\log b$: the slope is $\\log b$ and the intercept is $\\log a$.',
     (r, d) => {
       const a = r.pick([1, 10, 100]), b = r.pick([10, 100, 1000]), lb = Math.log10(b), la = Math.log10(a);
@@ -440,7 +440,7 @@ export default [
       return numQ(r, { d, q: `The semi-log line for $y = ab^x$ is $\\log y = ${lb}x + ${la}$. Find $a$.`, v: a, wrong: [la, b, 10 * a], hint: 'a = 10^intercept.', steps: [`$\\log a = ${la}$, so $a = 10^{${la}} = ${a}$.`] });
     }, 'Reading the slope of the semi-log line as the growth factor. The factor is $10^{\\text{slope}}$.'),
 
-  T('residuals', 'Residuals & Model Validation (AP 2.6)',
+  T('residuals', 'Residuals & Model Validation',
     'A residual is actual minus predicted: $y - \\hat y$. Positive means the model underestimates. A good model has residuals scattered randomly around $0$; a curved residual pattern means the model type is wrong.',
     (r, d) => {
       const m = r.nz(-5, 5), b = r.i(-10, 20), x = r.i(1, 10), e = r.nz(-6, 6), y = m * x + b + e;
@@ -450,7 +450,7 @@ export default [
       return choiceQ(r, { d, q: 'The residual plot for a linear model shows a clear U-shaped pattern. What does this suggest?', a: ans, wrong: ['\\text{the linear model is appropriate}', '\\text{the data has no outliers}', '\\text{the slope is too small}'], hint: 'Patterns in residuals are a warning sign.', steps: ['A curved pattern means the data curves; try a nonlinear model.'] });
     }, 'Computing predicted minus actual. A residual is actual minus predicted.'),
 
-  T('polar-graphs', 'Graphs of Polar Functions (AP 3.14)',
+  T('polar-graphs', 'Graphs of Polar Functions',
     '$r = a\\cos(n\\theta)$ or $a\\sin(n\\theta)$ is a rose with $n$ petals if $n$ is odd and $2n$ petals if $n$ is even. $r = a + b\\cos\\theta$ is a limaçon: a cardioid when $|a| = |b|$, with an inner loop when $|a| < |b|$. $r = a$ is a circle.',
     (r, d) => {
       const n = r.i(2, 7), a = r.i(1, 6);
@@ -460,7 +460,7 @@ export default [
       return choiceQ(r, { d, q: `Identify the graph of $r = ${a} + ${b}\\cos\\theta$.`, a: ans, wrong: ['\\text{a cardioid}', '\\text{a limaçon with an inner loop}', '\\text{a limaçon without an inner loop}', '\\text{a rose curve}', '\\text{a circle}'].filter((w) => w !== ans), hint: 'Compare |a| and |b|.', steps: [`$|a| = ${a}$, $|b| = ${b}$: ${kind}.`] });
     }, 'Giving $n$ petals for even $n$. Even $n$ gives $2n$ petals.'),
 
-  T('polar-rates', 'Rates of Change in Polar (AP 3.15)',
+  T('polar-rates', 'Rates of Change in Polar',
     'For $r = f(\\theta)$, if $r > 0$ and increasing, the point moves away from the origin; if $r > 0$ and decreasing, toward it. If $r < 0$ and decreasing, $|r|$ grows, so the point moves away. Average rate: $\\frac{f(\\beta) - f(\\alpha)}{\\beta - \\alpha}$.',
     (r, d) => {
       const a = r.i(1, 5), b = r.i(1, 5);
@@ -471,7 +471,7 @@ export default [
       return choiceQ(r, { d, q: `For $r = ${a}\\cos\\theta$ on $\\frac\\pi2 < \\theta < \\pi$, $r$ is negative and decreasing. Is the point moving toward or away from the origin?`, a: ans, wrong: ['\\text{moving toward the origin}', '\\text{staying the same distance}', '\\text{cannot tell}'], hint: 'Distance is |r|.', steps: ['$r < 0$ and decreasing means $|r|$ is increasing: moving away.'] });
     }, 'Saying a decreasing $r$ always means moving toward the origin. If $r < 0$, decreasing means farther away.'),
 
-  T('matrix-transform', 'Matrices as Transformations (AP 4.12–4.14)',
+  T('matrix-transform', 'Matrices as Transformations',
     'A $2 \\times 2$ matrix $A$ maps a vector $\\vec v$ to $A\\vec v$. Rotation by $\\theta$: $\\begin{bmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{bmatrix}$. $|\\det A|$ is the area scale factor, and composing transformations multiplies matrices.',
     (r, d) => {
       const v = [r.nz(-6, 6), r.nz(-6, 6)];
