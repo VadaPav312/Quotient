@@ -264,10 +264,9 @@ function setMode(m, animateIn = true) {
   if (m === 'bank') { fillTopics(); renderBank(animateIn); } else renderAi(animateIn);
 }
 
-// Deep links: ?topic=alg1.slope opens the bank there, ?course=calcab at its first topic.
+// Deep link: ?topic=alg1.slope opens the bank there.
 const qp = new URLSearchParams(location.search);
 if (qp.get('topic') && topicById(qp.get('topic'))) { const t = topicById(qp.get('topic')); bankSel = { course: t.course.id, topic: t.id, diff: 0 }; mode = 'bank'; }
-else if (courseById(qp.get('course'))) { bankSel = { course: qp.get('course'), topic: '', diff: 0 }; mode = 'bank'; }
 if (qp.get('q')) input.value = qp.get('q');
 renderLog();
 setMode(mode, true);

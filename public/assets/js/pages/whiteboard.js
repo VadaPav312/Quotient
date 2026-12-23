@@ -41,7 +41,7 @@ function persist() {
   }, 300);
 }
 
-// Problem handoff from Practice.
+// Problem handoff from Practice/Learn.
 const handoff = store.get('whiteboard:handoff', null);
 if (handoff) {
   store.del('whiteboard:handoff');

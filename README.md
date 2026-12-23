@@ -4,6 +4,7 @@ A math study site for Algebra 1, Geometry, Algebra 2, Precalculus, Calculus AB a
 
 | Page | What it does |
 | --- | --- |
+| **Learn** (`/learn`) | A full-year lesson path for each course, taught with visuals. All 276 topics open with an interactive diagram (sliders, an animation and a small challenge), then the rule, then worked examples one step at a time. Three levels per topic, unit checkpoints, jump tests and hearts. The diagrams live in `public/assets/js/visuals/`. |
 | **Practice** (`/practice`) | An AI chat in a sidebar. Paste problems and it writes new ones like them, with hints, AI-graded answers and step-by-step solutions. Also a bank of 1,260 prebuilt problems (14 per topic, 15 topics per course). |
 | **Whiteboard** (`/whiteboard`) | Pen, highlighter, eraser, shapes, pages and undo, with pan and zoom. **Check my work** sends the board to the vision AI and boxes each line that has a mistake. |
 | **Calculator** (`/calculator`) | A graphing calculator in the style of Desmos. It handles functions, sliders, implicit curves, inequalities, polar and parametric graphs, and points, and it finds roots, extrema and intersections. It also has a scientific calculator (deg/rad, history, fractions). |

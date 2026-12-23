@@ -269,7 +269,7 @@ $('#ap-grid').innerHTML = ['precalc', 'calcab', 'calcbc'].map((id) => {
         <div><h4>${esc(u.title)}</h4><div class="ap-topics">${u.topics.map((t) => `<a class="chip chip-outline" href="/practice?topic=${t.id}">${esc(t.title)}</a>`).join('')}</div></div>
       </li>`).join('')}
     </ol>
-    <a class="btn btn-sm ap-go" href="/practice?course=${id}">Practice ${esc(c.short)} ${icon('arrow')}</a>
+    <a class="btn btn-sm ap-go" href="/learn?course=${id}">Open ${esc(c.short)} ${icon('arrow')}</a>
   </div>`;
 }).join('');
 const rails = $$('.ap-rail i');
@@ -317,6 +317,7 @@ $$('.tool').forEach((card) => {
   card.addEventListener('mouseenter', () => {
     if (reduced) return;
     if (draws.length) animate(draws, { draw: ['0 0', '0 1'], duration: 1100, delay: stagger(120), ease: 'inOutQuart' });
+    if (card.classList.contains('t-learn')) animate($$('.node', card), { scale: [0.6, 1], duration: 700, delay: stagger(90), ease: spring({ stiffness: 260, damping: 12 }) });
     if (card.classList.contains('t-board')) animate($('.flag', card), { opacity: [0, 1], scale: [1.3, 1], duration: 500, delay: 1000, ease: 'outBack' });
     if (card.classList.contains('t-tests')) {
       const o = { t: 720 };
@@ -335,7 +336,7 @@ $$('.tool').forEach((card) => {
 
 // ── Course list ──────────────────────────────────────────────────────────
 $('#course-list').innerHTML = COURSES.map((c, i) => `
-  <a class="course-row${c.id.startsWith('calc') ? ' is-calc' : ''}" href="/practice?course=${c.id}">
+  <a class="course-row${c.id.startsWith('calc') ? ' is-calc' : ''}" href="/learn?course=${c.id}">
     <span class="course-num">${String(i + 1).padStart(2, '0')}</span>
     <h3><span class="course-swatch" style="background:${c.color}"></span>${c.name}${c.id.startsWith('calc') || c.id === 'precalc' ? '<span class="chip chip-accent">AP</span>' : ''}</h3>
     <div class="course-units"><b>${c.units.length} units · ${c.units.reduce((s, u) => s + u.topics.length, 0)} topics.</b> ${esc(c.blurb || '')}</div>
