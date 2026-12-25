@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quotient demo video</title>
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/app.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjs@14.9.1/lib/browser/math.js"></script>
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  /* A fixed 1600x900 stage, scaled to fit the window. */
+  #stage { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; transform-origin: 0 0; overflow: hidden; background: var(--bg); isolation: isolate; }
+  /* The site fills the whole picture: a 1440x810 page scaled up to 1600x900. */
+  #window { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; transform: scale(1.11112); transform-origin: 0 0; overflow: hidden; background: var(--bg); opacity: 0; transition: opacity .35s var(--ease); }
+  #window.on { opacity: 1; }
+  #app { width: 1440px; height: 810px; border: 0; display: block; }
+  #cursor { position: absolute; left: 0; top: 0; width: 30px; height: 30px; z-index: 5; pointer-events: none; opacity: 0; transition: opacity .3s; filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); }
+  .ripple { position: absolute; width: 44px; height: 44px; margin: -22px; border-radius: 50%; border: 3px solid var(--accent); pointer-events: none; z-index: 4; }
+  /* Subtitles sit over the picture. */
+  #caption { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 6; width: max-content; max-width: 660px; padding: 9px 20px 10px; border-radius: 12px; background: rgba(17,17,16,.86); color: #fff; font-size: 21px; font-weight: 500; letter-spacing: -.01em; line-height: 1.3; text-align: center; text-wrap: balance; }
+  #caption:empty, #label { display: none; }
+  .card-scene { position: absolute; inset: 0 0 70px; display: grid; place-content: center; justify-items: center; text-align: center; gap: 26px; opacity: 0; transition: opacity .7s var(--ease); pointer-events: none; }
+  .card-scene.on { opacity: 1; }
+  .card-scene h1 { font-size: 124px; max-width: 1300px; }
+  .card-scene .q { font-family: var(--serif); font-size: 84px; line-height: 1.08; }
+  .card-scene .q span { display: block; opacity: 0; transform: translateY(16px); transition: all .8s var(--ease); }
+  .card-scene .q span.on { opacity: 1; transform: none; }
+  .lockup { display: flex; align-items: center; gap: 30px; font-family: var(--serif); font-size: 150px; line-height: 1; letter-spacing: -.025em; }
+  .lockup img { width: 150px; height: 150px; }
+  .facts { display: flex; gap: 64px; } .facts b { display: block; font: 400 72px/1 var(--serif); } .facts span { color: var(--ink-3); font-size: 19px; }
+  .in { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); } .in.on { opacity: 1; transform: none; }
+  .wide { width: 1360px; justify-items: stretch; } .card-scene h2 { font: 400 62px/1.05 var(--serif); letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+  .big { font: 400 330px/.85 var(--serif); letter-spacing: -.04em; }
+  .src { color: var(--ink-3); font-size: 17px; }
+  .cols { width: 1240px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; text-align: left; }
+  .panel { border-radius: 18px; padding: 30px 36px; background: var(--surface); border: 1px solid var(--line); }
+  .panel h3 { font: 400 44px/1 var(--serif); margin: 0 0 18px; } .panel li { font-size: 25px; line-height: 1.65; list-style: none; } .panel ul { margin: 0; padding: 0; }
+  .panel.ai { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .stack { color: var(--ink-2); font: 500 19px var(--mono); }
+  #gen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; text-align: left; }
+  #gen > div { height: 122px; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 13px 18px; } #gen small { display: block; color: var(--ink-3); font: 500 13px var(--mono); margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #gen p { font-size: 17px; line-height: 1.4; margin: 0; }
+  .nums { display: flex; justify-content: center; gap: 90px; } .nums b { display: block; font: 400 70px/1 var(--serif); font-variant-numeric: tabular-nums; } .nums span { color: var(--ink-3); font-size: 18px; }
+  #chk { width: 1160px; border-collapse: collapse; font-size: 28px; background: var(--surface); } #chk td, #chk th { border: 1px solid var(--line); padding: 19px 26px; text-align: center; } #chk th { color: var(--ink-3); font: 500 18px var(--mono); } #chk td:not(:first-child):not(:last-child) { font: 500 24px var(--mono); }
+  #chk .yes { color: var(--good); font-weight: 600; } #chk .no { color: var(--bad); font-weight: 600; } #chk .off { color: var(--bad); }
+  .ink { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; height: 400px; width: 100%; } .ink path { fill: none; stroke: #111110; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; } .ink rect { fill: rgba(220,38,38,.06); stroke: var(--bad); stroke-width: 2.4; }
+  .json { margin: 0; height: 400px; background: #111110; color: #e9e8e2; border-radius: 18px; padding: 28px 32px; font: 500 20px/1.55 var(--mono); text-align: left; overflow: hidden; white-space: pre-wrap; } .json b { color: #ff9b8f; font-weight: 600; }
+  .race { display: grid; gap: 12px; text-align: left; } .race div { display: grid; grid-template-columns: 190px 1fr 230px; gap: 20px; align-items: center; font: 500 18px var(--mono); } .race i { display: block; height: 16px; border-radius: 8px; width: 0; background: var(--ink-4); } .race .w i { background: var(--good); } .race em { font-style: normal; color: var(--ink-3); opacity: 0; transition: opacity .3s; } .race em.on { opacity: 1; } .race .w em { color: var(--good); }
+  #setup { position: fixed; inset: 0; z-index: 20; background: var(--bg); display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center; }
+  #setup h1 { font-size: 64px; } #setup p { max-width: 540px; } #setup .row { justify-content: center; }
+  #count { position: fixed; inset: 0; z-index: 21; background: var(--bg); display: grid; place-content: center; font: 400 180px/1 var(--serif); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="card-scene" id="c-open"><div class="q"><span>10:00 PM.</span><span>Stuck on a problem.</span><span class="muted">Nobody to ask.</span></div></div>
+  <div class="card-scene" id="c-close">
+    <div class="lockup"><img src="/assets/favicon.svg" alt="">Quotient</div>
+    <h1 class="display" style="font-size:60px"><em>Math, made visible.</em></h1>
+    <div class="facts"><div><b>6</b><span>full courses</span></div><div><b>276</b><span>interactive topics</span></div><div><b>∞</b><span>practice problems</span></div><div><b>0</b><span>accounts needed</span></div></div>
+  </div>
+  <div class="card-scene" id="c-stat"><div class="big in">45%</div><h2 class="in" style="max-width:1000px">of American 12th graders score below Basic in math.</h2><p class="src in">The highest share ever recorded. Source: 2024 Nation's Report Card (NAEP), Grade 12 Mathematics</p></div>
+  <div class="card-scene wide" id="c-built" style="justify-self:center;left:120px;right:120px;width:auto">
+    <h2 class="in">How it's built</h2>
+    <div class="cols"><div class="panel in"><h3>Code, where math must be right</h3><ul><li>276 lessons and visuals</li><li>Problems, tests and solutions</li><li>Answer checking</li><li>Graphing engine</li></ul></div><div class="panel ai in"><h3>AI, where code can't go</h3><ul><li>Reading handwriting</li><li>Explaining the mistake</li><li>Practice from your own words</li><li>Turning worksheets into quizzes</li></ul></div></div>
+    <div class="stack in">HTML · CSS · JavaScript · KaTeX · math.js · Node · Vercel · Gemini · Cerebras · Upstash</div>
+  </div>
+  <div class="card-scene wide" id="c-engine" style="left:120px;right:120px;width:auto">
+    <h2 class="in">One generator for every topic</h2><div id="gen" class="in"></div>
+    <div class="nums"><div class="in"><b id="gen-n">0</b><span>made live during this scene</span></div><div class="in"><b>248,400</b><span>checked in our tests</span></div><div class="in"><b>0</b><span>failures</span></div></div>
+  </div>
+  <div class="card-scene wide" id="c-checker" style="left:120px;right:120px;width:auto"><h2 class="in">Same math, any form</h2><table id="chk" class="in"></table></div>
+  <div class="card-scene wide" id="c-vision" style="left:120px;right:120px;width:auto">
+    <h2 class="in">From ink to answer</h2><div class="cols"><svg class="ink in" viewBox="0 0 640 400"></svg><pre class="json in"></pre></div>
+    <div class="race in"><div><span>First model</span><i></i><em>slow, cancelled</em></div><div class="w"><span>Second model</span><i></i><em>✓ first good answer</em></div></div>
+  </div>
+  <div id="window"><iframe id="app" allow="autoplay" title="Quotient"></iframe><svg id="cursor" viewBox="0 0 24 24"><path d="M4 2l15 11.5-6.6.9L9 21z" fill="#111110" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+  <span id="label"></span><div id="caption"></div>
+</div>
+<div id="setup">
+  <h1 class="display">Quotient demo</h1>
+  <p class="muted" id="status" role="status">Getting the narration ready…</p>
+  <div class="row"><button class="btn btn-primary btn-lg" id="rec" disabled>Record video</button><button class="btn btn-lg" id="play" disabled>Just play</button></div>
+  <label class="row faint"><input type="checkbox" id="music" checked> Quiet background music</label>
+  <p class="faint" style="font-size:13.5px">Record video asks to share this tab. Choose this tab; the sound is added for you, and the video downloads when it ends. Press Esc to stop early.</p>
+</div>
+<div id="count" hidden></div>
+<script type="module" src="/demo/player.js"></script>
+</body>
+</html>

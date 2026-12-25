@@ -387,6 +387,20 @@ function exportImage({ mime = 'image/jpeg', maxSide = 1600, pad = 30, quality = 
 
 // ── Check my work ──────────────────────────────────────────────────────────────────
 function clearResults() { if (results) { results = null; drawMarks(); } }
+// If the AI left out where a line is, find it from the ink: strokes that overlap
+// vertically form a row. Only used when the rows match the lines it read.
+function fillBoxes(steps, f) {
+  if (steps.every((s) => s.box)) return steps;
+  const rows = [];
+  for (const b of page().items.map((it) => bounds([it])).filter(Boolean).sort((a, z) => a.y0 - z.y0)) {
+    const r = rows[rows.length - 1];
+    if (r && b.y0 <= r.y1) { r.x0 = Math.min(r.x0, b.x0); r.x1 = Math.max(r.x1, b.x1); r.y1 = Math.max(r.y1, b.y1); }
+    else rows.push({ ...b });
+  }
+  if (rows.length !== steps.length) return steps;
+  const X = (x) => ((x - f.x0) / f.w) * 1000, Y = (y) => ((y - f.y0) / f.h) * 1000;
+  return steps.map((s, i) => (s.box ? s : { ...s, box: [Y(rows[i].y0), X(rows[i].x0), Y(rows[i].y1), X(rows[i].x1)] }));
+}
 function drawMarks() {
   if (!results) { marks.innerHTML = ''; return; }
   const f = results.frame;
@@ -437,7 +451,7 @@ checkBtn.addEventListener('click', async () => {
   try {
     const problem = page().trusted ? pView.textContent.trim() : page().problem;
     const res = await vision('whiteboard', { image: { mime: 'image/jpeg', data: img.url.split(',')[1] }, problem });
-    results = { ...res, frame: img.frame, active: null };
+    results = { ...res, steps: fillBoxes(res.steps, img.frame), frame: img.frame, active: null };
     renderResults();
     sound(res.verdict === 'correct' ? 'done' : 'bad');
   } catch (e) {

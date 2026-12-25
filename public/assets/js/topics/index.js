@@ -61,13 +61,15 @@ export function tidy(s) {
     .replace(/\^\{1\}/g, '');
 }
 
-// Generate one problem. Degenerate draws (gen returns null) retry with a new seed.
+// Generate one problem. Degenerate draws (gen returns null, or tidying makes two
+// choices identical) retry with a new seed.
 export function generate(topic, seed, d) {
-  for (let k = 0; k < 25; k++) {
+  for (let k = 0; k < 500; k++) {
     const p = topic.gen(rng(hashStr(topic.id) ^ Math.imul(seed + k * 104729, 2654435761)), d);
     if (!p) continue;
     const choices = p.choices.map(tidy);
     const key = tidy(p.key);
+    if (new Set(choices).size !== choices.length) continue;
     return { ...p, q: tidy(p.q), a: tidy(p.a), key, choices, steps: p.steps.map(tidy), hint: tidy(p.hint), topic: topic.id, seed, d };
   }
   throw new Error(`Generator failed: ${topic.id}`);

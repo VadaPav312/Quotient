@@ -35,6 +35,10 @@ app.post('/api/ai', express.json({ limit: '200kb' }), route((m, q, b) => ai(b), 
 app.post('/api/vision', express.json({ limit: '12mb' }), route((m, q, b) => vision(b), () => 'vision'));
 app.all('/api/decks', express.json({ limit: '600kb' }), route(decks, (m) => (m === 'GET' ? 'deckRead' : 'deckWrite')));
 
+// The demo video page (npm start, then /demo). Local only.
+const { demo } = await import('./demo/server.js');
+app.use('/demo', demo);
+
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
 app.use((req, res) => res.status(404).sendFile(path.join(__dirname, 'public', '404.html')));
 
@@ -44,5 +48,6 @@ app.listen(PORT, () => {
   console.log(`\nQuotient running at http://localhost:${PORT}`);
   console.log(`  CEREBRAS_API_KEY  ${ok('CEREBRAS_API_KEY')}  (AI practice, solutions, imports)`);
   console.log(`  GEMINI_API_KEY    ${ok('GEMINI_API_KEY')}  (whiteboard check, image/PDF scans)`);
+  console.log(`  Demo video        http://localhost:${PORT}/demo  (ElevenLabs voice: ${ok('ELEVENLABS_API_KEY')})`);
   console.log(`  Deck storage      ${storeMode}${storeMode === 'file' ? ' (local only: add Upstash keys to share decks)' : ''}\n`);
 });

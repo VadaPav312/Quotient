@@ -233,6 +233,7 @@ export default [
       if (d === 2) { const k = r.nz(-4, 4); // find k with <u0,u1>·<k, w> = 0 → choose w so integer
         const w = u[0] * r.nz(-3, 3); const kk = (-u[1] * w) / u[0];
         return numQ(r, { d, q: `Find $k$ so that $\\langle ${u.join(', ')} \\rangle$ and $\\langle k, ${w} \\rangle$ are orthogonal.`, v: kk, wrong: [-kk, (u[1] * w) / (u[0] || 1) + k * 0 + 1, w], hint: 'Set the dot product to 0.', steps: [`$${u[0]}k + ${u[1]}(${w}) = 0$.`, `$k = ${num(kk)}$.`] }); }
+      if (u[0] * v[1] === u[1] * v[0]) return null; // parallel: no real angle to find, and rounding can break acos
       const th = r1(Math.acos(dot / (Math.hypot(...u) * Math.hypot(...v))) / DEG);
       return numQ(r, { d, q: `Find the angle between $\\langle ${u.join(', ')} \\rangle$ and $\\langle ${v.join(', ')} \\rangle$ to the nearest tenth of a degree.`, v: th, wrong: [r1(180 - th), r1(90 - th > 0 ? 90 - th : th / 2), r1(th + 10)], hint: 'cos θ = u·v / (|u||v|).', steps: [`$\\mathbf u \\cdot \\mathbf v = ${dot}$; $|\\mathbf u| = ${num(Math.hypot(...u), 3)}$, $|\\mathbf v| = ${num(Math.hypot(...v), 3)}$.`, `$\\theta \\approx ${num(th)}^\\circ$.`] });
     }, 'Cross-multiplying components. Multiply $x$ with $x$ and $y$ with $y$.'),

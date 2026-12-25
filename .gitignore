@@ -39,3 +39,7 @@ temp/
 tmp/
 # --- LOCAL DECK STORE (dev fallback when Upstash keys are absent) ---
 data/
+
+# --- DEMO VIDEO (generated voice clips and saved AI answers) ---
+demo/.cache/
+demo/*.mp4
