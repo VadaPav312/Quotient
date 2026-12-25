@@ -280,30 +280,52 @@ function runSolver() {
 }
 whenVisible($('.solver'), () => { solverOn = true; if (!solverBusy) runSolver(); }, () => { solverOn = false; });
 
-// ── Bento hover animations ───────────────────────────────────────────────
+// ── Tool tiles ───────────────────────────────────────────────────────────
+// Each tile has one timeline that ends on the tile's resting picture. It plays
+// when the tile scrolls into view and again on hover, never cutting itself off.
 $('#fc-tex').innerHTML = tex('a^2 + b^2 = c^2');
-$('#mini-cal').innerHTML = Array.from({ length: 21 }, (_, i) => `<i class="${[2, 4, 8, 9, 13, 16].includes(i) ? 'on' : ''}${i === 9 ? ' today' : ''}"></i>`).join('');
-$$('.tool').forEach((card) => {
-  const draws = $$('.draw', card).map((p) => createDrawable(p)[0]);
-  if (draws.length && !reduced) utils.set(draws, { draw: '0 1' });
-  card.addEventListener('mouseenter', () => {
-    if (reduced) return;
-    if (draws.length) animate(draws, { draw: ['0 0', '0 1'], duration: 1100, delay: stagger(120), ease: 'inOutQuart' });
-    if (card.classList.contains('t-learn')) animate($$('.node', card), { scale: [0.6, 1], duration: 700, delay: stagger(90), ease: spring({ stiffness: 260, damping: 12 }) });
-    if (card.classList.contains('t-board')) animate($('.flag', card), { opacity: [0, 1], scale: [1.3, 1], duration: 500, delay: 1000, ease: 'outBack' });
-    if (card.classList.contains('t-tests')) {
-      const o = { t: 720 };
-      animate($('.ring', card), { strokeDashoffset: [239, 0], duration: 1400, ease: 'inOutQuad' });
-      animate(o, { t: 0, duration: 1400, ease: 'inOutQuad', onUpdate: () => { $('.ring-text', card).textContent = `${Math.floor(o.t / 60)}:${String(Math.floor(o.t % 60)).padStart(2, '0')}`; } });
-    }
-    if (card.classList.contains('t-cards')) animate($('.fc1', card), { rotateY: [0, 180, 360], duration: 1200, ease: 'inOutQuart' });
-    if (card.classList.contains('t-import')) {
-      animate($('.scan', card), { top: ['10px', '110px', '10px'], duration: 1600, ease: 'inOutSine' });
-      animate($$('.doc-out b', card), { x: [-10, 0], opacity: [0, 1], delay: stagger(120, { start: 700 }), duration: 500, ease: 'outExpo' });
-    }
-    if (card.classList.contains('t-practice')) animate($$('.bubble, .mini-cards span', card), { y: [10, 0], opacity: [0, 1], delay: stagger(110), duration: 500, ease: 'outExpo' });
-    if (card.classList.contains('t-ann')) animate($$('.mini-cal i', card), { scale: [0.4, 1], opacity: [0, 1], delay: stagger(22, { grid: [7, 3], from: 9 }), duration: 500, ease: 'outBack' });
-  });
+const bouncy = spring({ stiffness: 260, damping: 14 });
+const TILES = {
+  't-learn': (tl, q, draws) => tl
+    .add(draws, { draw: ['0 0', '0 1'], duration: 1100, ease: 'inOutQuad' }, 150)
+    .add(q('.node'), { scale: [0, 1], ease: bouncy, delay: stagger(380) }, 0),
+  't-practice': (tl, q) => tl
+    .add(q('.bubble.me'), { y: [12, 0], opacity: [0, 1], duration: 500 }, 0)
+    .add(q('.bubble.ai'), { y: [12, 0], opacity: [0, 1], duration: 500 }, 550)
+    .add(q('.mini-cards span'), { y: [12, 0], opacity: [0, 1], duration: 500, delay: stagger(110) }, 950),
+  't-board': (tl, q, draws) => tl
+    .add(draws, { draw: ['0 0', '0 1'], duration: 220, delay: stagger(95), ease: 'inOutQuad' }, 0)
+    .add(q('.flag'), { opacity: [0, 1], scale: [1.35, 1], duration: 500, ease: 'outBack' }, '+=150'),
+  't-calc': (tl, q, draws) => tl
+    .add(draws, { draw: ['0 0', '0 1'], duration: 1200, delay: stagger(350), ease: 'inOutQuad' }, 0),
+  't-tests': (tl, q) => {
+    // 16 minutes on the clock, resting with 12:00 (three quarters) left.
+    const clock = { t: 960 }, text = q('.ring-text')[0];
+    tl.add(q('.ring'), { strokeDashoffset: [0, 60], duration: 1600, ease: 'inOutQuad' }, 0)
+      .add(clock, { t: [960, 720], duration: 1600, ease: 'inOutQuad', onUpdate: () => {
+        const s = Math.round(clock.t);
+        text.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      } }, 0);
+  },
+  't-cards': (tl, q) => tl
+    .add(q('.fc1'), { rotateY: [0, 180], duration: 750, ease: 'inOutQuad' }, 150)
+    .add(q('.fc1'), { rotateY: [180, 360], duration: 750, ease: 'inOutQuad' }, 1650),
+  't-import': (tl, q) => tl
+    .add(q('.scan'), { y: [0, 96], duration: 850, ease: 'inOutSine' }, 0)
+    .add(q('.scan'), { y: [96, 0], duration: 850, ease: 'inOutSine' }, 850)
+    .add(q('.doc-arrow'), { x: [-8, 0], opacity: [0, 1], duration: 400 }, 850)
+    .add(q('.doc-out b'), { x: [-12, 0], opacity: [0, 1], duration: 500, delay: stagger(130) }, 1050)
+};
+if (!reduced) $$('.tool').forEach((card) => {
+  const build = TILES[Object.keys(TILES).find((c) => card.classList.contains(c))];
+  if (!build) return;
+  const q = (sel) => $$(sel, card);
+  let playing = false;
+  const tl = createTimeline({ autoplay: false, defaults: { ease: 'outExpo' }, onComplete: () => { playing = false; } });
+  build(tl, q, q('.draw').map((p) => createDrawable(p)[0]));
+  const play = () => { if (!playing) { playing = true; tl.restart(); } };
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) play(); }, { threshold: 0.4 }).observe(card);
+  card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') play(); });
 });
 
 // ── Course list ──────────────────────────────────────────────────────────

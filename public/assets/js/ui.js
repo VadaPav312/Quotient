@@ -99,8 +99,7 @@ export const PAGES = [
   ['calculator', 'Calculator', '/calculator'],
   ['tests', 'Tests', '/tests'],
   ['flashcards', 'Flashcards', '/flashcards'],
-  ['import', 'Import', '/import'],
-  ['announcements', 'Announcements', '/announcements']
+  ['import', 'Import', '/import']
 ];
 
 
@@ -167,7 +166,9 @@ export function initPage(active, { footer = false } = {}) {
     const batch = entries.filter((e) => e.isIntersecting).map((e) => e.target);
     if (!batch.length) return;
     batch.forEach((el) => io.unobserve(el));
-    animate(batch, { opacity: [0, 1], y: [18, 0], duration: 800, delay: stagger(60), ease: 'outExpo' });
+    // CSS transitions on transform (hover cards) would lag behind each frame.
+    batch.forEach((el) => { el.style.transition = 'none'; });
+    animate(batch, { opacity: [0, 1], y: [18, 0], duration: 800, delay: stagger(60), ease: 'outExpo', onComplete: () => batch.forEach((el) => { el.style.transition = ''; }) });
   }, { rootMargin: '0px 0px -6% 0px' });
   const watch = (el) => {
     if (el.dataset.revealed) return;

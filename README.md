@@ -47,4 +47,3 @@ If you change `lib/csp.js`, run `npm run sync-headers` to regenerate the headers
 - `public/assets/js/topics/`: one seeded generator per topic. Each returns a question, answer, 4 choices, hint and worked steps at difficulty 1 to 3.
 - `public/assets/js/math.js`: answer checking for numbers, sets, points, expressions (checked by evaluating at random points), complex numbers and text.
 - `lib/`: server code shared by `server.js` (local Express) and `api/*.js` (Vercel). It holds the prompts, the LLM clients, deck storage, rate limits and a same-origin guard. System prompts never leave the server.
-- The old site is kept in `_legacy/` (excluded from deploys) in case you want anything back.

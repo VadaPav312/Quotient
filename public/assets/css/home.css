@@ -29,10 +29,9 @@
 
 .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
 .tool { display: flex; flex-direction: column; overflow: hidden; color: var(--ink); grid-column: span 2; }
-.tool.t-learn, .tool.t-practice { grid-column: span 3; }
-.tool.t-cards, .tool.t-import { grid-column: span 2; }
+.tool.t-learn, .tool.t-practice, .tool.t-cards, .tool.t-import { grid-column: span 3; }
 .tool-art { height: 180px; background: var(--surface-2); border-bottom: 1px solid var(--line); display: grid; place-items: center; position: relative; overflow: hidden; color: var(--ink); }
-.tool-art svg { width: 82%; height: 80%; overflow: visible; }
+.tool-art svg { width: 82%; height: 144px; overflow: visible; }
 .tool-body { padding: 18px 20px 22px; }
 .tool-body h3 { font-size: 17px; margin-bottom: 6px; }
 .tool-body p { font-size: 14px; line-height: 1.55; }
@@ -43,7 +42,8 @@
 .t-calc .curve { stroke: var(--accent); }
 .t-calc .curve2 { stroke: var(--c-alg2); }
 .t-calc .grid-lines { color: var(--line-2); }
-.t-board .flag { stroke: var(--bad); opacity: 0; }
+.t-board .flag { stroke: var(--bad); }
+.art-path .node, .t-board .flag { transform-box: fill-box; transform-origin: center; }
 .t-tests .ring { color: var(--ink); }
 .ring-text { font-family: var(--mono); font-size: 15px; font-weight: 600; fill: var(--ink); }
 
@@ -55,8 +55,12 @@
 .mini-cards span { flex: 1; height: 26px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); }
 
 .cards-art .fc { position: absolute; width: 190px; height: 112px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line-2); display: grid; place-items: center; font-family: var(--serif); font-size: 22px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.cards-art { perspective: 900px; }
 .cards-art .fc2 { transform: rotate(-5deg) translate(-10px, 4px); }
 .cards-art .fc3 { transform: rotate(6deg) translate(12px, 6px); }
+.cards-art .fc1 { transform-style: preserve-3d; }
+.cards-art .face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.cards-art .face.back { transform: rotateY(180deg); font-size: 19px; }
 
 .doc-art { display: flex; align-items: center; justify-content: center; gap: 18px; }
 .doc { width: 92px; height: 120px; background: var(--surface); border: 1px solid var(--line-2); border-radius: 8px; padding: 14px 12px; display: flex; flex-direction: column; gap: 9px; position: relative; overflow: hidden; }
@@ -89,7 +93,8 @@
   .stat { border-top: 1px solid var(--line); }
   .stat:nth-child(-n+2) { border-top: 0; }
   .bento { grid-template-columns: 1fr 1fr; }
-  .tool, .tool.t-learn, .tool.t-practice, .tool.t-cards, .tool.t-import { grid-column: span 1; }
+  .tool, .tool.t-practice, .tool.t-cards, .tool.t-import { grid-column: span 1; }
+  .tool.t-learn { grid-column: 1 / -1; }
   .course-row { grid-template-columns: 40px 1fr auto; }
   .course-units { display: none; }
 }
@@ -166,12 +171,6 @@
 .solve-sec .section-title { margin: 12px 0 16px; }
 .solve-sec p.muted { font-size: 17px; line-height: 1.6; max-width: 440px; }
 
-/* ── Announcements tile ── */
-.mini-cal { display: grid; grid-template-columns: repeat(7, 22px); gap: 5px; }
-.mini-cal i { width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--line-2); background: var(--surface); }
-.mini-cal i.on { background: var(--c-geo); border-color: transparent; opacity: .75; }
-.mini-cal i.today { background: var(--accent); opacity: 1; }
-
 /* ── Finale ── */
 .finale { margin-top: 40px; border-top: 1px solid var(--line); overflow: hidden; }
 .finale-inner { position: relative; min-height: 420px; display: flex; align-items: center; padding-top: 72px; padding-bottom: 72px; }
@@ -187,7 +186,6 @@
 @media (max-width: 1100px) { .idea-grid, .unit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 960px) {
   .unit-grid, .solve-sec { grid-template-columns: 1fr; gap: 32px; }
-  .tool.t-ann { grid-column: span 1; }
 }
 @media (max-width: 600px) {
   .idea-grid { grid-template-columns: 1fr; }
