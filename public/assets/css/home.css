@@ -36,14 +36,11 @@
 .tool-body h3 { font-size: 17px; margin-bottom: 6px; }
 .tool-body p { font-size: 14px; line-height: 1.55; }
 
-.art-path .node { fill: var(--surface); stroke: var(--line-2); stroke-width: 2; }
-.art-path .node.done { fill: var(--ink); stroke: var(--ink); }
-.art-path .node.now { fill: var(--accent); stroke: var(--accent); }
 .t-calc .curve { stroke: var(--accent); }
 .t-calc .curve2 { stroke: var(--c-alg2); }
 .t-calc .grid-lines { color: var(--line-2); }
 .t-board .flag { stroke: var(--bad); }
-.art-path .node, .t-board .flag { transform-box: fill-box; transform-origin: center; }
+.t-board .flag { transform-box: fill-box; transform-origin: center; }
 .t-tests .ring { color: var(--ink); }
 .ring-text { font-family: var(--mono); font-size: 15px; font-weight: 600; fill: var(--ink); }
 
@@ -150,19 +147,16 @@
 .idea .edge { stroke: var(--accent); stroke-width: 2; }
 
 /* ── Unit map ── */
-.unit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 28px; align-items: start; }
+.unit-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 56px 28px; align-items: start; }
 .unit-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
 .unit-head h3 { font-family: var(--serif); font-weight: 400; font-size: 34px; }
-.unit-head .faint { margin-left: auto; font-size: 13px; }
+.unit-head .faint { flex-basis: 100%; font-size: 13px; color: var(--ink-2); }
 .unit-list { list-style: none; margin: 0; padding: 0 0 0 22px; position: relative; display: flex; flex-direction: column; }
 .unit-rail { position: absolute; left: 4px; top: 8px; bottom: 8px; width: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
 .unit-rail i { position: absolute; inset: 0; background: var(--c); transform: scaleY(0); transform-origin: top; transition: transform .15s linear; }
-.unit-item { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.unit-item { display: grid; grid-template-columns: 30px 1fr; gap: 6px; padding: 11px 0; border-bottom: 1px solid var(--line); }
 .unit-n { font-family: var(--mono); font-size: 12px; color: var(--ink-3); padding-top: 3px; }
-.unit-item h4 { font-size: 16px; margin-bottom: 8px; }
-.unit-topics { display: flex; flex-wrap: wrap; gap: 6px; }
-.unit-topics .chip { font-size: 12px; color: var(--ink-2); transition: background .15s, color .15s, border-color .15s; }
-.unit-topics .chip:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.unit-item h4 { font-size: 15px; line-height: 1.35; font-weight: 550; }
 .unit-go { margin-top: 16px; }
 .unit-go svg { width: 14px; height: 14px; }
 
@@ -193,3 +187,20 @@
   .stage-read { flex-direction: row; gap: 10px; align-items: center; }
   .stage-tabs button { font-size: 12px; padding: 7px 2px; }
 }
+
+/* Learn tile: topics filling with colour */
+.art-atlas .at { fill: var(--sunken); }
+.art-atlas .af { fill: currentColor; opacity: .22; transform-box: fill-box; transform-origin: bottom; }
+.art-atlas .al { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* For teachers */
+.teach { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; margin-top: 120px; }
+.teach-copy .muted { margin: 16px 0 24px; max-width: 460px; }
+.teach-art { padding: 22px; }
+.ta-row { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 8px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.ta-head { border-top: 0; padding-top: 0; font-size: 13px; color: var(--ink-2); }
+.ta-row b { font-weight: 550; }
+.ta-row i { font-style: normal; font-weight: 600; font-size: 13px; text-align: center; padding: 4px 0; border-radius: 6px; }
+.ta-row .s { background: #dcf1e4; color: #0d5c38; } .ta-row .o { background: #fdf0d2; color: #7a4a00; } .ta-row .l { background: #fbdedb; color: #9c1f1f; }
+.teach-art .tip { margin-top: 12px; }
+@media (max-width: 860px) { .teach { grid-template-columns: 1fr; gap: 28px; margin-top: 80px; } }

@@ -106,3 +106,5 @@
   .flip { height: 300px; }
   .flip-face { font-size: 20px; }
 }
+
+@media (max-width: 600px) { .share-box { flex-wrap: wrap; } .share-code { flex: 1 1 60%; font-size: 17px; letter-spacing: .06em; overflow-wrap: anywhere; } }

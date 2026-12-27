@@ -6,8 +6,18 @@ import { rich, tex, check, normalize, specFromAi } from './math.js';
 
 // Display helpers ---------------------------------------------------------
 export const qHtml = (p) => rich(p.q, { trusted: p.src !== 'ai' });
-export const choiceHtml = (p, c) => (p.src === 'ai' ? rich(c) : tex(c));
-export const answerHtml = (p) => (p.src === 'ai' ? rich(p.a) : tex(p.a));
+// A generator answer that is one \text{...} group is a sentence: shown as normal
+// text so it can wrap (KaTeX would keep it on one line).
+function sentence(c) {
+  if (!c?.startsWith('\\text{') || !c.endsWith('}')) return null;
+  const s = c.slice(6, -1);
+  let depth = 0;
+  for (const ch of s) { if (ch === '{') depth++; if (ch === '}' && --depth < 0) return null; }
+  return s;
+}
+const show = (c) => { const s = sentence(c); return s == null ? tex(c) : rich(s, { trusted: true }); };
+export const choiceHtml = (p, c) => (p.src === 'ai' ? rich(c) : show(c));
+export const answerHtml = (p) => (p.src === 'ai' ? rich(p.a) : show(p.a));
 export const stepsHtml = (p) => `<div class="steps">${p.steps.map((s) => `<div class="step">${rich(s, { trusted: p.src !== 'ai' })}</div>`).join('')}</div>`;
 
 // AI / import problem → app problem shape.

@@ -1,6 +1,7 @@
 import { initPage, animate, stagger, reduced, $, $$, h, icon, esc, store, toast, confirmDialog, fmtTime, sound, countUp, segmented, setBar } from '../ui.js';
 import { rich } from '../math.js';
 import { COURSES, courseById, fresh } from '../topics/index.js';
+import { trackTest, flush } from '../track.js';
 import { answerWidget, qHtml, answerHtml, choiceHtml, stepsHtml } from '../problem.js';
 
 initPage('tests');
@@ -8,7 +9,7 @@ const view = $('#view');
 
 // Seconds per question by difficulty; calculus questions get extra time.
 const SECS = { 1: 60, 2: 105, 3: 165 };
-const COURSE_FACTOR = { alg1: 1, geo: 1, alg2: 1.1, precalc: 1.15, calcab: 1.25, calcbc: 1.3 };
+const COURSE_FACTOR = { alg1: 1, geo: 1, alg2: 1.1, precalc: 1.15, calcab: 1.25, calcbc: 1.3, stats: 1.3 };
 const MIXES = {
   warmup: { label: 'Warm-up', w: [0.6, 0.35, 0.05], blurb: 'Mostly easy, a few medium.' },
   balanced: { label: 'Balanced', w: [0.3, 0.45, 0.25], blurb: 'Like a real unit test.' },
@@ -259,6 +260,8 @@ function finish() {
   hist.unshift({ title: T.title, course: T.course, pct, right, n: T.n, used, at: Date.now() });
   store.set('tests:history', hist.slice(0, 30));
   store.del('tests:active');
+  trackTest({ title: T.title, course: T.course, used, at: Date.now(), marks: T.qs.map((q, i) => [q.topicId, marks[i] === 'right' ? 1 : 0]) });
+  flush().catch(() => {});
   sound('done');
   renderResults({ ...T, marks, right, pct, used });
   T = null;

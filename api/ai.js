@@ -1,3 +1,3 @@
-import { vercel } from '../lib/vercel.js';
+import { endpoint } from '../lib/http.js';
 import { ai } from '../lib/handlers.js';
-export default vercel((m, q, body) => ai(body));
+export default endpoint({ POST: { run: ai, bucket: 'ai' } });

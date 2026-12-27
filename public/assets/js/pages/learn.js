@@ -1,180 +1,131 @@
-import { initPage, animate, stagger, utils, spring, reduced, $, $$, h, icon, esc, store, modal, segmented, setBar, countUp, sound, shake, fmtTime, toast } from '../ui.js';
+// Learn: an atlas of topics. Every topic is a tile showing its own picture,
+// grey at first. Colour rises in quarters:
+//   1/4  Explore: see it, read the rule, work two examples   key "<topic>:0"
+//   2/4, 3/4, 4/4  Climb: adaptive practice, one line at a time   keys ":1" ":2" ":3"
+// Finished topics come back for a quick check after 3, 7, 21 and 60 days.
+import { initPage, animate, stagger, utils, reduced, $, $$, h, icon, esc, store, modal, segmented, setBar, countUp, sound, toast } from '../ui.js';
 import { rich } from '../math.js';
-import { COURSES, courseById, generate, fresh } from '../topics/index.js';
+import { COURSES, courseById, topicById, generate, fresh } from '../topics/index.js';
 import { answerWidget, qHtml, answerHtml, stepsHtml, revealSteps, typeable, INPUT_TIPS } from '../problem.js';
-import { visualFor, mountVisual } from '../visuals/index.js';
+import { visualFor, mountVisual, thumb } from '../visuals/index.js';
+import { trackAnswer, trackDone, trackReview, flush } from '../track.js';
 
 initPage('learn');
 
+const DAY = 86_400_000, GAPS = [3, 7, 21, 60], CLIMB = 3;
 const params = new URLSearchParams(location.search);
-let course = courseById(params.get('course')) || courseById(store.get('learn:course')) || courseById('alg1');
+const wanted = topicById(params.get('topic') || '');
+let course = wanted?.course || courseById(params.get('course')) || courseById(store.get('learn:course')) || courseById('alg1');
 
-// ── Hearts: 5 max, one regenerates every 20 minutes ──────────────────────
-const MAX_HEARTS = 5, REGEN_MS = 20 * 60 * 1000;
-function hearts() {
-  const s = store.get('hearts', { n: MAX_HEARTS, ts: Date.now() });
-  if (s.n < MAX_HEARTS) {
-    const gained = Math.floor((Date.now() - s.ts) / REGEN_MS);
-    if (gained > 0) { s.n = Math.min(MAX_HEARTS, s.n + gained); s.ts += gained * REGEN_MS; store.set('hearts', s); }
-  } else s.ts = Date.now();
-  return s;
+// ── Progress ─────────────────────────────────────────────────────────────
+// { done: {key: true}, review: {topicId: {due, gap}}, at: {topicId: level} }
+const prog = (c = course) => ({ done: {}, review: {}, at: {}, ...store.get(`learn:${c.id}`, {}) });
+const saveProg = (p, c = course) => store.set(`learn:${c.id}`, p);
+// Quarters filled, 0 to 4. Work saved by the old lesson path counts too.
+const quarters = (t, p = prog(t.course)) => { for (let n = 3; n >= 0; n--) if (p.done[`${t.id}:${n}`]) return n + 1; return 0; };
+const topicsIn = (c) => c.units.flatMap((u) => u.topics);
+const dueTopics = (p = prog()) => topicsIn(course).filter((t) => quarters(t, p) === 4 && p.review[t.id]?.due <= Date.now()).sort((a, b) => p.review[a.id].due - p.review[b.id].due);
+
+function mark(t, n) {
+  const p = prog(t.course), key = `${t.id}:${n}`;
+  if (p.done[key]) return;
+  p.done[key] = true;
+  trackDone(key);
+  if (n === 3) schedule(p, t, GAPS[0]);
+  saveProg(p, t.course);
 }
-function setHearts(n) { const s = hearts(); if (s.n >= MAX_HEARTS && n < MAX_HEARTS) s.ts = Date.now(); s.n = Math.max(0, Math.min(MAX_HEARTS, n)); store.set('hearts', s); }
-
-// ── Progress model ───────────────────────────────────────────────────────
-const prog = () => store.get(`learn:${course.id}`, { done: {} });
-const saveProg = (p) => store.set(`learn:${course.id}`, p);
-function nodesOf(c) {
-  const list = [];
-  c.units.forEach((u, ui) => {
-    u.topics.forEach((t) => [1, 2, 3].forEach((level) => list.push({ key: `${t.id}:${level}`, type: 'lesson', unit: ui, topic: t, level })));
-    list.push({ key: `cp:${ui}`, type: 'checkpoint', unit: ui, topics: u.topics });
-  });
-  return list;
+function schedule(p, t, gap) {
+  const due = Date.now() + gap * DAY;
+  p.review[t.id] = { due, gap };
+  trackReview(t.id, due, gap);
 }
-const isDone = (key) => !!prog().done[key];
 
-// ── Path rendering ───────────────────────────────────────────────────────
-const ZIG = [50, 34, 22, 34, 50, 66, 78, 66];
-function renderPath() {
+// ── The wall ─────────────────────────────────────────────────────────────
+const frac = (q) => (q === 4 ? 'Done' : q ? `${q}/4` : 'New');
+const pips = (q) => `<span class="pips" aria-hidden="true">${[1, 2, 3, 4].map((k) => `<i class="${k <= q ? 'on' : ''}"></i>`).join('')}</span>`;
+const picture = (t, q) => `<span class="tile-pic" data-q="${q}">${thumb(t.id)}<span class="veil"></span></span>`;
+
+function renderWall(anim = true) {
   store.set('learn:course', course.id);
-  $('#course-title').textContent = course.name;
   document.documentElement.style.setProperty('--course', course.color);
-  const nodes = nodesOf(course);
-  const firstOpen = nodes.findIndex((n) => !isDone(n.key));
-  const path = $('#path');
-  path.innerHTML = course.units.map((u, ui) => {
-    const unitNodes = nodes.map((n, i) => ({ ...n, i })).filter((n) => n.unit === ui);
-    const unitLocked = unitNodes[0].i > firstOpen && firstOpen !== -1;
-    return `
-      <section class="unit${unitLocked ? ' locked' : ''}" data-unit="${ui}">
-        <div class="unit-head" data-reveal>
-          <div><p class="eyebrow">Unit ${ui + 1}</p><h2>${esc(u.title)}</h2></div>
-          <div class="row">
-            ${unitLocked ? `<button class="btn btn-sm" data-jump="${ui}">${icon('bolt')}Jump here</button>` : ''}
-            <button class="btn btn-sm" data-guide="${ui}">${icon('book')}Guidebook</button>
-          </div>
-        </div>
-        <div class="nodes">
-          <svg class="path-svg"><path d=""/></svg>
-          ${unitNodes.map((n, k) => {
-            const state = isDone(n.key) ? 'done' : n.i === firstOpen ? 'open' : 'locked';
-            const x = ZIG[k % ZIG.length];
-            const ic = n.type === 'checkpoint' ? 'trophy' : state === 'done' ? 'check' : state === 'locked' ? 'lock' : n.level === 1 ? 'star' : n.level === 2 ? 'bolt' : 'flame';
-            const label = n.type === 'checkpoint' ? 'Unit checkpoint' : (n.level === 1 ? n.topic.title : '');
-            return `<div class="node-row">
-              <button class="node ${state}${n.type === 'checkpoint' ? ' checkpoint' : ''}" style="left:${x}%" data-i="${n.i}" aria-label="${esc(n.type === 'checkpoint' ? `Unit ${ui + 1} checkpoint` : `${n.topic.title}, level ${n.level}`)}">
-                ${state === 'open' ? '<span class="node-ring"></span><span class="start-tag">START</span>' : ''}
-                ${icon(ic)}
-                ${n.type === 'lesson' ? `<span class="lvl">${n.level}</span>` : ''}
-              </button>
-              ${label ? `<span class="node-label" style="${x > 50 ? `right:calc(${100 - x}% + 50px)` : `left:calc(${x}% + 50px)`}">${esc(label)}</span>` : ''}
-            </div>`;
-          }).join('')}
-        </div>
-      </section>`;
+  $('#course-title').textContent = course.name;
+  const p = prog(), due = new Set(dueTopics(p).map((t) => t.id));
+  $('#wall').innerHTML = course.units.map((u, ui) => {
+    const full = u.topics.filter((t) => quarters(t, p) === 4).length;
+    return `<section class="unit" data-unit="${ui}" aria-labelledby="u${ui}">
+      <header class="unit-head">
+        <span class="unit-no" aria-hidden="true">${ui + 1}</span>
+        <div class="unit-name"><h2 id="u${ui}">${esc(u.title)}</h2><p class="faint">${full} of ${u.topics.length} finished</p></div>
+        <button class="btn btn-sm btn-ghost" data-guide="${ui}">${icon('book')}Notes</button>
+        <button class="btn btn-sm" data-mix="${ui}">${icon(p.done[`cp:${ui}`] ? 'check' : 'shuffle')}Mixed set</button>
+      </header>
+      <div class="tiles">${u.topics.map((t) => {
+        const q = quarters(t, p), d = due.has(t.id);
+        return `<button class="tile" data-t="${t.id}" aria-label="${esc(t.title)}, ${q} of 4 quarters${d ? ', due for a quick check' : ''}">
+          ${picture(t, q)}
+          <span class="tile-text"><span class="tile-name">${esc(t.title)}</span><span class="tile-meta">${pips(q)}<span>${d ? '<b class="due">Quick check due</b>' : frac(q)}</span></span></span>
+        </button>`;
+      }).join('')}</div>
+    </section>`;
   }).join('');
-  requestAnimationFrame(drawConnectors);
-  animate($$('.node', path), { scale: [0.6, 1], opacity: [0, 1], delay: stagger(18), ease: spring({ stiffness: 240, damping: 15 }) });
-  $$('.unit-head', path).forEach((el) => { el.style.opacity = 1; });
-  const ring = $('.node-ring', path);
-  if (ring && !reduced) animate(ring, { scale: [1, 1.18], opacity: [0.5, 0], duration: 1600, loop: true, ease: 'outQuad' });
-  const tag = $('.start-tag', path);
-  if (tag && !reduced) animate(tag, { y: [0, -5, 0], duration: 1600, loop: true, ease: 'inOutSine' });
-  renderSide(nodes);
+  renderNext(p);
+  renderSide(p);
+  if (anim && !reduced) animate($$('.tile', $('.unit')), { opacity: [0, 1], y: [14, 0], delay: stagger(28), duration: 600, ease: 'outExpo' });
 }
-function drawConnectors() {
-  $$('.nodes').forEach((wrap) => {
-    const box = wrap.getBoundingClientRect();
-    const pts = $$('.node', wrap).map((n) => { const r = n.getBoundingClientRect(); return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top]; });
-    let d = '';
-    pts.forEach(([x, y], i) => {
-      if (!i) { d = `M${x} ${y}`; return; }
-      const [px, py] = pts[i - 1];
-      const my = (py + y) / 2;
-      d += ` C ${px} ${my}, ${x} ${my}, ${x} ${y}`;
-    });
-    $('path', wrap).setAttribute('d', d);
-  });
-}
-window.addEventListener('resize', drawConnectors);
 
-function renderSide(nodes) {
-  const hs = hearts();
-  $('#s-hearts').textContent = hs.n;
-  $('#s-lessons').textContent = nodes.filter((n) => n.type !== 'checkpoint' && isDone(n.key)).length;
-  $('#s-units').textContent = course.units.filter((_, ui) => nodes.filter((n) => n.unit === ui).every((n) => isDone(n.key))).length;
-  $('#heart-tip').textContent = hs.n < MAX_HEARTS ? `Next heart in ${fmtTime((REGEN_MS - (Date.now() - hs.ts)) / 1000)}.` : 'Hearts are full.';
-  const done = nodes.filter((n) => isDone(n.key)).length;
-  $('#prog-text').textContent = `${Math.round((done / nodes.length) * 100)}%`;
-  setBar($('#prog-bar'), done / nodes.length);
+// What to do now: a topic already started, else the first new one.
+function nextTopic(p = prog()) {
+  const all = topicsIn(course), last = topicById(store.get('learn:last') || '');
+  if (last && last.course === course && quarters(last, p) < 4) return last;
+  return all.find((t) => { const q = quarters(t, p); return q > 0 && q < 4; }) || all.find((t) => !quarters(t, p)) || null;
+}
+function renderNext(p) {
+  const t = nextTopic(p), due = dueTopics(p), all = topicsIn(course), full = all.filter((x) => quarters(x, p) === 4).length;
+  const q = t ? quarters(t, p) : 0;
+  $('#next').innerHTML = `
+    ${t ? `<button class="next-card" data-t="${t.id}">${picture(t, q)}<span class="next-text"><span class="eyebrow">${q ? 'Carry on' : 'Start here'}</span><span class="next-name">${esc(t.title)}</span><span class="muted">${q ? `${q} of 4 quarters filled. Keep climbing.` : 'Begin with a picture you can move.'}</span><span class="next-go">${q ? 'Continue' : 'Open'}${icon('arrow')}</span></span></button>`
+      : `<div class="next-card"><span class="next-text"><span class="eyebrow">All done</span><span class="next-name">Every topic in ${esc(course.name)} is finished.</span><span class="muted">Quick checks will keep it fresh.</span></span></div>`}
+    <div class="next-side">
+      <div class="next-stat"><span class="big-frac"><b id="n-full">${full}</b><i></i><b>${all.length}</b></span><span class="muted">topics finished<br>in ${esc(course.name)}</span></div>
+      <div class="next-stat">${due.length ? `<button class="btn btn-primary btn-block" id="review-btn">${icon('clock')}Quick check: ${Math.min(5, due.length)} question${due.length > 1 ? 's' : ''}</button>` : `<span class="muted next-note">${full ? 'No quick checks due today. Finished topics come back after 3, 7, 21 and 60 days, so you don\'t forget them.' : 'Pick any tile to begin. Nothing is locked, so follow the order or jump to what your class is doing.'}</span>`}</div>
+    </div>`;
+  $('#review-btn')?.addEventListener('click', () => startReview());
+}
+function renderSide(p) {
   $('#side-units').innerHTML = course.units.map((u, ui) => {
-    const un = nodes.filter((n) => n.unit === ui);
-    const d = un.filter((n) => isDone(n.key)).length;
-    return `<button class="side-unit" data-scroll="${ui}"><span class="course-swatch" style="background:${d === un.length ? course.color : 'var(--line-2)'}"></span>${esc(u.title)}<span class="mini">${d}/${un.length}</span></button>`;
+    const got = u.topics.reduce((s, t) => s + quarters(t, p), 0), f = got / (u.topics.length * 4);
+    return `<button class="side-unit" data-scroll="${ui}"><span class="side-fill" style="--f:${Math.round(f * 100)}%"></span><span>${esc(u.title)}</span></button>`;
   }).join('');
 }
 
-// Course switcher
 $('#course-seg').innerHTML = COURSES.map((c) => `<button data-value="${c.id}" class="${c.id === course.id ? 'on' : ''}">${c.short}</button>`).join('');
+const showTab = () => { const seg = $('#course-seg'), on = $('button.on', seg); seg.scrollLeft = on.offsetLeft - (seg.clientWidth - on.offsetWidth) / 2; };
+requestAnimationFrame(showTab);
 segmented($('#course-seg'), (id) => {
   course = courseById(id);
   history.replaceState(null, '', `?course=${id}`);
-  animate('#path', { opacity: [1, 0], y: [0, 10], duration: 160, ease: 'inQuad', onComplete: () => { renderPath(); animate('#path', { opacity: [0, 1], y: [10, 0], duration: 500, ease: 'outExpo' }); } });
+  showTab();
+  scrollTo({ top: 0, behavior: 'instant' });
+  renderWall();
+});
+$('main').addEventListener('click', (e) => {
+  const hit = (sel) => e.target.closest(sel);
+  if (hit('[data-guide]')) return openNotes(+hit('[data-guide]').dataset.guide);
+  if (hit('[data-mix]')) return startMix(+hit('[data-mix]').dataset.mix);
+  if (hit('[data-scroll]')) return $(`.unit[data-unit="${hit('[data-scroll]').dataset.scroll}"]`).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  if (hit('[data-t]')) return openTopic(topicById(hit('[data-t]').dataset.t));
 });
 
-// Path interactions
-$('#path').addEventListener('click', (e) => {
-  const g = e.target.closest('[data-guide]');
-  if (g) return openGuide(+g.dataset.guide);
-  const j = e.target.closest('[data-jump]');
-  if (j) return confirmJump(+j.dataset.jump);
-  const n = e.target.closest('.node');
-  if (n) return openNode(+n.dataset.i, n);
-});
-$('#side-units').addEventListener('click', (e) => {
-  const b = e.target.closest('[data-scroll]');
-  if (b) $(`.unit[data-unit="${b.dataset.scroll}"]`).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-});
-
-function closePop() { const p = $('.node-pop'); if (p) p.remove(); }
-document.addEventListener('click', (e) => { if (!e.target.closest('.node-pop, .node')) closePop(); });
-function openNode(i, el) {
-  closePop();
-  const nodes = nodesOf(course);
-  const n = nodes[i];
-  const firstOpen = nodes.findIndex((x) => !isDone(x.key));
-  const state = isDone(n.key) ? 'done' : i === firstOpen ? 'open' : 'locked';
-  const title = n.type === 'checkpoint' ? `Unit ${n.unit + 1} checkpoint` : n.topic.title;
-  const sub = n.type === 'checkpoint' ? '12 questions across the whole unit.' : `Level ${n.level} of 3 · ${['Learn the idea', 'Build fluency', 'Harder problems'][n.level - 1]}`;
-  const hs = hearts();
-  let action;
-  if (state === 'locked') action = `<p>Finish the lessons before this to unlock it.</p><button class="btn btn-block" data-act="jump">${icon('bolt')}Take a jump test</button>`;
-  else if (hs.n === 0) action = `<p>You're out of hearts. Next one in ${fmtTime((REGEN_MS - (Date.now() - hs.ts)) / 1000)}.</p><button class="btn btn-primary btn-block" data-act="review">Earn hearts with a review</button>`;
-  else action = `<button class="btn btn-primary btn-block" data-act="start">${state === 'done' ? 'Practice again' : 'Start'}</button>`;
-  const pop = h(`<div class="node-pop"><h4>${esc(title)}</h4><p>${sub}</p>${action}</div>`);
-  const wrap = el.closest('.nodes');
-  wrap.style.position = 'relative';
-  wrap.append(pop);
-  const rowTop = el.parentElement.offsetTop + el.offsetTop + el.offsetHeight + 14;
-  const left = Math.min(Math.max(el.offsetLeft + el.offsetWidth / 2 - 140, 0), wrap.offsetWidth - 280);
-  pop.style.top = `${rowTop}px`;
-  pop.style.left = `${left}px`;
-  animate(pop, { opacity: [0, 1], y: [-8, 0], scale: [0.97, 1], duration: 350, ease: 'outExpo' });
-  pop.addEventListener('click', (e) => {
-    const a = e.target.closest('[data-act]')?.dataset.act;
-    if (!a) return;
-    closePop();
-    if (a === 'start') startLesson(n.type === 'checkpoint' ? { kind: 'checkpoint', node: n } : { kind: 'lesson', node: n, again: state === 'done' });
-    if (a === 'jump') confirmJump(n.unit, i);
-    if (a === 'review') startLesson({ kind: 'review' });
-  });
+const tipHtml = (t) => (t.tip ? `<div class="pitfall"><p class="eyebrow">Common mistake</p><div class="rich">${rich(t.tip, { trusted: true })}</div></div>` : '');
+function addVisual(slot, topicId, opts) {
+  const v = visualFor(topicId);
+  if (v) mountVisual(slot, v, opts);
 }
 
-function openGuide(ui) {
+function openNotes(ui) {
   const u = course.units[ui];
   modal({
-    title: `Unit ${ui + 1}: ${u.title}`, width: 640,
+    title: `Notes: ${u.title}`, width: 660,
     body: u.topics.map((t) => {
       const ex = generate(t, 1, 1);
       return `<div class="guide-topic"><h4>${esc(t.title)}</h4><div data-viz="${t.id}"></div><div class="rich">${rich(t.summary, { trusted: true })}</div>
@@ -185,99 +136,94 @@ function openGuide(ui) {
   });
 }
 
-async function confirmJump(ui, targetIndex) {
-  const ok = await modal({
-    title: `Jump to Unit ${ui + 1}?`, width: 440,
-    body: `<p class="muted">Pass a 10-question test on everything before Unit ${ui + 1} to skip ahead. You can miss up to 3. Hearts aren't used.</p>`,
-    actions: [{ label: 'Cancel', value: false, cls: 'btn-ghost' }, { label: 'Start jump test', value: true, cls: 'btn-primary' }]
+// A new topic opens straight into its picture. A started one asks what to do.
+async function openTopic(t) {
+  store.set('learn:last', t.id);
+  const p = prog(t.course), q = quarters(t, p);
+  if (!q) return startExplore(t);
+  const go = await modal({
+    title: t.title, width: 520,
+    body: `<div class="topic-sheet">${picture(t, q)}
+      <ol class="quarter-list">${['Explore the picture and the rule', 'Climb past the first line', 'Climb past the second line', 'Reach the top'].map((s, k) => `<li class="${k < q ? 'on' : ''}">${k < q ? icon('check') : `<span>${k + 1}</span>`}${s}</li>`).join('')}</ol>
+      ${q === 4 && p.review[t.id] ? `<p class="faint" style="font-size:13.5px">Next quick check: ${p.review[t.id].due <= Date.now() ? 'now' : new Date(p.review[t.id].due).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}.</p>` : ''}</div>`,
+    actions: [{ label: 'Look at it again', value: 'look', cls: 'btn-ghost' }, q === 4 ? { label: 'Practice', value: 'practice', cls: 'btn-primary' } : { label: q === 1 ? 'Start climbing' : 'Keep climbing', value: 'climb', cls: 'btn-primary' }]
   });
-  if (ok) startLesson({ kind: 'jump', unit: ui, targetIndex });
+  if (go === 'look') startExplore(t);
+  if (go === 'climb') startClimb(t);
+  if (go === 'practice') startPractice(t);
 }
 
-// ── Lesson player ────────────────────────────────────────────────────────
-const L = { el: $('#lesson'), body: $('#l-body'), foot: $('#l-foot'), check: $('#l-check'), skip: $('#l-skip'), bar: $('#l-bar'), hearts: $('#l-hearts') };
+// ── The player ───────────────────────────────────────────────────────────
+const L = { el: $('#lesson'), body: $('#l-body'), foot: $('#l-foot'), go: $('#l-check'), sure: $('#l-sure'), skip: $('#l-skip'), bar: $('#l-bar'), tag: $('#l-tag') };
 $('#l-close').innerHTML = icon('x');
-let S = null; // current session
+let S = null, opener = null;
 
-function buildQueue(opts) {
-  const q = [];
-  const pick = (t, d) => ({ topic: t, p: fresh(t, d) });
-  if (opts.kind === 'lesson') {
-    const t = opts.node.topic, lv = opts.node.level;
-    const diffs = lv === 1 ? [1, 1, 1, 1, 2, 1, 2, 2] : lv === 2 ? [1, 2, 2, 1, 2, 2, 3, 2] : [2, 3, 2, 3, 3, 2, 3, 3];
-    diffs.forEach((d) => q.push(pick(t, d)));
-  } else if (opts.kind === 'checkpoint') {
-    const ts = opts.node.topics;
-    for (let k = 0; k < 12; k++) q.push(pick(ts[k % ts.length], k < 4 ? 2 : k < 9 ? 2 + (k % 2) : 3));
-  } else if (opts.kind === 'jump') {
-    const ts = course.units.slice(0, opts.unit).flatMap((u) => u.topics);
-    for (let k = 0; k < 10; k++) q.push(pick(ts[Math.floor((k / 10) * ts.length + Math.random() * (ts.length / 10))] || ts[ts.length - 1], k < 5 ? 2 : 3));
-  } else { // review: completed topics, or the first unit
-    const done = Object.keys(prog().done).map((k) => k.split(':')[0]).filter((k) => !k.startsWith('cp'));
-    const pool = course.units.flatMap((u) => u.topics).filter((t) => done.includes(t.id));
-    const ts = pool.length ? pool : course.units[0].topics;
-    for (let k = 0; k < 6; k++) q.push(pick(ts[Math.floor(Math.random() * ts.length)], 1 + (k % 2)));
+function open(state) {
+  S = { start: Date.now(), log: [], ...state };
+  if (L.el.hidden) {
+    opener = document.activeElement;
+    L.el.hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('main').inert = true;
+    if (!reduced) animate(L.el, { opacity: [0, 1], duration: 260, ease: 'outQuad' });
   }
-  // Mix answer modes: type when the answer is typeable, roughly 40% of the time.
-  q.forEach((item, k) => { item.mode = typeable(item.p) && (k % 5 === 1 || k % 5 === 3) ? 'input' : 'mcq'; });
-  return q;
-}
-
-function startLesson(opts) {
-  const usesHearts = opts.kind === 'lesson' || opts.kind === 'checkpoint';
-  if (usesHearts && hearts().n === 0) { toast('Out of hearts. Try a review to earn them back.', 'bad'); return; }
-  S = { ...opts, queue: buildQueue(opts), total: 0, correct: 0, mistakes: 0, combo: 0, best: 0, start: Date.now(), lives: opts.kind === 'jump' ? 3 : null, usesHearts, answered: false };
-  S.total = S.queue.length;
-  L.el.hidden = false;
-  document.body.style.overflow = 'hidden';
-  animate(L.el, { opacity: [0, 1], duration: 300, ease: 'outQuad' });
-  updateHead();
   setBar(L.bar, 0);
-  if (opts.kind === 'lesson') teach(opts.node.topic, opts.node.level === 1 && !opts.again);
-  else nextQuestion();
+}
+function buttons({ go = 'Continue', skip = '', sure = false, disabled = false, tone = 'neutral' }) {
+  L.go.textContent = sure ? 'I think so' : go;
+  L.go.className = `btn btn-lg ${tone === 'good' ? 'btn-good' : tone === 'bad' ? 'btn-bad' : sure ? '' : 'btn-primary'}`;
+  L.sure.hidden = !sure;
+  L.go.disabled = L.sure.disabled = disabled;
+  L.skip.hidden = !skip;
+  L.skip.textContent = skip;
+}
+function foot(tone, html = '') {
+  L.foot.classList.remove('good', 'bad');
+  if (tone !== 'neutral') L.foot.classList.add(tone);
+  const inner = $('.lesson-foot-inner', L.foot);
+  $('.feedback', inner)?.remove();
+  if (!html) return;
+  const fb = h(html);
+  inner.prepend(fb);
+  if (!reduced) animate(fb, { opacity: [0, 1], y: [14, 0], duration: 420, ease: 'outExpo' });
+}
+function enterBody() {
+  L.body.scrollTop = 0;
+  if (!reduced) animate($('.lesson-inner', L.body), { opacity: [0, 1], x: [28, 0], duration: 480, ease: 'outExpo' });
 }
 
-function updateHead() {
-  const n = S.lives != null ? S.lives : S.usesHearts ? hearts().n : '∞';
-  L.hearts.innerHTML = `${icon('heart')}<span>${n}</span>`;
-}
-
-const tipHtml = (t) => (t.tip ? `<div class="pitfall"><p class="eyebrow">Common mistake</p><div class="rich">${rich(t.tip, { trusted: true })}</div></div>` : '');
-
-function addVisual(slot, topicId, opts) {
-  const v = visualFor(topicId);
-  if (v) mountVisual(slot, v, opts);
-}
-
-// A topic opens with its picture. New topics then get the rule next to the
-// same picture, and worked examples that open one step at a time.
-function teach(topic, isNew) {
-  const pages = isNew ? [seePage, rulePage, examplePage] : [seePage];
+// Explore: three pages about one topic.
+function startExplore(t) {
+  open({ kind: 'explore', topic: t });
+  const pages = [seePage, rulePage, examplePage], names = ['See it', 'Say it', 'Work it'];
   let i = 0;
+  L.tag.textContent = 'Explore';
   const show = () => {
     L.body.innerHTML = `<div class="lesson-inner"><div class="card concept">
-      <div class="concept-top"><p class="eyebrow">${isNew ? ['See it', 'Say it', 'Do it together'][i] : 'Picture it first'} · ${esc(topic.course.short)}</p>${isNew ? `<span class="page-dots" aria-label="Part ${i + 1} of 3">${pages.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</span>` : ''}</div>
-      <h2>${esc(topic.title)}</h2><div id="l-page"></div></div></div>`;
-    pages[i]($('#l-page'), topic);
+      <div class="concept-top"><p class="eyebrow">${names[i]} · ${esc(t.course.short)}</p><span class="page-dots" aria-label="Part ${i + 1} of 3">${pages.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</span></div>
+      <h2>${esc(t.title)}</h2><div id="l-page"></div></div></div>`;
+    pages[i]($('#l-page'), t);
     enterBody();
-    setFoot('neutral');
+    foot('neutral');
+    setBar(L.bar, (i + 1) / pages.length);
     const last = i === pages.length - 1;
-    L.check.disabled = false;
-    L.check.textContent = last ? 'Start practice' : 'Continue';
-    L.skip.hidden = isNew && i === 0;
-    L.skip.textContent = isNew ? 'Back' : 'Skip';
-    S.onSkip = isNew ? () => { i--; show(); } : () => nextQuestion();
-    S.onPrimary = last ? () => nextQuestion() : () => { i++; show(); };
+    buttons({ go: last ? 'Start climbing' : 'Continue', skip: i ? 'Back' : '' });
+    S.onSkip = () => { i--; show(); };
+    S.onGo = () => {
+      if (!last) { i++; show(); return; }
+      mark(t, 0);
+      if (quarters(t) === 4) startPractice(t); else startClimb(t);
+    };
   };
   show();
 }
-function seePage(el, topic) { addVisual(el, topic.id, { title: topic.title }); }
-function rulePage(el, topic) {
-  el.innerHTML = `<div class="summary rich">${rich(topic.summary, { trusted: true })}</div><div class="rule-viz"></div>${tipHtml(topic)}`;
-  addVisual($('.rule-viz', el), topic.id, { title: topic.title, compact: true });
+function seePage(el, t) { addVisual(el, t.id, { title: t.title }); }
+function rulePage(el, t) {
+  el.innerHTML = `<div class="summary rich">${rich(t.summary, { trusted: true })}</div><div class="rule-viz"></div>${tipHtml(t)}`;
+  addVisual($('.rule-viz', el), t.id, { title: t.title, compact: true });
 }
-function examplePage(el, topic) {
-  [generate(topic, 3, 1), generate(topic, 5, 2)].forEach((ex, i) => {
+function examplePage(el, t) {
+  [generate(t, 3, 1), generate(t, 5, 2)].forEach((ex, i) => {
     const box = h(`<div class="example"><p class="eyebrow">Worked example ${i + 1} · ${i ? 'a step up' : 'warm-up'}</p><div class="q-text rich">${qHtml(ex)}</div>${stepsHtml(ex)}<button type="button" class="btn btn-sm next-step"></button></div>`);
     const steps = $$('.step', box), btn = $('.next-step', box);
     let shown = 0;
@@ -293,177 +239,229 @@ function examplePage(el, topic) {
     el.append(box);
   });
 }
-// The topic's picture under a question, on request or after a mistake.
-function showPicture(topic, scroll = true) {
+
+// Climb: the height goes up with right answers and the questions get harder
+// with it. Crossing a line fills a quarter, and you can't fall below it again.
+// Crossing also takes 4 right out of the last 5, so guessing doesn't get there.
+function startClimb(t) {
+  const p = prog(t.course), floor = Math.max(0, quarters(t, p) - 1);
+  open({ kind: 'climb', topic: t, floor, from: floor, level: Math.max(floor, Math.min(floor + 0.99, p.at[t.id] || 0)), path: [], seen: new Set() });
+  S.path.push({ y: S.level });
+  L.tag.textContent = 'Climb';
+  S.next = () => (S.level >= CLIMB ? climbDone() : ask(freshFor(t, Math.min(3, Math.floor(S.level) + 1)), t));
+  S.graded = (ok, sure) => {
+    const before = S.floor;
+    S.level += ok ? (sure ? 0.5 : 0.34) : (sure ? -0.5 : -0.2);
+    const steady = S.log.slice(-5).filter((x) => x.ok).length >= 4;
+    S.level = Math.min(steady ? CLIMB : S.floor + 0.92, Math.max(S.floor, S.level));
+    if (S.level > CLIMB - 0.02) S.level = CLIMB;
+    S.held = ok && !steady && S.level === S.floor + 0.92;
+    S.path.push({ y: S.level, ok });
+    while (S.floor < Math.floor(S.level)) mark(t, ++S.floor);
+    const now = prog(t.course);
+    now.at[t.id] = +S.level.toFixed(2);
+    saveProg(now, t.course);
+    drawClimb(true);
+    setBar(L.bar, S.level / CLIMB);
+    return S.floor > before ? ['', 'Halfway full.', 'Three quarters full.', 'You reached the top.'][S.floor] : '';
+  };
+  S.next();
+  setBar(L.bar, S.level / CLIMB);
+}
+function freshFor(t, d) {
+  for (let k = 0; ; k++) { const p = fresh(t, d); if (!S.seen.has(p.q) || k > 12) { S.seen.add(p.q); return p; } }
+}
+function climbSvg(path) {
+  const W = 640, H = 128, L0 = 8, R0 = 56, n = Math.max(10, path.length - 1), X = (i) => L0 + 6 + (i / n) * (W - L0 - R0 - 12), Y = (y) => H - 10 - (y / CLIMB) * (H - 24);
+  const pts = path.map((p, i) => `${X(i).toFixed(1)} ${Y(p.y).toFixed(1)}`), end = path.length - 1;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Your climb: height ${path[end].y.toFixed(1)} of ${CLIMB} after ${end} question${end === 1 ? '' : 's'}">
+    ${[1, 2, 3].map((k) => `<line class="ledge${path[end].y >= k ? ' on' : ''}" x1="${L0}" x2="${W - R0}" y1="${Y(k)}" y2="${Y(k)}"/><text x="${W - R0 + 10}" y="${Y(k) + 4}" class="${path[end].y >= k ? 'on' : ''}">${['1/2', '3/4', 'Top'][k - 1]}</text>`).join('')}
+    <line class="ground" x1="${L0}" x2="${W - R0}" y1="${Y(0)}" y2="${Y(0)}"/>
+    ${end ? `<path class="fill" d="M${X(0).toFixed(1)} ${Y(0)}L${pts.join('L')}L${X(end).toFixed(1)} ${Y(0)}Z"/><path class="line" d="M${pts.join('L')}"/>` : ''}
+    ${path.map((p, i) => (i && i !== end ? `<circle class="${p.ok ? 'ok' : 'no'}" cx="${X(i).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="3"/>` : '')).join('')}
+    <circle class="you" cx="${X(end).toFixed(1)}" cy="${Y(path[end].y).toFixed(1)}" r="6.5"/></svg>`;
+}
+function drawClimb(moved) {
+  const el = $('#l-climb');
+  if (!el) return;
+  el.innerHTML = climbSvg(S.path);
+  if (!moved || reduced || S.path.length < 2) return;
+  const c = $('.you', el), to = +c.getAttribute('cy'), was = el.dataset.y ? +el.dataset.y : to;
+  el.dataset.y = to;
+  animate(c, { cy: [was, to], r: [9, 6.5], duration: 520, ease: 'outExpo' });
+}
+
+// Practice on a finished topic: 6 harder questions, nothing at stake.
+function startPractice(t) {
+  runSet({ kind: 'practice', tag: 'Practice', topic: t, items: [2, 2, 3, 3, 2, 3].map((d) => ({ t, d })), done: () => {} });
+}
+// Quick check: one question for each topic that is due, up to 5.
+function startReview() {
+  runSet({ kind: 'review', tag: 'Quick check', items: dueTopics().slice(0, 5).map((t) => ({ t, d: 2 })), each: (t, ok) => {
+    const p = prog(), was = p.review[t.id]?.gap || GAPS[0];
+    schedule(p, t, ok ? GAPS[Math.min(GAPS.length - 1, GAPS.indexOf(was) + 1)] : GAPS[0]);
+    saveProg(p);
+  }, done: () => {} });
+}
+// Mixed set: 10 questions from the whole unit, shuffled together.
+function startMix(ui) {
+  const ts = course.units[ui].topics, items = Array.from({ length: 10 }, (_, k) => ({ t: ts[k % ts.length], d: k < 5 ? 2 : 3 }));
+  for (let k = items.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [items[k], items[j]] = [items[j], items[k]]; }
+  runSet({ kind: 'mix', tag: 'Mixed set', unit: ui, items, done: (right) => {
+    if (right < 8) return;
+    const p = prog(), key = `cp:${ui}`;
+    if (!p.done[key]) { p.done[key] = true; saveProg(p); trackDone(`${course.id}:${key}`); }
+    // Topics with every question right skip ahead to three quarters.
+    for (const t of ts) { const own = S.log.filter((x) => x.t === t); if (own.length && own.every((x) => x.ok)) [0, 1, 2].forEach((n) => mark(t, n)); }
+  } });
+}
+function runSet({ items, each, done, ...state }) {
+  open({ ...state, seen: new Set(), total: items.length });
+  L.tag.textContent = state.tag;
+  let k = 0;
+  S.next = () => { if (k < items.length) { const { t, d } = items[k++]; ask(freshFor(t, d), t); } else { done(S.log.filter((x) => x.ok).length); setDone(); } };
+  S.graded = (ok) => { each?.(S.log.at(-1).t, ok); setBar(L.bar, k / items.length); return ''; };
+  S.next();
+}
+
+// ── One question ─────────────────────────────────────────────────────────
+function ask(p, t) {
+  const n = S.log.length, climb = S.kind === 'climb';
+  S.p = p; S.t = t; S.answered = false;
+  const w = S.w = answerWidget(p, { mode: typeable(p) && n % 5 % 2 === 1 ? 'input' : 'mcq', onChange: (has) => { L.go.disabled = L.sure.disabled = !has; }, onSubmit: () => press(L.go) });
+  L.body.innerHTML = `<div class="lesson-inner">
+    ${climb ? `<div class="climb" id="l-climb"></div>` : ''}
+    <div class="lesson-kicker"><span class="chip"><span class="course-swatch" style="background:${t.course.color}"></span>${esc(t.title)}</span>${climb ? `<span class="diff" data-d="${p.d}" title="Difficulty ${p.d} of 3"><i></i><i></i><i></i></span>` : `<span class="faint mono" style="font-size:13px">${n + 1} of ${S.total}</span>`}<button type="button" class="btn btn-sm btn-ghost see-link" id="l-see">${icon('eye')}See the picture</button></div>
+    <div class="lesson-q rich">${qHtml(p)}</div>
+    <div id="l-answer"></div>
+    ${w.kind === 'input' ? `<p class="tip" style="margin-top:6px">${INPUT_TIPS}</p>` : ''}
+    ${!n ? '<p class="tip sure-tip">Say how sure you are when you answer. Being sure counts for more, whether you are right or wrong.</p>' : ''}
+    <div class="why-panel" id="l-why"></div><div class="why-panel" id="l-pic"></div>
+  </div>`;
+  $('#l-answer').append(w.el);
+  if (climb) drawClimb();
+  $('#l-see').addEventListener('click', (e) => { e.currentTarget.remove(); showPicture(t); });
+  enterBody();
+  foot('neutral');
+  buttons({ sure: true, skip: 'I don\'t know', disabled: true });
+  setTimeout(() => w.focus(), 60);
+  S.onSkip = () => grade(false, true);
+  S.onGo = () => grade(false);
+  S.onSure = () => grade(true);
+}
+function showPicture(t, scroll = true) {
   const slot = $('#l-pic');
   if (!slot || slot.childElementCount) return;
-  addVisual(slot, topic.id, { title: topic.title, compact: true });
+  addVisual(slot, t.id, { title: t.title, compact: true });
   if (scroll) slot.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
 }
-
-function enterBody() {
-  L.body.scrollTop = 0;
-  if (!reduced) animate(L.body.firstElementChild, { opacity: [0, 1], x: [36, 0], duration: 520, ease: 'outExpo' });
+function showWhy(scroll = true) {
+  const panel = $('#l-why');
+  if (!panel || panel.childElementCount) return;
+  panel.innerHTML = `<div class="card card-pad"><p class="eyebrow" style="margin-bottom:8px">Solution</p>${stepsHtml(S.p)}</div>`;
+  revealSteps(panel);
+  $('#l-see')?.remove();
+  $('#why-btn')?.remove();
+  showPicture(S.t, false);
+  if (scroll) panel.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
 }
-
-function setFoot(state, html = '') {
-  L.foot.classList.remove('good', 'bad');
-  if (state !== 'neutral') L.foot.classList.add(state);
-  const inner = $('.lesson-foot-inner', L.foot);
-  $('.feedback', inner)?.remove();
-  if (html) {
-    const fb = h(html);
-    inner.prepend(fb);
-    if (!reduced) animate(fb, { opacity: [0, 1], y: [14, 0], duration: 420, ease: 'outExpo' });
-  }
-  L.check.className = `btn btn-lg ${state === 'good' ? 'btn-good' : state === 'bad' ? 'btn-bad' : 'btn-primary'}`;
-}
-
-function nextQuestion() {
-  if (!S.queue.length) return finish(true);
-  const item = S.queue[0];
-  S.answered = false;
-  S.onSkip = null;
-  const p = item.p;
-  const w = answerWidget(p, { mode: item.mode, onChange: (has) => { L.check.disabled = !has; }, onSubmit: () => primary() });
-  S.widget = w;
-  L.body.innerHTML = `<div class="lesson-inner">
-      <div class="lesson-kicker"><span class="chip"><span class="course-swatch" style="background:${item.topic.course.color}"></span>${esc(item.topic.title)}</span>${item.retry ? '<span class="chip chip-warn">Try again</span>' : ''}${S.combo >= 3 ? `<span class="combo">${S.combo} IN A ROW</span>` : ''}${S.usesHearts && S.kind === 'lesson' ? `<button type="button" class="btn btn-sm btn-ghost see-link" id="l-see">${icon('eye')}See the picture</button>` : ''}</div>
-      <div class="lesson-q rich">${qHtml(p)}</div>
-      <div id="l-answer"></div>
-      ${w.kind === 'input' ? `<p class="tip" style="margin-top:6px">${INPUT_TIPS}</p>` : ''}
-      <div class="why-panel" id="l-why"></div>
-      <div class="why-panel" id="l-pic"></div>
-    </div>`;
-  $('#l-answer').append(w.el);
-  $('#l-see')?.addEventListener('click', (e) => { e.currentTarget.remove(); showPicture(item.topic); });
-  enterBody();
-  if (!reduced && w.kind === 'mcq') animate($$('.choice', w.el), { opacity: [0, 1], y: [10, 0], delay: stagger(50, { start: 120 }), duration: 450, ease: 'outExpo' });
-  setTimeout(() => w.focus(), 60);
-  setFoot('neutral');
-  L.skip.hidden = false;
-  L.skip.textContent = w.kind === 'input' ? "I don't know" : 'Skip';
-  L.check.textContent = 'Check';
-  L.check.disabled = true;
-  S.onPrimary = () => grade(false);
-}
-
-function grade(skipped) {
+function grade(sure, gaveUp = false) {
   if (S.answered) return;
+  const ok = !gaveUp && S.w.grade().correct;
   S.answered = true;
-  const item = S.queue.shift();
-  const p = item.p;
-  const res = skipped ? { correct: false } : S.widget.grade();
-  S.widget.lock(res.correct);
-  L.skip.hidden = true;
-  if (res.correct) {
-    S.correct++; S.combo++; S.best = Math.max(S.best, S.combo);
-    sound('good');
-    const praise = ['Nice!', 'Correct!', 'Great work!', 'Exactly.', 'You got it!'][Math.floor(Math.random() * 5)];
-    setFoot('good', `<div class="feedback"><span class="fb-icon">${icon('check')}</span><div><h3>${S.combo >= 3 ? `${S.combo} in a row!` : praise}</h3><div class="fb-detail rich">${p.d === 3 ? 'That was a hard one.' : ''}</div></div></div>`);
-  } else {
-    S.mistakes++; S.combo = 0;
-    sound('bad');
-    if (S.lives != null) S.lives--;
-    else if (S.usesHearts) setHearts(hearts().n - 1);
-    updateHead();
-    shake(L.hearts);
-    // Missed questions return at the end as a fresh problem of the same kind.
-    if (S.kind !== 'jump') { S.queue.push({ ...item, p: fresh(item.topic, item.p.d), retry: true }); S.total++; }
-    setFoot('bad', `<div class="feedback"><span class="fb-icon">${icon('x')}</span><div><h3>${skipped ? 'Here\'s the answer' : 'Not quite'}</h3><div class="fb-detail">Correct answer: <span class="rich">${answerHtml(p)}</span></div><button class="why-link" id="why-btn">Show me why</button></div></div>`);
-    $('#why-btn').addEventListener('click', () => {
-      const panel = $('#l-why');
-      panel.innerHTML = `<div class="card card-pad"><p class="eyebrow" style="margin-bottom:8px">Solution</p>${stepsHtml(p)}</div>`;
-      revealSteps(panel);
-      $('#l-see')?.remove();
-      showPicture(item.topic, false);
-      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      $('#why-btn').remove();
-    });
-  }
-  setBar(L.bar, S.correct / S.total);
-  if (!reduced) animate($('i', L.bar), { scaleY: [1.5, 1], duration: 400, ease: 'outQuad' });
-  L.check.textContent = 'Continue';
-  L.check.disabled = false;
-  S.onPrimary = () => {
-    if (S.lives != null && S.lives < 0) return finish(false);
-    if (S.usesHearts && hearts().n === 0) return finish(false);
-    nextQuestion();
-  };
+  S.w.lock(ok);
+  S.log.push({ t: S.t, ok, sure });
+  trackAnswer(S.t.id, ok, sure);
+  const news = S.graded(ok, sure);
+  sound(ok ? (news ? 'done' : 'good') : 'bad');
+  const title = ok ? (news || (S.held ? 'Right. Get 4 of your last 5 to cross the line.' : sure ? 'Right, and you knew it.' : 'Right. Trust that next time.')) : gaveUp ? 'No problem. Here it is.' : sure ? 'That one felt certain. Take a look.' : 'Not quite.';
+  foot(ok ? 'good' : 'bad', `<div class="feedback" role="status"><span class="fb-icon">${icon(ok ? 'check' : 'x')}</span><div><h3>${title}</h3>${ok ? '' : `<div class="fb-detail">Answer: <span class="rich">${answerHtml(S.p)}</span></div>`}<button class="why-link" id="why-btn">${ok ? 'See the steps' : 'Show me why'}</button></div></div>`);
+  $('#why-btn').addEventListener('click', () => showWhy());
+  // Being sure and wrong is the most useful moment to look closer.
+  if (!ok && (sure || gaveUp)) showWhy();
+  buttons({ go: 'Continue', tone: ok ? 'good' : 'bad' });
+  S.onGo = () => S.next();
+  L.go.focus({ preventScroll: true });
 }
 
-function primary() { if (!L.check.disabled && S?.onPrimary) S.onPrimary(); }
-L.check.addEventListener('click', primary);
-L.skip.addEventListener('click', () => (S?.onSkip ? S.onSkip() : grade(true)));
-$('#l-close').addEventListener('click', async () => {
-  if (S?.finished) return closeLesson();
-  const quit = await modal({ title: 'Quit this lesson?', width: 400, body: '<p class="muted">Your progress in this lesson will be lost.</p>', actions: [{ label: 'Keep going', value: false, cls: 'btn-primary' }, { label: 'Quit', value: true, cls: 'btn-ghost' }] });
-  if (quit) closeLesson();
-});
-document.addEventListener('keydown', (e) => {
-  if (L.el.hidden || $('.modal-wrap') || (e.key === 'Enter' && e.target.closest?.('.viz, .next-step, .see-link'))) return;
-  if (e.key === 'Enter' && !(e.target.matches('input') && S.onPrimary && !S.answered && S.widget?.kind === 'input')) { e.preventDefault(); primary(); }
-  if (/^[1-6]$/.test(e.key) && S?.widget?.kind === 'mcq' && !S.answered && !e.target.matches('input')) S.widget.select(+e.key - 1);
-});
-
-function finish(passed) {
+// ── Finishing ────────────────────────────────────────────────────────────
+function endScreen({ title, sub, art = '', again = '', onAgain, onGo, go = 'Back to the atlas' }) {
   S.finished = true;
-  const secs = (Date.now() - S.start) / 1000;
-  const acc = Math.round((S.correct / Math.max(1, S.correct + S.mistakes)) * 100);
-  let title, sub;
-  const p = prog();
-  if (passed) {
-    if (S.kind === 'lesson') { p.done[S.node.key] = true; title = S.mistakes === 0 ? 'Flawless.' : 'Lesson complete!'; sub = `${S.node.topic.title} · Level ${S.node.level}`; }
-    if (S.kind === 'checkpoint') { p.done[S.node.key] = true; title = 'Unit complete!'; sub = `${course.units[S.node.unit].title} mastered`; }
-    if (S.kind === 'jump') {
-      nodesOf(course).forEach((n) => { if (n.unit < S.unit) p.done[n.key] = true; });
-      title = 'Jumped ahead!'; sub = `Unit ${S.unit + 1} is unlocked`;
-    }
-    if (S.kind === 'review') { setHearts(MAX_HEARTS); title = 'Hearts refilled!'; sub = 'Review complete'; }
-    saveProg(p);
-    sound('done');
-  } else {
-    title = S.kind === 'jump' ? 'Not this time' : 'Out of hearts';
-    sub = S.kind === 'jump' ? 'You missed more than 3. Keep working through the path.' : 'Do a quick review to refill your hearts, or wait for them to regenerate.';
-  }
-  L.skip.hidden = true;
-  setFoot('neutral');
-  L.body.innerHTML = `<div class="lesson-inner done-screen">
-      <div class="burst"><div class="medal" style="${passed ? '' : 'background:var(--ink-3)'}">${icon(passed ? (S.kind === 'checkpoint' ? 'trophy' : 'star') : 'heart')}</div></div>
-      <h2>${esc(title)}</h2><p class="muted">${esc(sub)}</p>
-      <div class="done-stats">
-        <div class="done-stat" style="border-color:var(--warn)"><div class="lbl" style="background:var(--warn)">Correct</div><div class="val" data-v="${S.correct}">0</div></div>
-        <div class="done-stat" style="border-color:var(--good)"><div class="lbl" style="background:var(--good)">Accuracy</div><div class="val" data-v="${acc}" data-s="%">0</div></div>
-        <div class="done-stat" style="border-color:var(--accent)"><div class="lbl" style="background:var(--accent)">Time</div><div class="val">${fmtTime(secs)}</div></div>
-      </div>
-    </div>`;
+  const right = S.log.filter((x) => x.ok).length, over = S.log.filter((x) => x.sure && !x.ok);
+  L.body.innerHTML = `<div class="lesson-inner end">
+    <h2>${esc(title)}</h2><p class="muted">${esc(sub)}</p>${art}
+    ${S.log.length ? `<dl class="end-stats"><div><dt>Right</dt><dd><span data-v="${right}">0</span> of ${S.log.length}</dd></div><div><dt>Sure and right</dt><dd>${S.log.filter((x) => x.sure && x.ok).length}</dd></div><div><dt>Sure but wrong</dt><dd>${over.length}</dd></div></dl>` : ''}
+    ${over.length ? `<p class="end-note">Look again at: ${[...new Set(over.map((x) => esc(x.t.title)))].join(', ')}. You felt sure there, so a small misunderstanding may be hiding.</p>` : ''}
+  </div>`;
   enterBody();
-  $$('.val[data-v]', L.body).forEach((el) => countUp(el, +el.dataset.v, { format: (v) => `${Math.round(v)}${el.dataset.s || ''}` }));
-  if (passed && !reduced) {
-    const burst = $('.burst', L.body);
-    const colors = ['var(--c-alg1)', 'var(--c-geo)', 'var(--c-alg2)', 'var(--c-precalc)', 'var(--c-calcab)', 'var(--warn)'];
-    for (let k = 0; k < 26; k++) {
-      const piece = h(`<span class="piece" style="background:${colors[k % colors.length]}"></span>`);
-      burst.append(piece);
-      const ang = (k / 26) * Math.PI * 2, dist = 90 + Math.random() * 90;
-      animate(piece, { x: [0, Math.cos(ang) * dist], y: [0, Math.sin(ang) * dist * 0.7], rotate: [0, Math.random() * 540], opacity: [1, 0], scale: [1, 0.4], duration: 1100 + Math.random() * 500, ease: 'outExpo' });
-    }
-    animate($('.medal', L.body), { scale: [0.3, 1], rotate: [-25, 0], ease: spring({ stiffness: 180, damping: 11 }) });
+  foot('neutral');
+  buttons({ go, skip: again });
+  setBar(L.bar, S.kind === 'climb' ? S.level / CLIMB : 1);
+  $$('[data-v]', L.body).forEach((el) => countUp(el, +el.dataset.v));
+  S.onSkip = onAgain;
+  S.onGo = onGo || (() => close());
+  flush().catch(() => {});
+}
+function climbDone() {
+  const top = S.level >= CLIMB, t = S.topic, q = quarters(t), nx = top ? nextTopic() : null;
+  endScreen({
+    title: top ? 'You reached the top.' : q > S.from + 1 ? 'Good climb.' : 'Saved where you stopped.',
+    sub: top ? `${t.title} is in full colour. It comes back for a quick check in 3 days.` : `${t.title} is ${['', 'a quarter', 'half', 'three quarters'][q]} full. Your height is saved.`,
+    art: `<div class="end-art">${picture(t, S.from + 1)}<div class="climb">${climbSvg(S.path)}</div></div>`,
+    again: top ? '' : 'Keep climbing', onAgain: () => startClimb(t),
+    ...(nx ? { go: `Next: ${nx.title}`, onGo: () => openNext(nx) } : {})
+  });
+  requestAnimationFrame(() => requestAnimationFrame(() => { const pic = $('.end-art .tile-pic'); if (pic) pic.dataset.q = q; }));
+  if (nx) { L.skip.hidden = false; L.skip.textContent = 'Back to the atlas'; S.onSkip = () => close(); }
+}
+function openNext(t) { store.set('learn:last', t.id); if (quarters(t)) startClimb(t); else startExplore(t); }
+function setDone() {
+  const right = S.log.filter((x) => x.ok).length, n = S.log.length;
+  if (S.kind === 'mix') {
+    const pass = right >= 8, ui = S.unit;
+    return endScreen({ title: pass ? 'Unit set passed.' : `${right} of ${n}. You need 8.`, sub: pass ? `Topics you got fully right in ${course.units[ui].title} moved up.` : 'The topics you missed are the ones to open next.', again: 'New set', onAgain: () => startMix(ui) });
   }
-  L.check.textContent = passed ? 'Continue' : (S.kind === 'jump' ? 'Back to path' : 'Review for hearts');
-  L.check.disabled = false;
-  S.onPrimary = () => {
-    if (!passed && S.kind !== 'jump') { closeLesson(false); startLesson({ kind: 'review' }); return; }
-    closeLesson();
-  };
+  if (S.kind === 'review') return endScreen({ title: right === n ? 'Still fresh.' : 'Good to know.', sub: right === n ? 'These topics now wait longer before they come back.' : 'Topics you missed come back in 3 days.' });
+  const t = S.topic;
+  endScreen({ title: right === n ? 'All right.' : 'Good practice.', sub: t.title, again: 'More', onAgain: () => startPractice(t) });
 }
-
-function closeLesson(rerender = true) {
-  animate(L.el, { opacity: 0, duration: 220, ease: 'inQuad', onComplete: () => { L.el.hidden = true; utils.set(L.el, { opacity: 1 }); } });
+function close() {
+  const el = L.el;
   document.body.style.overflow = '';
+  $('main').inert = false;
   S = null;
-  if (rerender) { renderPath(); const open = $('.node.open'); if (open) open.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); }
+  const y = scrollY, id = opener?.dataset?.t;
+  renderWall(false);
+  scrollTo({ top: y, behavior: 'instant' });
+  (id && $(`.tile[data-t="${id}"]`))?.focus({ preventScroll: true });
+  if (reduced) { el.hidden = true; return; }
+  animate(el, { opacity: 0, duration: 200, ease: 'inQuad', onComplete: () => { el.hidden = true; utils.set(el, { opacity: 1 }); } });
+}
+async function leave() {
+  if (S?.finished || S?.kind === 'explore' || !S?.log.length) return close();
+  if (S.kind === 'climb') return climbDone(); // nothing is lost, so just show where they got to
+  if (await modal({ title: `Leave this ${S.tag.toLowerCase()}?`, width: 400, body: '<p class="muted">Your answers so far count, but the set won\'t be finished.</p>', actions: [{ label: 'Stay', value: false, cls: 'btn-primary' }, { label: 'Leave', value: true, cls: 'btn-ghost' }] })) close();
 }
 
-renderPath();
-setInterval(() => renderSide(nodesOf(course)), 30000);
+function press(btn) {
+  if (!S || btn.disabled || btn.hidden) return;
+  if (btn === L.go) S.onGo?.(); else if (btn === L.sure) S.onSure?.(); else S.onSkip?.();
+}
+[L.go, L.sure, L.skip].forEach((b) => b.addEventListener('click', () => press(b)));
+$('#l-close').addEventListener('click', leave);
+document.addEventListener('keydown', (e) => {
+  if (L.el.hidden || $('.modal-wrap') || !S) return;
+  if (e.key === 'Escape') return leave();
+  if (e.key === 'Tab') return trap(e);
+  if (e.key === 'Enter' && !e.target.closest?.('button, a, .viz') && !e.target.matches('input')) { e.preventDefault(); press(e.shiftKey ? L.sure : L.go); }
+  if (/^[1-6]$/.test(e.key) && S.w?.kind === 'mcq' && !S.answered && !e.target.matches('input')) S.w.select(+e.key - 1);
+});
+function trap(e) { // keep Tab inside the player
+  const f = $$('button, input, a[href]', L.el).filter((x) => !x.disabled && x.offsetParent);
+  if (!f.length) return;
+  if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); } else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }
+}
+
+renderWall();
+if (wanted) openTopic(wanted);
+addEventListener('progress-pulled', () => { if (L.el.hidden) { renderWall(false); toast('Progress from your other devices is here.', 'good'); } });

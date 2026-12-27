@@ -7,7 +7,7 @@ import path from 'path';
 import { execFile } from 'child_process';
 import { promisify } from 'util';
 import { fileURLToPath } from 'url';
-import { guard } from '../lib/guard.js';
+import { sameOrigin } from '../lib/guard.js';
 import { SCENES } from './script.js';
 
 const run = promisify(execFile);
@@ -71,8 +71,8 @@ demo.get('/ai/:id', async (req, res) => {
   res.type('json').send(await fs.readFile(f, 'utf8'));
 });
 demo.post('/ai/:id', express.json({ limit: '500kb' }), async (req, res) => {
-  const f = aiFile(req), blocked = guard(req, 'deckWrite');
-  if (!f || blocked) return res.status(blocked?.status || 404).end();
+  const f = aiFile(req);
+  if (!f || !sameOrigin(req)) return res.status(f ? 403 : 404).end();
   await fs.mkdir(CACHE, { recursive: true });
   await fs.writeFile(f, JSON.stringify(req.body));
   res.json({ ok: true });

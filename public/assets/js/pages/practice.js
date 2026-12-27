@@ -3,6 +3,7 @@ import { rich } from '../math.js';
 import { COURSES, courseById, topicById, bank, fresh } from '../topics/index.js';
 import { answerWidget, qHtml, answerHtml, stepsHtml, revealSteps, fromAi, typeable } from '../problem.js';
 import { ai } from '../api.js';
+import { trackAnswer } from '../track.js';
 
 initPage('practice');
 
@@ -119,7 +120,7 @@ function card(p, n, { onMore } = {}) {
   </article>`);
   const out = $('.pcard-out', el);
   $('.pcard-answer', el).append(w.el);
-  let done = false;
+  let done = false, peeked = false;
   function doCheck() {
     if (done) return;
     if (!w.hasValue()) { toast('Enter an answer first.'); w.focus(); return; }
@@ -130,6 +131,7 @@ function card(p, n, { onMore } = {}) {
   function finish(correct, note = '') {
     done = true;
     w.lock(correct);
+    if (!peeked) trackAnswer(p.topic || 'ai', correct); // after seeing the solution it proves nothing
     score.tried++; if (correct) score.right++;
     renderScore();
     sound(correct ? 'good' : 'bad');
@@ -175,7 +177,7 @@ function card(p, n, { onMore } = {}) {
       out.prepend(hb);
       animate(hb, { opacity: [0, 1], y: [-6, 0], duration: 350, ease: 'outExpo' });
     }
-    if (a === 'solve') showSolution();
+    if (a === 'solve') { if (!done) peeked = true; showSolution(); }
     if (a === 'more') onMore(el);
     if (a === 'board') {
       e.preventDefault();
@@ -204,7 +206,7 @@ function renderAi(animateIn = false) {
     body.innerHTML = `<div class="empty-art">
       <div><h2>Your problems show up here.</h2><p>Tell the generator what you're working on. Every problem comes with a hint and a worked solution.</p>
       <div class="sample"><div>"Problems like <b>2(x−3) = 4x + 8</b>"</div><div>"Harder <b>factoring</b> problems"</div><div>"10 mixed <b>SOH-CAH-TOA</b> word problems"</div></div>
-      <p style="margin-top:28px"><button class="btn" id="go-bank">${icon('book')}Or browse 1,260 prebuilt problems</button></p></div></div>`;
+      <p style="margin-top:28px"><button class="btn" id="go-bank">${icon('book')}Or browse ${(COURSES.reduce((s, c) => s + c.units.reduce((a, u) => a + u.topics.length, 0), 0) * 14).toLocaleString()} prebuilt problems</button></p></div></div>`;
     $('#go-bank').addEventListener('click', () => setMode('bank'));
     return;
   }

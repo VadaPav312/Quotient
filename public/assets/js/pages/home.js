@@ -238,7 +238,7 @@ $('#unit-grid').innerHTML = COURSES.map((c) => {
     <ol class="unit-list"><span class="unit-rail"><i></i></span>
       ${c.units.map((u, i) => `<li class="unit-item" data-reveal>
         <span class="unit-n">${String(i + 1).padStart(2, '0')}</span>
-        <div><h4>${esc(u.title)}</h4><div class="unit-topics">${u.topics.map((t) => `<a class="chip chip-outline" href="/practice?topic=${t.id}">${esc(t.title)}</a>`).join('')}</div></div>
+        <h4>${esc(u.title)}</h4>
       </li>`).join('')}
     </ol>
     <a class="btn btn-sm unit-go" href="/learn?course=${c.id}">Open ${esc(c.short)} ${icon('arrow')}</a>
@@ -254,7 +254,7 @@ function railProgress() {
 }
 
 // ── Live solver: real course problems, solved step by step ─────────────
-const DEMO = ['alg1.multi-step', 'geo.pythagorean', 'alg2.log-eq', 'precalc.trig-eq', 'alg1.systems', 'geo.circle-eq', 'alg2.radical-eq', 'precalc.law-sines-cosines', 'alg1.solve-quad', 'geo.similar', 'alg2.complex', 'calcab.power-rule', 'calcbc.geo-series'].filter(topicById);
+const DEMO = ['alg1.multi-step', 'geo.pythagorean', 'alg2.log-eq', 'precalc.trig-eq', 'alg1.systems', 'geo.circle-eq', 'alg2.radical-eq', 'precalc.law-sines-cosines', 'alg1.solve-quad', 'geo.similar', 'alg2.complex', 'calcab.power-rule', 'calcbc.geo-series', 'stats.regression'].filter(topicById);
 let demoIndex = 0, solverOn = false, solverBusy = false, solverTimer = null;
 function runSolver() {
   if (!solverOn) { solverBusy = false; return; }
@@ -284,11 +284,9 @@ whenVisible($('.solver'), () => { solverOn = true; if (!solverBusy) runSolver();
 // Each tile has one timeline that ends on the tile's resting picture. It plays
 // when the tile scrolls into view and again on hover, never cutting itself off.
 $('#fc-tex').innerHTML = tex('a^2 + b^2 = c^2');
-const bouncy = spring({ stiffness: 260, damping: 14 });
 const TILES = {
-  't-learn': (tl, q, draws) => tl
-    .add(draws, { draw: ['0 0', '0 1'], duration: 1100, ease: 'inOutQuad' }, 150)
-    .add(q('.node'), { scale: [0, 1], ease: bouncy, delay: stagger(380) }, 0),
+  't-learn': (tl, q) => tl
+    .add(q('.af'), { scaleY: [0, 1], duration: 900, delay: stagger(140) }, 100),
   't-practice': (tl, q) => tl
     .add(q('.bubble.me'), { y: [12, 0], opacity: [0, 1], duration: 500 }, 0)
     .add(q('.bubble.ai'), { y: [12, 0], opacity: [0, 1], duration: 500 }, 550)
@@ -332,7 +330,7 @@ if (!reduced) $$('.tool').forEach((card) => {
 $('#course-list').innerHTML = COURSES.map((c, i) => `
   <a class="course-row" href="/learn?course=${c.id}">
     <span class="course-num">${String(i + 1).padStart(2, '0')}</span>
-    <h3><span class="course-swatch" style="background:${c.color}"></span>${c.name}${c.id.startsWith('calc') ? '<span class="chip chip-accent">AP</span>' : ''}</h3>
+    <h3><span class="course-swatch" style="background:${c.color}"></span>${c.name}${/^(calc|stats)/.test(c.id) ? '<span class="chip chip-accent">AP</span>' : ''}</h3>
     <div class="course-units"><b>${c.units.length} units · ${c.units.reduce((s, u) => s + u.topics.length, 0)} topics.</b> ${esc(c.blurb || '')}</div>
     <span class="course-go">${icon('arrow')}</span>
   </a>`).join('');

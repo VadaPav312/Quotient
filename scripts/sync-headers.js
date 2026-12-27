@@ -1,7 +1,7 @@
 // Regenerates vercel.json's security headers from lib/csp.js so production
 // and local dev never drift apart. Usage: npm run sync-headers
 import fs from 'fs';
-import { HEADERS } from '../lib/csp.js';
+import { headers } from '../lib/csp.js';
 
 const config = {
   $schema: 'https://openapi.vercel.sh/vercel.json',
@@ -12,7 +12,7 @@ const config = {
   headers: [{
     source: '/(.*)',
     headers: [
-      ...Object.entries(HEADERS).map(([key, value]) => ({ key, value })),
+      ...Object.entries(headers()).map(([key, value]) => ({ key, value })),
       { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' }
     ]
   }]

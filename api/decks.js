@@ -1,6 +1,4 @@
-import { vercel } from '../lib/vercel.js';
+import { endpoint } from '../lib/http.js';
 import { decks } from '../lib/handlers.js';
-export default vercel(decks, {
-  methods: ['GET', 'POST', 'PUT', 'DELETE'],
-  bucket: (m) => (m === 'GET' ? 'deckRead' : 'deckWrite')
-});
+const write = { run: decks, bucket: 'deckWrite' };
+export default endpoint({ GET: { run: decks, bucket: 'deckRead' }, POST: write, PUT: write, DELETE: write }, { maxBytes: 1_200_000 });

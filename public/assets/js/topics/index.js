@@ -9,6 +9,7 @@ import alg2 from './alg2.js';
 import precalc from './precalc.js';
 import calcab from './calcab.js';
 import calcbc from './calcbc.js';
+import stats from './stats.js';
 import { SYLLABUS } from './syllabus.js';
 import { TIPS } from './tips.js';
 import alg1More from './more/alg1.js';
@@ -17,9 +18,10 @@ import alg2More from './more/alg2.js';
 import precalcMore from './more/precalc.js';
 import calcabMore from './more/calcab.js';
 import calcbcMore from './more/calcbc.js';
+import statsMore from './more/stats.js';
 
-export const COURSES = [alg1, geo, alg2, precalc, calcab, calcbc];
-const MORE = { alg1: alg1More, geo: geoMore, alg2: alg2More, precalc: precalcMore, calcab: calcabMore, calcbc: calcbcMore };
+export const COURSES = [alg1, geo, alg2, precalc, calcab, calcbc, stats];
+const MORE = { alg1: alg1More, geo: geoMore, alg2: alg2More, precalc: precalcMore, calcab: calcabMore, calcbc: calcbcMore, stats: statsMore };
 
 // Rebuild each course's units from the syllabus.
 for (const c of COURSES) {

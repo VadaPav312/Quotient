@@ -2,13 +2,15 @@ import { initPage, animate, stagger, utils, reduced, $, $$, h, icon, esc, store,
 import { rich, check, normalize } from '../math.js';
 import { COURSES, courseById } from '../topics/index.js';
 import { api } from '../api.js';
+import { me } from '../session.js';
 import { PREMADE, premadeById, premadeMeta } from '../premade.js';
 
 initPage('flashcards');
 const view = $('#view');
 
 // ── Local records ────────────────────────────────────────────────────────
-// mine: [{ id, editKey, title, count, at, local? }]  (editKey proves ownership)
+// mine: [{ id, editKey, title, count, at, local? }]  (editKey proves ownership;
+// decks from the signed-in account use the session instead)
 const mine = () => store.get('fc:mine', []);
 const setMine = (l) => store.set('fc:mine', l);
 const ownKey = (id) => mine().find((d) => d.id === id)?.editKey;
@@ -560,4 +562,14 @@ function studyTest(d) {
   });
 }
 
+// Decks made while signed in follow the account to other computers. The server
+// checks ownership by session, so these entries need no edit key of their own.
+if (me) {
+  api('/api/decks?mine=1', { method: 'GET' }).then(({ decks }) => {
+    const have = new Set(mine().map((d) => d.id)), more = decks.filter((d) => !have.has(d.id));
+    if (!more.length) return;
+    setMine([...mine(), ...more.map((d) => ({ id: d.id, editKey: 'account', title: d.title, count: d.count, at: d.updatedAt }))]);
+    if (/^(#\/?(mine)?)?$/.test(location.hash)) route();
+  }).catch(() => {});
+}
 route();

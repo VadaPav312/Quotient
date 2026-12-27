@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quotient: high school math, made visible</title>
-  <meta name="description" content="Learn high school math, from Algebra 1 and Geometry to Algebra 2, Precalculus and beyond, with step-by-step courses, AI practice, a whiteboard that checks your work, a graphing calculator, timed tests and shared flashcards.">
+  <meta name="description" content="Learn high school math, from Algebra 1 and Geometry to Algebra 2, Precalculus, Calculus and AP Statistics, with visual courses, AI practice, a whiteboard that checks your work, a graphing calculator, timed tests and shared flashcards.">
   <link rel="icon" href="/assets/favicon.svg">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/katex.min.css" integrity="sha384-nlzWi9YwcXO4IOKWHnKc+U6Uh754Ql8KWUBUwJPgFpqCR0ChfpE448iLCZAkLg3z" crossorigin="anonymous">
   <link rel="stylesheet" href="/assets/css/app.css">
   <link rel="stylesheet" href="/assets/css/home.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/katex.min.js" integrity="sha384-thazbaCpP+I6tVPDyFZFqjnu9Pqd1h2QBusTc8yYsmRgA5X1x4igiZRq5vt5BxU5" crossorigin="anonymous"></script>
   <script type="module" src="/assets/js/pages/home.js"></script>
 </head>
 <body>
 <main>
   <section class="hero container">
     <div class="hero-copy">
-      <p class="eyebrow" data-reveal>Algebra 1 · Geometry · Algebra 2 · Precalculus · Calculus</p>
+      <p class="eyebrow" data-reveal>Algebra 1 · Geometry · Algebra 2 · Precalculus · Calculus · AP Statistics</p>
       <h1 class="display hero-title" id="hero-title">Math, <em>made visible.</em></h1>
-      <p class="hero-sub muted" data-reveal>Watch lines, triangles, parabolas and waves move. Then learn them with full-year high school courses, unlimited practice with worked solutions, a whiteboard that spots your mistakes, and a graphing calculator. No account needed.</p>
+      <p class="hero-sub muted" data-reveal>Watch lines, triangles, parabolas and waves move. Then learn them with full-year high school courses, unlimited practice with worked solutions, a whiteboard that spots your mistakes, and a graphing calculator. Start without an account, or sign in to save your progress and join a class.</p>
       <div class="row row-wrap hero-ctas" data-reveal>
         <a class="btn btn-primary btn-lg magnetic" href="/learn">Start learning <span class="arrow"></span></a>
         <a class="btn btn-lg magnetic" href="/practice">Practice problems</a>
@@ -90,7 +90,7 @@
 
   <section class="container">
     <div class="section-head" data-reveal>
-      <p class="eyebrow">All six courses</p>
+      <p class="eyebrow">All seven courses</p>
       <h2 class="display section-title">Every unit, <em>start to finish.</em></h2>
     </div>
     <div class="unit-grid" id="unit-grid"></div>
@@ -120,8 +120,8 @@
     </div>
     <div class="bento">
       <a class="tool card card-hover t-learn" href="/learn" data-reveal>
-        <div class="tool-art"><svg viewBox="0 0 240 120" class="art-path"><path d="M20 90 C45 90 60 50 85 50 S125 72 150 72 S195 34 220 34" fill="none" stroke="var(--ink-4)" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/><path class="draw" d="M20 90 C45 90 60 50 85 50 S125 72 150 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="90" r="11" class="node done"/><circle cx="85" cy="50" r="11" class="node done"/><circle cx="150" cy="72" r="11" class="node now"/><circle cx="220" cy="34" r="11" class="node"/></svg></div>
-        <div class="tool-body"><h3>Learn</h3><p class="muted">A full year of every course, taught with pictures you can move: 276 interactive diagrams, worked examples and checkpoints.</p></div>
+        <div class="tool-art"><svg viewBox="0 0 240 120" class="art-atlas"><defs><clipPath id="tile"><rect width="60" height="40" rx="7"/></clipPath></defs><g transform="translate(20 14)" style="color:var(--c-alg1)"><rect width="60" height="40" rx="7" class="at"/><rect y="0" width="60" height="40" rx="7" class="af" clip-path="url(#tile)"/><path d="M8 32L52 9" class="al"/></g><g transform="translate(90 14)" style="color:var(--c-geo)"><rect width="60" height="40" rx="7" class="at"/><rect y="0" width="60" height="40" rx="7" class="af" clip-path="url(#tile)"/><path d="M12 32L48 32L48 10Z" class="al"/></g><g transform="translate(160 14)" style="color:var(--c-alg2)"><rect width="60" height="40" rx="7" class="at"/><rect y="10" width="60" height="30" rx="0" class="af" clip-path="url(#tile)"/><path d="M8 9Q30 58 52 9" class="al"/></g><g transform="translate(20 66)" style="color:var(--c-precalc)"><rect width="60" height="40" rx="7" class="at"/><rect y="20" width="60" height="20" rx="0" class="af" clip-path="url(#tile)"/><path d="M6 20Q17 2 30 20T54 20" class="al"/></g><g transform="translate(90 66)" style="color:var(--c-stats)"><rect width="60" height="40" rx="7" class="at"/><rect y="30" width="60" height="10" rx="0" class="af" clip-path="url(#tile)"/><path d="M8 31Q36 30 52 8" class="al"/></g><g transform="translate(160 66)" style="color:var(--c-calcab)"><rect width="60" height="40" rx="7" class="at"/><rect y="40" width="60" height="0" rx="0" class="af" clip-path="url(#tile)"/><path d="M8 32C24 32 22 9 30 9S36 32 52 32" class="al"/></g></svg></div>
+        <div class="tool-body"><h3>Learn</h3><p class="muted">A full year of every course, taught with pictures you can move. Each topic gains colour as you learn it.</p></div>
       </a>
       <a class="tool card card-hover t-practice" href="/practice" data-reveal>
         <div class="tool-art chat-art">
@@ -154,10 +154,27 @@
     </div>
   </section>
 
+  <section class="container teach">
+    <div class="teach-copy" data-reveal>
+      <p class="eyebrow">For teachers</p>
+      <h2 class="display section-title">See your class <em>from your own desk.</em></h2>
+      <p class="muted">Assign homework, quizzes and tests from the problem bank, or upload your own worksheet. Set the time limit, the due date and whether students see the answers. Grading is done for you, and the gradebook shows who needs help.</p>
+      <a class="btn btn-lg" href="/login?new=1">Create a teacher account</a>
+    </div>
+    <div class="teach-art card" data-reveal aria-hidden="true">
+      <div class="ta-row ta-head"><span></span><span>Slope</span><span>Systems</span><span>Factoring</span></div>
+      <div class="ta-row"><b>Student A</b><i class="s">92%</i><i class="s">88%</i><i class="o">71%</i></div>
+      <div class="ta-row"><b>Student B</b><i class="s">85%</i><i class="o">64%</i><i class="l">48%</i></div>
+      <div class="ta-row"><b>Student C</b><i class="o">76%</i><i class="s">90%</i><i class="l">39%</i></div>
+      <div class="ta-row"><b>Student D</b><i class="s">97%</i><i class="s">81%</i><i class="l">52%</i></div>
+      <p class="tip">Example data. Here the whole class needs another look at factoring.</p>
+    </div>
+  </section>
+
   <section class="container courses">
     <div class="section-head" data-reveal>
       <p class="eyebrow">Pick your course</p>
-      <h2 class="display section-title">Six courses, <em>one place.</em></h2>
+      <h2 class="display section-title">Seven courses, <em>one place.</em></h2>
     </div>
     <div class="course-list" id="course-list"></div>
   </section>

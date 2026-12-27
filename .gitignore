@@ -43,3 +43,7 @@ data/
 # --- DEMO VIDEO (generated voice clips and saved AI answers) ---
 demo/.cache/
 demo/*.mp4
+
+# --- iOS ---
+xcuserdata/
+ios/build/

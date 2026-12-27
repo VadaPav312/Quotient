@@ -1,10 +1,18 @@
 // Shared UI: nav, page transitions, motion helpers, toasts, modals, tabs,
 // and local persistence. Every page imports this.
-import { animate, stagger, createSpring, utils } from '../vendor/anime.js';
+import { animate, stagger, spring as makeSpring, utils } from '../vendor/anime.js';
+import { me, NS, signOut } from './session.js';
 
-export { animate, stagger, createSpring, utils };
+export { animate, stagger, utils, me };
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-export const spring = (o = {}) => createSpring({ stiffness: 260, damping: 22, ...o });
+export const spring = (o = {}) => makeSpring({ stiffness: 260, damping: 22, ...o });
+
+// ── The iOS app shows these same pages (see ios/). It draws its own menu, and
+// pages can ask it for things a phone does better. On the web this does nothing.
+const phone = globalThis.webkit?.messageHandlers?.app;
+export const inApp = !!phone && document.documentElement.classList.contains('in-app');
+export const tellApp = (msg) => (inApp ? phone.postMessage(msg) : Promise.resolve(null));
+if (inApp) tellApp({ type: 'user', id: me?.id || '' }).catch(() => {});
 
 // ── Icons (24px grid, 1.6 stroke) ────────────────────────────────────────
 const P = {
@@ -59,6 +67,11 @@ const P = {
   settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
   trophy: 'M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4.5v1.5A3.5 3.5 0 0 0 8 11M16 6h3.5v1.5A3.5 3.5 0 0 1 16 11M12 13v4M8 21h8M9.5 17h5v4h-5z',
   chat: 'M4 5h16v11H9l-5 4V5z',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5a7.5 7.5 0 0 1 15 0',
+  users: 'M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8',
+  chart: 'M4 20h16M7 16v-5M12 16V6M17 16v-8',
+  logout: 'M10 4H5v16h5M14 8l4 4-4 4M18 12H9',
+  mail: 'M4 6h16v12H4zM4 7l8 6 8-6',
   fn: 'M14 4h-1.5A2.5 2.5 0 0 0 10 6.5V20M7 10h6M14 13l5 6M19 13l-5 6',
   keypad: 'M5 3h14v18H5zM8 7h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01'
 };
@@ -80,7 +93,6 @@ export function h(html) {
 }
 
 // ── Local storage ────────────────────────────────────────────────────────
-const NS = 'quotient:';
 export const store = {
   get(key, fallback = null) {
     try { const v = localStorage.getItem(NS + key); return v == null ? fallback : JSON.parse(v); } catch { return fallback; }
@@ -102,6 +114,24 @@ export const PAGES = [
   ['import', 'Import', '/import']
 ];
 
+const initials = (name) => String(name || '?').trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+export const avatar = (name) => `<span class="avatar" aria-hidden="true">${esc(initials(name))}</span>`;
+const HOME = me?.role === 'teacher' ? 'My classes' : 'My work';
+function accountHtml(active) {
+  if (!me) return `<a class="btn btn-sm${active === 'login' ? ' btn-ghost' : ''}" href="/login">Sign in</a>`;
+  return `<a class="btn btn-sm nav-home" href="/dashboard">${HOME}</a><div class="acct"><button class="acct-btn" aria-haspopup="true" aria-expanded="false" aria-label="Account menu for ${esc(me.name)}">${avatar(me.name)}</button>
+    <div class="acct-menu" hidden><p class="acct-name">${esc(me.name)}<span>${me.role === 'teacher' ? 'Teacher' : 'Student'}</span></p>
+      <a href="/dashboard">${icon('chart')}${HOME}</a><a href="/account">${icon('settings')}Account settings</a><button data-signout>${icon('logout')}Sign out</button></div></div>`;
+}
+function wireAccount(nav) {
+  const btn = $('.acct-btn', nav), menu = $('.acct-menu', nav);
+  if (!btn) return;
+  const show = (open) => { menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (open && !reduced) animate(menu, { opacity: [0, 1], y: [-6, 0], duration: 220, ease: 'outExpo' }); };
+  btn.addEventListener('click', () => show(menu.hidden));
+  document.addEventListener('click', (e) => { if (!e.target.closest('.acct')) show(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { show(false); btn.focus(); } });
+  $('[data-signout]', menu).addEventListener('click', () => signOut().catch((e) => toast(e.message, 'bad')));
+}
 
 export function mountNav(active) {
   const nav = h(`
@@ -113,11 +143,13 @@ export function mountNav(active) {
           ${PAGES.map(([id, label, href]) => `<a class="nav-link${id === active ? ' active' : ''}" href="${href}" data-id="${id}">${label}</a>`).join('')}
         </nav>
         <div class="nav-right">
+          ${accountHtml(active)}
           <button class="btn btn-ghost btn-icon nav-menu-btn" aria-label="Menu" aria-expanded="false">${icon('menu')}</button>
         </div>
       </div>
     </header>`);
   document.body.prepend(nav);
+  wireAccount(nav);
 
   // Hover pill that glides between links.
   const links = $('.nav-links', nav);
@@ -138,7 +170,7 @@ export function mountNav(active) {
   btn.addEventListener('click', () => {
     let menu = $('.mobile-menu');
     if (menu) { menu.remove(); btn.setAttribute('aria-expanded', 'false'); return; }
-    menu = h(`<div class="mobile-menu">${PAGES.map(([, l, href]) => `<a href="${href}">${l}</a>`).join('')}</div>`);
+    menu = h(`<div class="mobile-menu">${PAGES.map(([, l, href]) => `<a href="${href}">${l}</a>`).join('')}<a href="${me ? '/dashboard' : '/login'}">${me ? HOME : 'Sign in'}</a></div>`);
     document.body.append(menu);
     btn.setAttribute('aria-expanded', 'true');
     animate(menu.children, { opacity: [0, 1], y: [16, 0], delay: stagger(35), duration: 500, ease: 'outExpo' });
@@ -149,7 +181,7 @@ export function mountFooter() {
   document.body.append(h(`
     <footer class="footer"><div class="container footer-inner">
       <div class="row"><span class="brand-mark" style="width:20px;height:20px;border-radius:5px">${MARK}</span><span>${BRAND}: practice that shows its work.</span></div>
-      <div class="row" style="gap:18px">${PAGES.map(([, l, href]) => `<a href="${href}">${l}</a>`).join('')}</div>
+      <div class="row" style="gap:18px">${PAGES.map(([, l, href]) => `<a href="${href}">${l}</a>`).join('')}<a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
     </div></footer>`));
 }
 
@@ -346,6 +378,7 @@ export function setBar(barEl, frac) {
 // ── Sound: tiny synthesized blips (no audio files) ───────────────────────
 let actx;
 export function sound(kind) {
+  if (inApp && (kind === 'good' || kind === 'bad')) tellApp({ type: 'feel', ok: kind === 'good' }).catch(() => {});
   if (store.get('muted', false)) return;
   try {
     actx = actx || new AudioContext();

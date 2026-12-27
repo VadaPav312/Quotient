@@ -245,7 +245,7 @@ const ACTS = {
     const tools = $('.tools', D()).getBoundingClientRect().top; await scroll(page, tools - 70, 1900);
   } },
   learn: { prepare: () => open('/learn?course=alg1', 'learn'), async run(until) {
-    await click('.node.open'); await wait(350); await click('[data-act="start"]', 450);
+    await click('.next-card', 700);
     // Bring the sliders above the bottom bar, keeping the picture in view.
     const s1 = await find('.viz input[data-k="a"]'); await wait(300); await scroll($('#l-body', D()), s1.getBoundingClientRect().top - 590, 800); await until(0.27);
     await slide('.viz input[data-k="a"]', 5, 1100); await slide('.viz input[data-k="b"]', -7, 1500);

@@ -73,5 +73,20 @@ export const SYLLABUS = {
     ['Sequences & Series Tests', ['sequences', 'nth-term', 'geo-series', 'telescoping', 'p-series', 'comparison', 'ratio-test', 'alt-series', 'abs-cond', 'convergence']],
     ['Power Series', ['radius', 'interval', 'series-ops']],
     ['Taylor & Maclaurin Series', ['taylor', 'maclaurin', 'taylor-approx', 'known-sums', 'lagrange']]
+  ],
+  // Follows the AP framework first tested in May 2027, one topic for each of its 55 topics.
+  stats: [
+    ['Displaying Data', ['intro', 'variables', 'freq-table', 'bar-pie', 'histograms']],
+    ['Describing Data', ['shape', 'summary-stats', 'boxplots', 'z-scores']],
+    ['Collecting Data', ['investigative', 'sampling', 'bias', 'experiments']],
+    ['Two-Way Tables & Probability', ['two-way-tables', 'joint-marginal', 'simulation', 'probability', 'mutually-exclusive', 'conditional-prob', 'independence']],
+    ['Random Variables & Distributions', ['random-variables', 'expected-value', 'binomial', 'normal', 'clt']],
+    ['Estimating a Proportion', ['estimators', 'phat-dist', 'ci-prop', 'ci-prop-claim']],
+    ['Testing a Proportion', ['test-prop-setup', 'p-values', 'test-prop', 'errors-power']],
+    ['Comparing Two Proportions', ['diff-prop-dist', 'ci-diff-prop', 'ci-diff-prop-claim', 'test-diff-prop-setup', 'test-diff-prop']],
+    ['Chi-Square Tests', ['chi-setup', 'chi-test']],
+    ['Inference for One Mean', ['xbar-dist', 'ci-mean', 'ci-mean-claim', 'test-mean-setup', 'test-mean']],
+    ['Comparing Two Means', ['diff-mean-dist', 'ci-diff-mean', 'ci-diff-mean-claim', 'test-diff-mean-setup', 'test-diff-mean']],
+    ['Regression', ['scatterplots', 'correlation', 'regression', 'residuals', 'least-squares']]
   ]
 };

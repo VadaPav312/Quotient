@@ -1,25 +1,27 @@
 {
-  "name": "mathpath",
-  "version": "2.0.0",
+  "name": "quotient",
+  "version": "3.0.0",
   "private": true,
-  "description": "Math study app: AI practice, interactive course, whiteboard checker, graphing calculator, timed tests and shared flashcards.",
+  "description": "High school math study app: visual courses, AI practice, whiteboard checker, graphing calculator, timed tests, flashcards, student accounts and teacher dashboards.",
   "type": "module",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node scripts/check-topics.js && node scripts/check-visuals.js",
+    "dev:auth": "node scripts/dev-auth.js",
+    "test": "node scripts/test.js",
     "sync-headers": "node scripts/sync-headers.js"
   },
   "dependencies": {
     "dotenv": "^17.4.1",
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "jose": "^6.3.1",
+    "mathjs": "^15.3.0"
   },
   "devDependencies": {
-    "katex": "^0.16.47",
-    "mathjs": "^14.9.1"
+    "katex": "^0.19.4"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   }
 }

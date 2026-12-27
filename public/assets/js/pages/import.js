@@ -1,13 +1,13 @@
 import { initPage, animate, stagger, reduced, $, $$, h, icon, esc, store, toast, segmented, sound, setBar } from '../ui.js';
 import { rich } from '../math.js';
+import { trackAnswer } from '../track.js';
 import { answerWidget, qHtml, answerHtml, stepsHtml, revealSteps, fromAi, typeable, INPUT_TIPS } from '../problem.js';
 import { ai, vision } from '../api.js';
+import { loadPdfJs, imageToJpeg, MAX_SIDE } from '../files.js';
 
 initPage('import');
 const view = $('#view');
-const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';
-const PDFJS_WORKER = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
-const MAX_PAGES = 6, MAX_SIDE = 1600, MAX_FILE = 20 * 1024 * 1024;
+const MAX_PAGES = 6, MAX_FILE = 20 * 1024 * 1024;
 
 let files = []; // { file, kind: 'pdf'|'image', url? }
 
@@ -67,18 +67,6 @@ function renderFiles() {
 // ═════════════════════════════════════════════════════════════════════════
 //  Conversion
 // ═════════════════════════════════════════════════════════════════════════
-let pdfjsLib = null;
-async function loadPdfJs() {
-  if (pdfjsLib) return pdfjsLib;
-  pdfjsLib = await import(PDFJS);
-  // Workers must be same-origin: wrap the CDN worker in a blob module worker.
-  try {
-    const blob = new Blob([`import "${PDFJS_WORKER}";`], { type: 'text/javascript' });
-    pdfjsLib.GlobalWorkerOptions.workerPort = new Worker(URL.createObjectURL(blob), { type: 'module' });
-  } catch { pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER; }
-  return pdfjsLib;
-}
-
 function progressUI(labels) {
   view.innerHTML = `<div style="text-align:center;padding-top:6vh">
     <p class="eyebrow">Working on it</p>
@@ -92,26 +80,6 @@ function progressUI(labels) {
     const ic = $('.ic', el);
     ic.innerHTML = k < i ? icon('check') : k === i ? '<span class="loader" style="width:14px;height:14px;border-width:2px"></span>' : '';
   });
-}
-
-async function imageToJpeg(src, maxSide = MAX_SIDE) {
-  // src: File/Blob or canvas
-  let bmp, w, hgt;
-  if (src instanceof HTMLCanvasElement) { bmp = src; w = src.width; hgt = src.height; }
-  else {
-    try { bmp = await createImageBitmap(src); }
-    catch { throw new Error(`Couldn't open ${src.name || 'that image'}. HEIC photos may need converting to JPG first.`); }
-    w = bmp.width; hgt = bmp.height;
-  }
-  const k = Math.min(1, maxSide / Math.max(w, hgt));
-  const c = document.createElement('canvas');
-  c.width = Math.round(w * k); c.height = Math.round(hgt * k);
-  const g = c.getContext('2d');
-  g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
-  g.drawImage(bmp, 0, 0, c.width, c.height);
-  let q = 0.85, url = c.toDataURL('image/jpeg', q);
-  while (url.length > 1.7e6 && q > 0.4) { q -= 0.15; url = c.toDataURL('image/jpeg', q); }
-  return { mime: 'image/jpeg', data: url.split(',')[1], canvas: c };
 }
 
 async function convert({ text, files: fs }) {
@@ -264,6 +232,7 @@ function runQuiz(r) {
     }
     w.lock(ok); if (ok) right++;
     results.push(ok);
+    if (!skip) trackAnswer('ai', ok);
     sound(ok ? 'good' : 'bad');
     setBar($('#q-bar'), (k + 1) / probs.length);
     $('#q-out').innerHTML += `<div style="display:flex;gap:8px;align-items:center;padding:10px 12px;border-radius:9px;font-weight:600;font-size:14px;background:var(--${ok ? 'good' : 'bad'}-soft);color:var(--${ok ? 'good' : 'bad'})">${icon(ok ? 'check' : 'x')}${ok ? 'Correct' : `Answer: <span class="rich" style="font-weight:500;color:var(--ink)">${answerHtml(p)}</span>`}</div>

@@ -223,6 +223,70 @@ export const PREMADE = [
     ['Euler\'s method step', '$y_{n+1} = y_n + h \\cdot f(x_n, y_n)$'],
     ['Logistic growth', '$\\dfrac{dP}{dt} = kP\\left(1 - \\dfrac{P}{L}\\right)$, fastest growth at $P = \\dfrac{L}{2}$'],
     ['Integration by parts', '$\\displaystyle\\int u\\,dv = uv - \\int v\\,du$']
+  ]),
+  D('stats-describe', 'stats', 'Describing data', 'Center, spread, shape and outliers.', [
+    ['Four things to describe in a distribution', 'Shape, center, spread and unusual features, in context'],
+    ['Skewed right', 'The long tail is on the right. The mean is usually greater than the median'],
+    ['IQR', '$Q_3 - Q_1$'],
+    ['Outlier fences ($1.5 \\times$ IQR rule)', 'Below $Q_1 - 1.5\\,\\text{IQR}$ or above $Q_3 + 1.5\\,\\text{IQR}$'],
+    ['Resistant to outliers', 'Median and IQR (mean, SD and range are not)'],
+    ['$z$-score', '$z = \\dfrac{x - \\mu}{\\sigma}$: how many SDs from the mean'],
+    ['Empirical rule', 'About 68%, 95% and 99.7% within 1, 2 and 3 SDs, for a normal distribution'],
+    ['Adding a constant to every value', 'Moves center and position. Spread and shape stay the same'],
+    ['Multiplying every value by $c$', 'Multiplies the mean, median, SD and IQR by $|c|$ (center by $c$)'],
+    ['Parameter vs. statistic', 'A parameter describes a population, a statistic describes a sample']
+  ]),
+  D('stats-collect', 'stats', 'Collecting data', 'Sampling, bias and experiments.', [
+    ['Simple random sample (SRS)', 'Every group of size $n$ has the same chance of being chosen'],
+    ['Stratified sample', 'Split into groups of similar people, then take an SRS from every group'],
+    ['Cluster sample', 'Split into mixed groups, pick some groups at random, use everyone in them'],
+    ['Systematic sample', 'Random start, then every $k$th person'],
+    ['Undercoverage', 'Part of the population has less chance of being in the sample'],
+    ['Nonresponse bias', 'People who were chosen can\'t be reached or don\'t answer'],
+    ['Voluntary response bias', 'People choose themselves, so strong opinions are overrepresented'],
+    ['When can you conclude cause and effect?', 'When treatments were randomly assigned'],
+    ['When can you generalize to a population?', 'When the sample was randomly selected from it'],
+    ['Confounding variable', 'Related to the explanatory variable and also affects the response, so effects can\'t be told apart'],
+    ['Why block?', 'To remove variation from a known source by comparing within similar groups']
+  ]),
+  D('stats-probability', 'stats', 'Probability and random variables', 'Rules, binomial and combining variables.', [
+    ['$P(A \\cup B)$', '$P(A) + P(B) - P(A \\cap B)$'],
+    ['$P(A \\mid B)$', '$\\dfrac{P(A \\cap B)}{P(B)}$'],
+    ['$A$ and $B$ are independent when…', '$P(A \\mid B) = P(A)$'],
+    ['Mutually exclusive', '$P(A \\cap B) = 0$'],
+    ['Mean of a discrete random variable', '$\\mu_X = \\sum x_i\\,P(x_i)$'],
+    ['SD of a discrete random variable', '$\\sigma_X = \\sqrt{\\sum (x_i - \\mu_X)^2 P(x_i)}$'],
+    ['Conditions for a binomial', 'Two outcomes, independent trials, fixed $n$, same $p$'],
+    ['Binomial probability', '$P(X = k) = \\dbinom{n}{k} p^k (1-p)^{n-k}$'],
+    ['Binomial mean and SD', '$\\mu = np$, $\\sigma = \\sqrt{np(1-p)}$'],
+    ['SD of $X - Y$ (independent)', '$\\sqrt{\\sigma_X^2 + \\sigma_Y^2}$: variances add, even for a difference']
+  ]),
+  D('stats-inference', 'stats', 'Inference essentials', 'Conditions, intervals, tests and what they mean.', [
+    ['Confidence interval, general form', 'statistic $\\pm$ (critical value)(standard error)'],
+    ['Interpret a 95% confidence interval', 'We are 95% confident the interval captures the true parameter (named in context)'],
+    ['Interpret the 95% confidence level', 'In many samples, about 95% of the intervals made this way capture the parameter'],
+    ['Standard error of $\\hat p$', '$\\sqrt{\\dfrac{\\hat p(1 - \\hat p)}{n}}$'],
+    ['Test statistic for one proportion', '$z = \\dfrac{\\hat p - p_0}{\\sqrt{p_0(1-p_0)/n}}$'],
+    ['Test statistic for one mean', '$t = \\dfrac{\\bar x - \\mu_0}{s/\\sqrt n}$ with $n - 1$ degrees of freedom'],
+    ['Interpret a $p$-value', 'If $H_0$ is true, the chance of a result at least this extreme'],
+    ['$p$-value $\\le \\alpha$', 'Reject $H_0$: convincing evidence for $H_a$'],
+    ['Type I error', 'Rejecting $H_0$ when it is true. Probability $\\alpha$'],
+    ['Type II error', 'Failing to reject $H_0$ when $H_a$ is true'],
+    ['Ways to raise power', 'Larger $n$, larger $\\alpha$, or a true value farther from $H_0$'],
+    ['Chi-square statistic', '$\\chi^2 = \\sum \\dfrac{(\\text{observed} - \\text{expected})^2}{\\text{expected}}$'],
+    ['Expected count in a two-way table', '$\\dfrac{(\\text{row total})(\\text{column total})}{\\text{table total}}$']
+  ]),
+  D('stats-regression', 'stats', 'Scatterplots and regression', 'Lines, residuals and what $r$ can tell you.', [
+    ['Describe a scatterplot', 'Direction, form, strength and unusual points, in context'],
+    ['Correlation $r$', 'Strength and direction of a linear relationship, from $-1$ to $1$'],
+    ['Residual', 'actual $-$ predicted: $y - \\hat y$'],
+    ['Slope of the least-squares line', '$b = r\\,\\dfrac{s_y}{s_x}$'],
+    ['Point the least-squares line always passes through', '$(\\bar x, \\bar y)$'],
+    ['Interpret the slope', 'For each 1 more unit of $x$, the predicted $y$ changes by $b$'],
+    ['Interpret $r^2$', 'The share of the variation in $y$ explained by the linear model with $x$'],
+    ['Curved pattern in a residual plot', 'A line is not a good model for the data'],
+    ['Extrapolation', 'Predicting outside the range of the data. Not reliable'],
+    ['Does correlation show causation?', 'No. Only a randomized experiment can']
   ])
 ];
 
