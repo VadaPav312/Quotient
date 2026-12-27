@@ -8,6 +8,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
+    "demo": "node demo/run.js",
     "dev:auth": "node scripts/dev-auth.js",
     "test": "node scripts/test.js",
     "sync-headers": "node scripts/sync-headers.js"

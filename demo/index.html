@@ -21,6 +21,7 @@
   /* Subtitles sit over the picture. */
   #caption { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 6; width: max-content; max-width: 660px; padding: 9px 20px 10px; border-radius: 12px; background: rgba(17,17,16,.86); color: #fff; font-size: 21px; font-weight: 500; letter-spacing: -.01em; line-height: 1.3; text-align: center; text-wrap: balance; }
   #caption:empty, #label { display: none; }
+  #c-phone.on ~ #caption { left: 452px; bottom: 60px; max-width: 600px; } /* clear of the phone */
   .card-scene { position: absolute; inset: 0 0 70px; display: grid; place-content: center; justify-items: center; text-align: center; gap: 26px; opacity: 0; transition: opacity .7s var(--ease); pointer-events: none; }
   .card-scene.on { opacity: 1; }
   .card-scene h1 { font-size: 124px; max-width: 1300px; }
@@ -47,6 +48,10 @@
   .ink { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; height: 400px; width: 100%; } .ink path { fill: none; stroke: #111110; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; } .ink rect { fill: rgba(220,38,38,.06); stroke: var(--bad); stroke-width: 2.4; }
   .json { margin: 0; height: 400px; background: #111110; color: #e9e8e2; border-radius: 18px; padding: 28px 32px; font: 500 20px/1.55 var(--mono); text-align: left; overflow: hidden; white-space: pre-wrap; } .json b { color: #ff9b8f; font-weight: 600; }
   .race { display: grid; gap: 12px; text-align: left; } .race div { display: grid; grid-template-columns: 190px 1fr 230px; gap: 20px; align-items: center; font: 500 18px var(--mono); } .race i { display: block; height: 16px; border-radius: 8px; width: 0; background: var(--ink-4); } .race .w i { background: var(--good); } .race em { font-style: normal; color: var(--ink-3); opacity: 0; transition: opacity .3s; } .race em.on { opacity: 1; } .race .w em { color: var(--good); }
+  #c-phone { grid-template-columns: 620px 400px; gap: 120px; align-items: center; text-align: left; justify-items: start; inset: 0; } #c-phone h2 { font-size: 84px; } #c-phone ul { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 18px; font-size: 27px; color: var(--ink-2); }
+  .phone { height: 830px; padding: 11px; border-radius: 62px; background: #111110; box-shadow: 0 30px 70px rgba(0,0,0,.2); } .phone video { display: block; height: 100%; border-radius: 51px; background: var(--bg); }
+  .ways { width: 1180px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; } .ways .panel { display: grid; justify-items: center; gap: 14px; text-align: center; padding: 38px 20px; } .ways svg { width: 58px; height: 58px; } .ways b { font: 400 38px/1 var(--serif); } .ways span { font: 500 18px var(--mono); color: var(--good); }
+  .flow { width: 1360px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: left; } .flow .panel { padding: 28px 28px 32px; } .flow small { font: 500 17px var(--mono); color: var(--accent); } .flow b { display: block; font: 400 38px/1.05 var(--serif); margin: 16px 0 12px; } .flow p { margin: 0; font-size: 21px; line-height: 1.45; color: var(--ink-2); }
   #setup { position: fixed; inset: 0; z-index: 20; background: var(--bg); display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center; }
   #setup h1 { font-size: 64px; } #setup p { max-width: 540px; } #setup .row { justify-content: center; }
   #count { position: fixed; inset: 0; z-index: 21; background: var(--bg); display: grid; place-content: center; font: 400 180px/1 var(--serif); }
@@ -58,13 +63,13 @@
   <div class="card-scene" id="c-close">
     <div class="lockup"><img src="/assets/favicon.svg" alt="">Quotient</div>
     <h1 class="display" style="font-size:60px"><em>Math, made visible.</em></h1>
-    <div class="facts"><div><b>7</b><span>full courses</span></div><div><b>331</b><span>interactive topics</span></div><div><b>∞</b><span>practice problems</span></div><div><b>0</b><span>accounts needed</span></div></div>
+    <div class="facts"><div><b>7</b><span>full courses</span></div><div><b>331</b><span>interactive topics</span></div><div><b>∞</b><span>practice problems</span></div><div><b>1</b><span>account for web and iPhone</span></div></div>
   </div>
   <div class="card-scene" id="c-stat"><div class="big in">45%</div><h2 class="in" style="max-width:1000px">of American 12th graders score below Basic in math.</h2><p class="src in">The highest share ever recorded. Source: 2024 Nation's Report Card (NAEP), Grade 12 Mathematics</p></div>
   <div class="card-scene wide" id="c-built" style="justify-self:center;left:120px;right:120px;width:auto">
     <h2 class="in">How it's built</h2>
     <div class="cols"><div class="panel in"><h3>Code, where math must be right</h3><ul><li>331 lessons and visuals</li><li>Problems, tests and solutions</li><li>Answer checking</li><li>Graphing engine</li></ul></div><div class="panel ai in"><h3>AI, where code can't go</h3><ul><li>Reading handwriting</li><li>Explaining the mistake</li><li>Practice from your own words</li><li>Turning worksheets into quizzes</li></ul></div></div>
-    <div class="stack in">HTML · CSS · JavaScript · KaTeX · math.js · Node · Vercel · Gemini · Cerebras · Upstash</div>
+    <div class="stack in">HTML · CSS · JavaScript · KaTeX · math.js · Node · Vercel · Firebase · Upstash · Gemini · SwiftUI</div>
   </div>
   <div class="card-scene wide" id="c-engine" style="left:120px;right:120px;width:auto">
     <h2 class="in">One generator for every topic</h2><div id="gen" class="in"></div>
@@ -75,6 +80,12 @@
     <h2 class="in">From ink to answer</h2><div class="cols"><svg class="ink in" viewBox="0 0 640 400"></svg><pre class="json in"></pre></div>
     <div class="race in"><div><span>First model</span><i></i><em>slow, cancelled</em></div><div class="w"><span>Second model</span><i></i><em>✓ first good answer</em></div></div>
   </div>
+  <div class="card-scene" id="c-signin"><h2 class="in">Sign in your way</h2>
+    <div class="ways"><div class="panel in"><i id="g-logo"></i><b>Google</b><span>One click</span></div><div class="panel in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg><b>Email</b><span>Password reset built in</span></div><div class="panel in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/></svg><b>Guest</b><span>Study with no account</span></div></div>
+    <div class="stack in">Firebase Authentication · Server-side sessions · Hashed tokens · Rate limits</div></div>
+  <div class="card-scene" id="c-ai"><h2 class="in">AI, engineered for math</h2>
+    <div class="flow"><div class="panel in"><small>01</small><b>Custom teaching prompts</b><p>Five sets of instructions, each written for one teaching job.</p></div><div class="panel in"><small>02</small><b>Structured output</b><p>It returns data the app can use, not a wall of chat text.</p></div><div class="panel in"><small>03</small><b>Checked by code</b><p>Broken answers are rejected before a student sees them.</p></div><div class="panel in"><small>04</small><b>Four-model backup</b><p>If one model is slow or down, the next one steps in.</p></div></div></div>
+  <div class="card-scene" id="c-phone"><div><h2 class="in">Quotient for iPhone</h2><ul><li class="in">One account for web and phone</li><li class="in">Homework, quizzes and tests</li><li class="in">Reminders before work is due</li></ul></div><div class="phone in"><video muted playsinline preload="auto"></video></div></div>
   <div id="window"><iframe id="app" allow="autoplay" title="Quotient"></iframe><svg id="cursor" viewBox="0 0 24 24"><path d="M4 2l15 11.5-6.6.9L9 21z" fill="#111110" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
   <span id="label"></span><div id="caption"></div>
 </div>

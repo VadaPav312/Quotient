@@ -10,7 +10,7 @@ import {
 import { inApp, tellApp } from './ui.js';
 
 export function firebase(config) {
-  const { emulator, ...app } = config;
+  const { emulator, microsoft, ...app } = config;
   const auth = initializeAuth(initializeApp(app), { persistence: inMemoryPersistence, popupRedirectResolver: browserPopupRedirectResolver });
   if (emulator) connectAuthEmulator(auth, emulator, { disableWarnings: true });
   const popup = (p) => { p.setCustomParameters({ prompt: 'select_account' }); return signInWithPopup(auth, p); };
@@ -34,7 +34,7 @@ const TEXT = {
   'wrong-password': 'That email and password don\'t match. Check them, or reset your password.',
   'user-not-found': 'That email and password don\'t match. Check them, or reset your password.',
   'invalid-email': 'That email address doesn\'t look right.',
-  'email-already-in-use': 'That email already has an account. Sign in instead, or use Google or Microsoft if that\'s how you started.',
+  'email-already-in-use': 'That email already has an account. Sign in instead, or use the Google button if that\'s how you started.',
   'weak-password': 'Use a longer password: at least 8 characters.',
   'password-does-not-meet-requirements': 'That password is too weak. Use at least 8 characters, with letters and numbers.',
   'too-many-requests': 'Too many tries. Wait a few minutes, or reset your password.',

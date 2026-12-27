@@ -43,7 +43,7 @@ Without Upstash keys, local dev saves to a file in `data/`. On Vercel, accounts 
 
 1. Go to [console.firebase.google.com](https://console.firebase.google.com) and create a project. You don't need Analytics or Hosting.
 2. **Build → Authentication → Get started → Sign-in method**: turn on **Email/Password** and **Google**.
-3. For **Microsoft**: in the [Microsoft Entra admin center](https://entra.microsoft.com), go to **App registrations → New registration**. Choose accounts in any organizational directory **and** personal accounts. Add the redirect address that Firebase shows on its Microsoft page (`https://PROJECT_ID.firebaseapp.com/__/auth/handler`) as a **Web** redirect URI. Then copy the **Application (client) ID** and a new **client secret** into Firebase. The secret expires, so note the date.
+3. For **Microsoft**: in the [Microsoft Entra admin center](https://entra.microsoft.com), go to **App registrations → New registration**. Choose accounts in any organizational directory **and** personal accounts. Add the redirect address that Firebase shows on its Microsoft page (`https://PROJECT_ID.firebaseapp.com/__/auth/handler`) as a **Web** redirect URI. Then copy the **Application (client) ID** and a new **client secret** into Firebase. The secret expires, so note the date. Then set `FIREBASE_MICROSOFT=on` so the button shows, and add Microsoft to the privacy page. It's hidden until then.
 4. **Authentication → Settings → Authorized domains**: add your site's domain, such as `your-app.vercel.app`.
 5. **Authentication → Settings**: keep **Email enumeration protection** on, and set the **Password policy** to at least 8 characters.
 6. **Project settings → General → Your apps → Web (`</>`)**: register an app, then copy `projectId` and `apiKey` into the two variables above. They are public identifiers, not secrets.
@@ -71,6 +71,14 @@ Teachers build homework, quizzes, tests and Learn goals in **My classes → a cl
 - Time limits and due dates are kept by the server. If a student closes the page, their saved answers are turned in when time runs out.
 - Worksheet pages are stored in the database as JPEGs (up to 8 per assignment and 150 per teacher). They are the largest thing stored, so watch the size of a free Upstash database.
 - "Pause AI help" blocks this site's AI for a signed-in student with the work open. It can't block other sites or a second device.
+
+## Demo video
+
+`npm run demo`, then open `http://localhost:3100/demo` and choose **Record video**. It drives the real app, but with a made-up class in a throwaway file, so your database and sign-in aren't touched.
+
+- The words are in `demo/script.js`. A line you change is voiced again by ElevenLabs (or by the Mac's voice without a key); the rest are reused.
+- `?scene=assign&to=phone` plays only part of it.
+- The iPhone scene plays `demo/.cache/phone.mp4`, a recording of the app in the simulator (`xcrun simctl io booted recordVideo --codec h264`).
 
 ## iPhone and iPad app
 

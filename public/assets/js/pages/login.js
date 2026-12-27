@@ -34,12 +34,13 @@ async function busy(btn, fn) {
 }
 const pwField = (label, auto) => `<div class="field"><label for="pw">${label}</label><div class="pw"><input class="input" id="pw" type="password" autocomplete="${auto}" required ${auto === 'new-password' ? 'minlength="8" aria-describedby="pw-tip"' : ''}><button type="button" class="btn btn-ghost btn-sm" data-peek aria-pressed="false">Show</button></div></div>`;
 const google = !inApp || globalThis.quotientGoogle; // the app needs its own Google client ID
-const others = google ? `<div class="providers"><button class="btn btn-lg" data-p="google">${G_LOGO}Continue with Google</button>${inApp ? '' : `<button class="btn btn-lg" data-p="microsoft">${M_LOGO}Continue with Microsoft</button>`}</div><div class="or"><span>or with email</span></div>` : '';
+let microsoft = false; // shown once it's switched on (FIREBASE_MICROSOFT)
+const others = () => google ? `<div class="providers"><button class="btn btn-lg" data-p="google">${G_LOGO}Continue with Google</button>${inApp || !microsoft ? '' : `<button class="btn btn-lg" data-p="microsoft">${M_LOGO}Continue with Microsoft</button>`}</div><div class="or"><span>or with email</span></div>` : '';
 
 function signIn(create = false) {
   document.title = `${create ? 'Create account' : 'Sign in'} · Quotient`;
   show(`<div><h1 class="display">${create ? 'Create your account' : 'Welcome back'}</h1><p class="muted">${create ? 'Your progress is saved and follows you to any computer.' : 'Sign in to pick up where you left off.'}</p></div>
-    ${others}
+    ${others()}
     <form class="stack" novalidate>
       <div class="field"><label for="email">Email</label><input class="input" id="email" type="email" autocomplete="email" required value="${esc(email)}"></div>
       ${pwField('Password', create ? 'new-password' : 'current-password')}
@@ -75,7 +76,7 @@ function forgot() {
     busy($('[type=submit]', box), async () => {
       // Never say whether the address has an account.
       await fb.reset(email).catch((err) => { if (err.code !== 'auth/user-not-found') throw err; });
-      show(`<div><span class="big-icon">${icon('mail')}</span><h1 class="display">Check your email</h1><p class="muted">If <b>${esc(email)}</b> has an account with a password, a reset link is on its way. It can take a few minutes, and it may land in spam. School email systems sometimes block it.</p><p class="muted" style="margin-top:10px">If you signed up with Google or Microsoft, you have no password here. Use that button instead.</p></div><button class="btn btn-lg btn-block" data-go="signin">Back to sign in</button>`);
+      show(`<div><span class="big-icon">${icon('mail')}</span><h1 class="display">Check your email</h1><p class="muted">If <b>${esc(email)}</b> has an account with a password, a reset link is on its way. It can take a few minutes, and it may land in spam. School email systems sometimes block it.</p><p class="muted" style="margin-top:10px">If you signed up with Google${microsoft ? ' or Microsoft' : ''}, you have no password here. ${google ? 'Use that button instead.' : 'Sign in on the website instead.'}</p></div><button class="btn btn-lg btn-block" data-go="signin">Back to sign in</button>`);
     });
   });
 }
@@ -132,7 +133,7 @@ function verify(name) {
     <p class="form-error" role="alert" hidden></p>
     <button class="btn btn-primary btn-lg btn-block" id="ok">I opened the link</button>
     <button class="btn btn-lg btn-block" id="again">Send it again</button>
-    <p class="tip center">Nothing there? Look in spam. If your school blocks it, sign in with Google or Microsoft instead. <button class="link" id="back">Go back</button></p>`);
+    <p class="tip center">Nothing there? Look in spam. If your school blocks it, ${google ? `sign in with Google${microsoft ? ' or Microsoft' : ''} instead` : 'use a personal email instead'}. <button class="link" id="back">Go back</button></p>`);
   $('#back').addEventListener('click', () => setup('teacher'));
   const signedIn = () => { if (fb.user) return true; toast('Sign in once more to finish.'); email = user.email; signIn(); return false; };
   $('#again').addEventListener('click', (e) => { if (signedIn()) busy(e.currentTarget, async () => { await fb.verify(); toast('Sent. It can take a few minutes.', 'good'); }); });
@@ -168,6 +169,7 @@ async function boot() {
   // Loaded only here, so other pages never wait for it.
   const mod = await import('../firebase.js');
   authError = mod.authError;
+  microsoft = !!info.config.microsoft;
   fb ||= mod.firebase(info.config);
   if (user) setup(); else signIn(params.has('new'));
 }

@@ -2,12 +2,13 @@
 // in time with the narration.
 import { TOPICS, generate } from '/assets/js/topics/index.js';
 import { check, rich } from '/assets/js/math.js';
+import { G_LOGO } from '/assets/js/logos.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const stage = $('#stage'), win = $('#window'), frame = $('#app'), cursor = $('#cursor'), caption = $('#caption'), label = $('#label'), status = $('#status');
 const FRESH = new URLSearchParams(location.search).has('fresh'); // ?fresh asks the AI again
-const START = new URLSearchParams(location.search).get('scene'); // ?scene=whiteboard starts there
+const START = new URLSearchParams(location.search).get('scene'), END = new URLSearchParams(location.search).get('to'); // ?scene=learn&to=practice plays a part
 
 let scale = 1;
 function fit() {
@@ -17,7 +18,7 @@ function fit() {
 addEventListener('resize', fit); fit();
 
 // ── Setup ────────────────────────────────────────────────────────────────
-const { voice, scenes } = await (await fetch('/demo/config')).json();
+const { voice, scenes, classroom } = await (await fetch('/demo/config')).json();
 const clips = {};
 let ctx, voiceOut;
 try {
@@ -28,6 +29,7 @@ try {
     clips[s.id] = await res.arrayBuffer();
   }
   status.textContent = voice === 'elevenlabs' ? 'Ready, with your ElevenLabs voice.' : 'Ready, with the built-in Mac voice. Add ELEVENLABS_API_KEY to .env and restart for a human voice.';
+  if (!classroom) throw new Error('Stop this server and run "npm run demo" instead. It uses a made-up class, not your real data.');
   $('#rec').disabled = $('#play').disabled = false;
 } catch (e) { status.textContent = e.message; }
 
@@ -104,11 +106,12 @@ async function slide(sel, to, ms = 1400) {
   await moveTo(...at(from), 550);
   await tween(ms, (t) => { const v = from + (to - from) * ease(t); place(...at(v)); e.value = v; e.dispatchEvent(new (W().Event)('input', { bubbles: true })); });
 }
+async function pick(sel, value, ms = 450) { const e = await hover(sel, ms); ripple(); e.value = value; e.dispatchEvent(new (W().Event)('change', { bubbles: true })); await wait(250); }
 async function scroll(el, by, ms = 1400) { const y = el.scrollTop; await tween(ms, (t) => { el.scrollTop = y + by * ease(t); }); }
 
 async function open(url, id) {
   win.classList.remove('on'); cursor.style.opacity = 0;
-  await wait(380);
+  await wait(250);
   await new Promise((r) => { frame.onload = r; frame.src = url; });
   // Hide scrollbars, and keep the AI's real answers for retakes.
   const st = D().createElement('style'); st.textContent = '*{scrollbar-width:none!important}'; D().head.append(st);
@@ -116,14 +119,14 @@ async function open(url, id) {
   W().fetch = async (path, opts) => {
     if (!/^\/api\/(ai|vision)$/.test(path)) return real(path, opts);
     const saved = FRESH ? null : await (await fetch(`/demo/ai/${id}`)).json();
-    if (saved) { await wait(2200); return new Response(JSON.stringify(saved), { headers: { 'Content-Type': 'application/json' } }); }
+    if (saved) { await wait(1200); return new Response(JSON.stringify(saved), { headers: { 'Content-Type': 'application/json' } }); }
     const res = await real(path, opts);
     if (res.ok) await fetch(`/demo/ai/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: await res.clone().text() });
     return res;
   };
-  await wait(450);
+  await wait(150);
   win.classList.add('on'); cursor.style.opacity = 1;
-  await wait(350);
+  await wait(200);
 }
 const put = (k, v) => localStorage.setItem(`quotient:${k}`, JSON.stringify(v));
 
@@ -167,7 +170,7 @@ async function write(text, x, y, k, ms) {
 
 // ── Scenes ───────────────────────────────────────────────────────────────
 // until(f) waits until the narration is a fraction f of the way through.
-const card = (id) => async () => { win.classList.remove('on'); cursor.style.opacity = 0; await wait(400); $(id).classList.add('on'); };
+const card = (id) => async () => { win.classList.remove('on'); cursor.style.opacity = 0; await wait(250); $(id).classList.add('on'); };
 async function reveal(id, until, at) {
   const parts = [...document.querySelectorAll(`${id} .in`)];
   for (const [i, f] of at.entries()) { await until(f); parts[i].classList.add('on'); }
@@ -239,16 +242,16 @@ const ACTS = {
   } },
   home: { prepare: () => open('/', 'home'), async run(until) {
     const page = D().scrollingElement;
-    await moveTo(560, 330, 900); await until(0.32);
-    await scroll(page, 860, 1600); const c = await find('.idea[data-idea="triangle"]'); const [x, y] = mid(c);
-    for (const dx of [-90, 90, 0]) { await moveTo(x + dx, y, 650); c.dispatchEvent(new (W().PointerEvent)('pointermove', { bubbles: true, clientX: cx, clientY: cy })); }
-    const tools = $('.tools', D()).getBoundingClientRect().top; await scroll(page, tools - 70, 1900);
+    await moveTo(560, 330, 700); await until(0.28);
+    await scroll(page, 860, 1200); const c = await find('.idea[data-idea="triangle"]'); const [x, y] = mid(c);
+    for (const dx of [-90, 90, 0]) { await moveTo(x + dx, y, 480); c.dispatchEvent(new (W().PointerEvent)('pointermove', { bubbles: true, clientX: cx, clientY: cy })); }
+    const tools = $('.tools', D()).getBoundingClientRect().top; await scroll(page, tools - 70, 1500);
   } },
   learn: { prepare: () => open('/learn?course=alg1', 'learn'), async run(until) {
     await click('.next-card', 700);
     // Bring the sliders above the bottom bar, keeping the picture in view.
     const s1 = await find('.viz input[data-k="a"]'); await wait(300); await scroll($('#l-body', D()), s1.getBoundingClientRect().top - 590, 800); await until(0.27);
-    await slide('.viz input[data-k="a"]', 5, 1100); await slide('.viz input[data-k="b"]', -7, 1500);
+    await slide('.viz input[data-k="a"]', 5, 900); await slide('.viz input[data-k="b"]', -7, 1300);
     await until(0.66); await click('#l-check'); await until(0.79); await click('#l-check', 300); await wait(400);
     await click('.next-step', 500); await wait(600); await click('.next-step', 200).catch(() => {});
   } },
@@ -264,28 +267,60 @@ const ACTS = {
     await wait(500); await scroll($('#work', D()), 260, 1300);
   } },
   whiteboard: { async prepare() { put('whiteboard:handoff', { q: 'Solve for $x$: $2x + 6 = 10$', trusted: false, a: '2' }); await open('/whiteboard', 'whiteboard'); }, async run(until) {
-    await write('2x+6=10', 330, 190, 2.7, 3600); await write('2x=16', 330, 315, 2.7, 2500); await write('x=8', 330, 440, 2.7, 1500);
+    await write('2x+6=10', 330, 190, 2.7, 2500); await write('2x=16', 330, 315, 2.7, 1700); await write('x=8', 330, 440, 2.7, 1000);
     await until(0.42); await click('#check', 600);
     const bad = await find('.wb-line.error', 90000); await wait(900); await until(0.7);
     await click(bad, 700);
   } },
   calculator: { prepare: () => { put('calc:view', { cx: 0, cy: 0, s: 60 }); put('calc:rows', [{ text: '' }, { text: 'a = 1', min: 0, max: 4 }, { text: 'b = 1', min: 0, max: 4 }]); return open('/calculator', 'calculator'); }, async run() {
-    await type('.expr-input', 'y = a sin(b x)', 75);
-    const [a, b] = D().querySelectorAll('.expr input[type=range]'); await slide(a, 3.2, 1300); await slide(b, 2.6, 1500);
+    await type('.expr-input', 'y = a sin(b x)', 40);
+    const [a, b] = D().querySelectorAll('.expr input[type=range]'); await slide(a, 3.2, 800); await slide(b, 2.6, 900);
   } },
   tests: { prepare: () => open('/tests', 'tests'), async run(until) {
-    await hover('#sum-time', 700); await until(0.36); await click('#start', 700);
-    await click('.run-main .choice, .run-main .input', 900); await wait(500); await hover('#timer', 700); await until(0.8); await hover('#submit', 700);
+    await hover('#sum-time', 500); await until(0.3); await click('#start', 400);
+    await click('.run-main .choice, .run-main .input', 600); await hover('#timer', 500); await until(0.8); await hover('#submit', 500);
   } },
   flashcards: { prepare: () => open('/flashcards', 'flashcards'), async run(until) {
-    await click('.deck-card:not(.deck-new)', 600); await click('.mode[href$="/flip"]', 600);
-    const c = await find('.flip'); await click(c, 500); await wait(1000); await until(0.62);
+    await click('.deck-card:not(.deck-new)', 400); await click('.mode[href$="/flip"]', 350);
+    const c = await find('.flip'); await click(c, 350); await wait(700); await until(0.62);
     W().location.hash = W().location.hash.replace('/flip', '/match'); await wait(500); await moveTo(620, 420, 700);
   } },
   import: { prepare: () => open('/import', 'import'), async run() {
-    const page = D().scrollingElement, t = await find('#paste'); await scroll(page, Math.max(0, t.getBoundingClientRect().top - 330), 700);
-    await type('#paste', '1. Solve 3x + 5 = 20\n2. Factor x² − 9\n3. Slope through (1, 2) and (3, 8)', 26);
-    await click('#go-text', 450); page.scrollTop = 0; await find('.actions .action', 90000); await wait(500); await hover('.action[data-a="quiz"]', 600); await wait(500); await click('#tab [data-value="c"]', 600); await wait(900);
+    const page = D().scrollingElement, t = await find('#paste'); await scroll(page, Math.max(0, t.getBoundingClientRect().top - 330), 400);
+    await type('#paste', '1. Solve 3x + 5 = 20\n2. Factor x² − 9\n3. Slope through (1, 2) and (3, 8)', 13);
+    await click('#go-text', 450); page.scrollTop = 0; await find('.actions .action', 90000); await hover('.action[data-a="quiz"]', 450); await wait(250); await click('#tab [data-value="c"]', 400); await wait(500);
+  } },
+  signin: { async prepare() {
+    $('#g-logo').innerHTML = G_LOGO;
+    await open('/login', 'signin'); await find('[data-p="google"]');
+  }, async run(until) {
+    await hover('[data-p="google"]', 600); await wait(350); await hover('#email', 400); await until(0.45);
+    await card('#c-signin')();
+    for (const e of document.querySelectorAll('#c-signin .in')) { e.classList.add('on'); await wait(170); }
+    await wait(1700);
+  } },
+  ai: { prepare: card('#c-ai'), async run(until) { await reveal('#c-ai', until, [0, 0.12, 0.32, 0.52, 0.72]); await until(1); await wait(2900); } },
+  assign: { async prepare() { await fetch('/demo/as/teacher', { method: 'POST' }); await open(`/dashboard?t=1#/new/${room.class}`, 'assign'); }, async run(until) {
+    const page = D().scrollingElement;
+    await type('#b-title', 'Slope quiz', 35); await click('#b-kind [data-value="quiz"]', 350);
+    await until(0.34); await click('[data-add="bank"]', 450); await find('.tree .unit'); await wait(250);
+    await click([...D().querySelectorAll('.tree [data-unit]')][3], 400); await wait(200); await click('#p-go', 450); await find('.b-q');
+    const y = page.scrollTop; page.scrollTop = 0; await wait(50); await scroll(page, Math.min(y || 300, 300), 500);
+    await until(0.58); const up = await find('[data-add="sheet"]'); await scroll(page, up.getBoundingClientRect().top - 420, 500); await click(up, 350); await find('#w-drop'); await hover('#w-drop', 300);
+    await until(0.75); await click('.modal [aria-label="Close"], .modal .modal-x', 300).catch(() => W().dispatchEvent(new (W().KeyboardEvent)('keydown', { key: 'Escape' })));
+    const side = $('#b-side', D()); const show = async (sel) => { const e = await find(sel); await scroll(side, e.getBoundingClientRect().top - 380, 350); };
+    await show('#b-limit'); await pick('#b-limit', '20', 300); await show('[data-v="show"]'); await pick('[data-v="show"]', 'score', 300);
+    await until(0.96); await click('#b-go', 350); await wait(500);
+  } },
+  grade: { async prepare() { await fetch('/demo/as/teacher', { method: 'POST' }); await open(`/dashboard?t=2#/c/${room.class}`, 'grade'); await find('#tabs'); $('[data-tab="book"]', D()).click(); await find('.book'); const p = D().scrollingElement; p.scrollTop = $('#tabs', D()).getBoundingClientRect().top - 90; }, async run(until) {
+    const rows = D().querySelectorAll('.book tbody tr'); await until(0.12);
+    await moveTo(...mid(rows[1].children[1]), 700); await until(0.36); await moveTo(...mid(rows[rows.length - 1].children[1]), 1100);
+    await until(0.46); W().location.hash = `#/a/${room.review}`; await click('[data-tab="questions"]', 450); await wait(200);
+    const p = D().scrollingElement; await scroll(p, 420, 900); await until(0.72); await scroll(p, 420, 1200);
+  } },
+  phone: { async prepare() { await fetch('/demo/as/nobody', { method: 'POST' }); const v = $('#c-phone video'); v.src = '/demo/phone.mp4'; await new Promise((r) => { v.onloadeddata = v.onerror = r; }); v.currentTime = 0; v.defaultPlaybackRate = v.playbackRate = 1.65; await card('#c-phone')(); }, async run(until) {
+    const v = $('#c-phone video'); v.play().catch(() => {});
+    await Promise.all([0, 0.25, 0.45, 0.7, 0].map(async (f, i) => { await until(f); document.querySelectorAll('#c-phone .in')[i].classList.add('on'); }));
   } },
   close: { prepare: card('#c-close'), run: async () => {} }
 };
@@ -298,13 +333,15 @@ function captions(text, seconds) {
   return parts.map((p) => { const id = setTimeout(() => { caption.textContent = p.replace(/(\w)-(\w)/g, '$1\u2011$2'); }, t * 1000); t += ((p.length + 8) / total) * seconds; return id; });
 }
 
-let stopped = false;
+let stopped = false, room = null;
 async function playAll() {
   stopped = false;
   localStorage.clear(); // demo.localhost only: never your own data
+  await fetch('/demo/as/nobody', { method: 'POST' });
+  const began = performance.now();
   const stopMusic = $('#music').checked ? music(voiceOut) : null;
   const from = Math.max(0, scenes.findIndex((s) => s.id === START));
-  for (const s of scenes.slice(from)) {
+  for (const s of scenes.slice(from, END ? scenes.findIndex((s) => s.id === END) + 1 : undefined)) {
     if (stopped) break;
     const act = ACTS[s.id];
     caption.textContent = ''; label.textContent = '';
@@ -318,10 +355,11 @@ async function playAll() {
     const until = async (f) => wait(Math.max(0, t0 + f * buf.duration * 1000 - performance.now()));
     await Promise.all([act.run(until).catch((e) => console.error(`[demo:${s.id}]`, e.message)), until(1)]);
     timers.forEach(clearTimeout);
-    await until(1); await wait(s.id === 'close' ? 2200 : 450);
+    await until(1); await wait(s.id === 'close' ? 1200 : 120);
+    console.info(`[demo] ${s.id} voice ${buf.duration.toFixed(1)} scene ${((performance.now() - t0) / 1000).toFixed(1)} total ${((performance.now() - began) / 1000).toFixed(1)}`);
   }
   stopMusic?.();
-  await wait(stopped ? 0 : 1200);
+  await wait(stopped ? 0 : 300);
 }
 let playing = null;
 addEventListener('keydown', (e) => { if (e.key === 'Escape') { stopped = true; try { playing?.stop(); } catch { /* not started */ } } });
@@ -345,6 +383,7 @@ async function go(record) {
     track.addEventListener('ended', () => { stopped = true; });
   } else document.documentElement.requestFullscreen?.().catch(() => {});
   $('#setup').hidden = true;
+  room = await (await fetch('/demo/class', { method: 'POST' })).json();
   const count = $('#count'); count.hidden = false;
   for (const n of [3, 2, 1]) { count.textContent = n; await wait(800); }
   document.documentElement.style.cursor = 'none';

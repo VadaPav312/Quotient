@@ -26,7 +26,7 @@ for (const f of fs.readdirSync(path.join(__dirname, 'api'))) {
 }
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found.' }));
 
-// The demo video page (npm start, then /demo). Local only.
+// The demo video page (npm run demo, then /demo). Local only.
 if (fs.existsSync(path.join(__dirname, 'demo'))) app.use('/demo', (await import('./demo/server.js')).demo);
 
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
@@ -40,5 +40,5 @@ app.listen(PORT, () => {
   console.log(`  Storage           ${storeMode}${storeMode === 'file' ? ' (data/dev-store.json, this computer only)' : ''}`);
   console.log(`  CEREBRAS_API_KEY  ${ok('CEREBRAS_API_KEY')}  (AI practice, solutions, imports)`);
   console.log(`  GEMINI_API_KEY    ${ok('GEMINI_API_KEY')}  (whiteboard check, image/PDF scans)`);
-  console.log(`  Demo video        http://localhost:${PORT}/demo  (ElevenLabs voice: ${ok('ELEVENLABS_API_KEY')})\n`);
+  console.log(process.env.DEMO_CLASS ? `  Demo video        http://localhost:${PORT}/demo  (ElevenLabs voice: ${ok('ELEVENLABS_API_KEY')})\n` : '  Demo video        npm run demo\n');
 });
