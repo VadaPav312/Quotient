@@ -76,7 +76,7 @@ Teachers build homework, quizzes, tests and Learn goals in **My classes → a cl
 
 `ios/Quotient.xcodeproj` is a small SwiftUI app around this same site, so accounts, classes, assignments and grades are shared with the web and a change to the site shows up in both. The app adds its own tab bar, reminders for assigned work, haptics, the share sheet for downloads, and Google sign-in through the system's sheet.
 
-1. Set `site` in `ios/Quotient/Config.swift` to the live address. It starts as `http://localhost:3000`, which works in the simulator while `npm start` runs.
+1. `site` in `ios/Quotient/Config.swift` is the live address. To try local changes in the simulator, set it to `http://localhost:3000` while `npm start` runs.
 2. For Google sign-in, add an iOS app in Firebase with the bundle ID `com.vadapav312.quotient` and copy its `CLIENT_ID` into `googleClientID`. While it's empty, the app offers email sign-in only.
 3. Open the project in Xcode, pick a simulator or your iPhone, and press Run. A real iPhone needs your Apple ID under Signing & Capabilities.
 
