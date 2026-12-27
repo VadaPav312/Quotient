@@ -3,6 +3,7 @@ import { initPage, inApp, animate, reduced, $, $$, h, icon, esc, toast, modal } 
 import { api } from '../api.js';
 import { guestHasWork, claimGuestWork } from '../session.js';
 import { G_LOGO, M_LOGO } from '../logos.js';
+import { tourForNewAccount } from '../tour.js';
 
 initPage('login');
 const box = $('#auth');
@@ -125,6 +126,7 @@ function setup(role = '') {
 }
 async function saveSetup(role, name) {
   ({ user } = await api('/api/account', { body: { action: 'setup', role, name, agree: true } }));
+  tourForNewAccount(user.uid);
   await done();
 }
 // Teachers can see student work, so their email has to be real.

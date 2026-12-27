@@ -121,7 +121,7 @@ function accountHtml(active) {
   if (!me) return `<a class="btn btn-sm${active === 'login' ? ' btn-ghost' : ''}" href="/login">Sign in</a>`;
   return `<a class="btn btn-sm nav-home" href="/dashboard">${HOME}</a><div class="acct"><button class="acct-btn" aria-haspopup="true" aria-expanded="false" aria-label="Account menu for ${esc(me.name)}">${avatar(me.name)}</button>
     <div class="acct-menu" hidden><p class="acct-name">${esc(me.name)}<span>${me.role === 'teacher' ? 'Teacher' : 'Student'}</span></p>
-      <a href="/dashboard">${icon('chart')}${HOME}</a><a href="/account">${icon('settings')}Account settings</a><button data-signout>${icon('logout')}Sign out</button></div></div>`;
+      <a href="/dashboard">${icon('chart')}${HOME}</a><a href="/account">${icon('settings')}Account settings</a><button data-tour>${icon('target')}Take the tour</button><button data-signout>${icon('logout')}Sign out</button></div></div>`;
 }
 function wireAccount(nav) {
   const btn = $('.acct-btn', nav), menu = $('.acct-menu', nav);
@@ -181,7 +181,7 @@ export function mountFooter() {
   document.body.append(h(`
     <footer class="footer"><div class="container footer-inner">
       <div class="row"><span class="brand-mark" style="width:20px;height:20px;border-radius:5px">${MARK}</span><span>${BRAND}: practice that shows its work.</span></div>
-      <div class="row" style="gap:18px">${PAGES.map(([, l, href]) => `<a href="${href}">${l}</a>`).join('')}<a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+      <div class="row" style="gap:18px">${PAGES.map(([, l, href]) => `<a href="${href}">${l}</a>`).join('')}<button class="link" data-tour>Take the tour</button><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
     </div></footer>`));
 }
 
@@ -189,6 +189,8 @@ export function mountFooter() {
 export function initPage(active, { footer = false } = {}) {
   mountNav(active);
   if (footer) mountFooter();
+  import('./tour.js').then((t) => t.maybeTour()).catch(() => {}); // first visit or new account
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-tour]')) import('./tour.js').then((t) => t.openTour()); });
   const main = $('main');
 
   // Entrance: anything marked data-reveal fades up, staggered in reading order,

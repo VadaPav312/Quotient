@@ -1,6 +1,6 @@
 # Quotient
 
-A high school math study site with seven full courses: Algebra 1, Geometry, Algebra 2, Precalculus, AP Calculus AB and BC, and AP Statistics. Everything works without an account. Signing in saves a student's progress and lets them join a class, so their teacher can follow along from another computer.
+A high school math study site with seven full courses: Algebra 1, Geometry, Algebra 2, Precalculus, AP Calculus AB and BC, and AP Statistics. The study tools work without an account. Signing in saves a student's progress and lets them join a class, so their teacher can follow along from another computer.
 
 | Page | What it does |
 | --- | --- |
@@ -13,6 +13,8 @@ A high school math study site with seven full courses: Algebra 1, Geometry, Alge
 | **My progress / My classes** (`/dashboard`) | Students see their activity, weak topics, tests and classes. Teachers create classes with a join code and see a sortable roster, the topics the class misses most, a student-by-topic grid, each student's full report, and a CSV export. |
 | **Account** (`/account`) | Name, password reset, sign out everywhere, download your data, delete your account. |
 | **Import** (`/import`) | Upload a PDF, photo or pasted text of a worksheet and get back a quiz with solutions, a flashcard deck, or a practice set. |
+
+A one-minute tour (`public/assets/js/tour.js`) opens on a guest's first visit, and a student or teacher version opens after sign-up. It can be replayed from the footer, the account menu or Account settings.
 
 ## Run it locally
 

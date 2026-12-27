@@ -240,12 +240,15 @@ const ACTS = {
     await wait(1700); await tween(1500, (t) => { b.style.marginLeft = '36%'; b.style.width = `${ease(t) * 34}%`; });
     y.classList.add('on'); await slow; x.classList.add('on');
   } },
-  home: { prepare: () => open('/', 'home'), async run(until) {
+  home: { async prepare() { localStorage.removeItem('quotient-tour'); await open('/', 'home'); await find('.tour'); await wait(350); }, async run(until) {
+    // A first visit: the tour opens by itself.
+    const next = '.tour [data-next]';
+    await click(next, 450); await wait(200); await slide('.tour input', -7, 800); await wait(250);
+    await click(next, 350); await wait(750); await click(next, 150); await wait(1500); await click('.tour-skip', 400); await wait(250);
     const page = D().scrollingElement;
-    await moveTo(560, 330, 700); await until(0.28);
-    await scroll(page, 860, 1200); const c = await find('.idea[data-idea="triangle"]'); const [x, y] = mid(c);
-    for (const dx of [-90, 90, 0]) { await moveTo(x + dx, y, 480); c.dispatchEvent(new (W().PointerEvent)('pointermove', { bubbles: true, clientX: cx, clientY: cy })); }
-    const tools = $('.tools', D()).getBoundingClientRect().top; await scroll(page, tools - 70, 1500);
+    await scroll(page, 860, 800); const c = await find('.idea[data-idea="triangle"]'); const [x, y] = mid(c);
+    for (const dx of [-90, 60]) { await moveTo(x + dx, y, 320); c.dispatchEvent(new (W().PointerEvent)('pointermove', { bubbles: true, clientX: cx, clientY: cy })); }
+    const tools = $('.tools', D()).getBoundingClientRect().top; await scroll(page, tools - 70, 1000); await wait(300);
   } },
   learn: { prepare: () => open('/learn?course=alg1', 'learn'), async run(until) {
     await click('.next-card', 700);
@@ -337,6 +340,7 @@ let stopped = false, room = null;
 async function playAll() {
   stopped = false;
   localStorage.clear(); // demo.localhost only: never your own data
+  localStorage.setItem('quotient-tour', '1'); // only the home scene shows the first-visit tour
   await fetch('/demo/as/nobody', { method: 'POST' });
   const began = performance.now();
   const stopMusic = $('#music').checked ? music(voiceOut) : null;
