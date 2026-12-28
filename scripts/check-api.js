@@ -100,6 +100,11 @@ await test('progress is saved once and only for real topics', async () => {
   assert.equal(p.attempts, 4); assert.equal(p.secs, 300); assert.equal(p.tests.length, 1); assert.equal(p.tests[0].pct, 50);
   assert.deepEqual(Object.keys(p.done).sort(), ['alg1.slope:3', 'alg1:cp:0']);
   assert.equal(p.reviews['alg1.slope'][1], 3);
+  // The answer log the forecast reads: newest first, real times kept, odd ones pulled into range.
+  assert(p.log.length >= 1 && p.log.every((e) => /^[\w.]+\|[01]\|\d{13}$/.test(e)), JSON.stringify(p.log));
+  const t0 = Date.now() - 5 * 864e5;
+  await ann.call('POST', '/api/progress', { batch: 'batch-log1', events: [{ k: 'a', t: 'geo.nope', ok: true, at: t0 }, ...Array.from({ length: 5 }, () => ({ k: 'l', key: 'nope' }))] });
+  assert.equal((await ann.call('GET', '/api/progress')).data.log.length, p.log.length, 'unknown topics stay out of the log');
 });
 await test('classes: create, preview, join', async () => {
   assert.equal((await ann.call('POST', '/api/classes', { action: 'create', name: 'Nope' })).status, 403);
@@ -307,6 +312,43 @@ await test('assigned work is erased with the account and the class', async () =>
   await tea.call('POST', '/api/classes', { action: 'delete', id: room.id });
   v = await db();
   assert.deepEqual(Object.keys(v).filter((k) => /^(asg|subs|grades|scores|wpage|pageuse|invited)/.test(k) && (typeof v[k] !== 'object' || Object.keys(v[k]).length)), []);
+});
+await test('live events: join, answer, group by mistake, and keep secrets', async () => {
+  const L = (who, action, b = {}) => who.call('POST', '/api/live', { action, ...b }), hostp = await new Person().join('hosty', 'teacher'), other = await new Person().join('nosy', 'teacher'), kid = await new Person().join('livekid', 'student');
+  const q = { q: 'Expand $(x+3)^2$', type: 'expr', answer: 'x^2+6x+9', secs: 30, bugs: [{ id: 'square', title: 'Squared each part', value: 'x^2+9', before: '(x+3)^2', after: 'x^2+9' }] };
+  const room = (await hostp.call('POST', '/api/classes', { action: 'create', name: 'Live room' })).data.class;
+  await kid.call('POST', '/api/classes', { action: 'join', code: room.code, confirm: true });
+  assert.equal((await L(guest, 'create', { kind: 'map', qs: [q] })).status, 403); assert.equal((await L(kid, 'create', { kind: 'map', qs: [q] })).status, 403);
+  assert.equal((await L(other, 'create', { kind: 'map', class: room.id, qs: [q] })).status, 404, "another teacher's class");
+  assert.equal((await L(hostp, 'create', { kind: 'race', qs: [{ q: 'x', choices: ['a', 'b'], right: 7 }] })).status, 400);
+  const bank = (await L(hostp, 'create', { kind: 'race', qs: [{ t: 'alg1.multi-step', seed: 5, d: 1 }, { q: '<img src=x>', bank: true, answer: '1' }] })).data;
+  assert.equal(bank.qs[0].bank, true); assert.equal(bank.qs[1].bank, false, 'typed text is never trusted as markup');
+  const g = (await L(hostp, 'create', { kind: 'map', title: 'Map', class: room.id, qs: [q, q] })).data, code = g.code;
+  assert.match(code, /^[A-Z2-9]{6}$/); assert.equal((await L(kid, 'mine')).data.live[0].code, code); assert.equal((await L(other, 'mine')).data.live.length, 0);
+  const a = (await L(guest, 'join', { code: code.toLowerCase(), name: 'Zed <b>' })).data, b = (await L(guest, 'join', { code, name: 'zed b' })).data, c = (await L(guest, 'join', { code, name: 'Cy' })).data;
+  assert.equal(a.me.name, 'Zed b'); assert.equal(b.me.name, 'zed b 2'); assert.notEqual(a.me.team, b.me.team);
+  assert.equal((await L(guest, 'join', { code: 'ZZZZZZ', name: 'x' })).status, 404);
+  assert.equal((await L(guest, 'host', { code, do: 'next' })).status, 403); assert.equal((await L(other, 'host', { code, do: 'look' })).status, 403);
+  const A = { code, pid: a.pid, key: a.key }, B = { code, pid: b.pid, key: b.key }, C = { code, pid: c.pid, key: c.key };
+  assert.equal((await L(guest, 'answer', { ...A, n: 0, v: '1' })).status, 409, 'nothing is open yet');
+  await L(hostp, 'host', { code, do: 'next' });
+  const seen = await L(guest, 'look', A);
+  assert.equal(seen.data.state, 'ask'); assert.doesNotMatch(JSON.stringify(seen.data), /6x|bugs|square/, 'no answer or hints while the question is open');
+  assert.equal((await L(guest, 'answer', { ...A, key: 'nope', n: 0, v: 'x^2+9' })).status, 403);
+  assert.equal((await L(guest, 'answer', { ...A, n: 0, v: '9 + x^2' })).status, 200); assert.equal((await L(guest, 'answer', { ...A, n: 0, v: 'x^2+6x+9' })).status, 409, 'one answer each');
+  await L(guest, 'answer', { ...B, n: 0, v: '(x+3)(x+3)' }); await L(guest, 'answer', { ...C, n: 0, v: '12' });
+  assert.equal((await L(hostp, 'host', { code, do: 'next' })).status, 409);
+  const s = (await L(hostp, 'host', { code, do: 'show' })).data, of = (n) => s.answers.find((x) => x.name === n);
+  assert.equal(of('Zed b').bug, 0); assert.equal(of('Zed b').ok, false); assert.equal(of('zed b 2').ok, true); assert.ok(of('zed b 2').pts >= 500); assert.equal(of('Cy').bug, -1); assert.doesNotMatch(JSON.stringify(s), /"key"|owner/);
+  assert.equal((await L(guest, 'answer', { ...C, n: 0, v: '1' })).status, 409);
+  assert.equal((await L(guest, 'look', A)).data.why, undefined, 'pictures wait for the teacher');
+  await L(hostp, 'host', { code, do: 'send' });
+  assert.deepEqual((await L(guest, 'look', A)).data.why, { before: '(x+3)^2', after: 'x^2+9' }); assert.equal((await L(guest, 'look', B)).data.why, undefined);
+  await L(hostp, 'host', { code, do: 'next' }); await L(hostp, 'host', { code, do: 'show' });
+  const end = (await L(hostp, 'host', { code, do: 'next' })).data;
+  assert.equal(end.state, 'end'); assert.equal(end.mistakes[0].id, 'square'); assert.equal(end.rounds[0].ok, 1); assert.equal((await L(guest, 'look', B)).data.place, 1);
+  assert.equal((await L(kid, 'mine')).data.live.length, 0); assert.equal((await L(guest, 'join', { code, name: 'late' })).status, 409);
+  const p = (await L(hostp, 'create', { kind: 'tug', qs: [q] })).data; const w = (await L(hostp, 'host', { code: p.code, do: 'bots' })).data; assert.equal(w.players.filter((x) => x.bot).length, 12);
 });
 await test('rate limits trip', async () => {
   let last; for (let i = 0; i < 45; i++) last = await tea.call('POST', '/api/account', { action: 'profile', name: 'Tea' });

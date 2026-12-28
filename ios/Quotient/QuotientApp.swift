@@ -59,20 +59,22 @@ final class Tabs {
 
 struct RootView: View {
     @State private var tabs = Tabs.shared
+    @State private var xray = ProcessInfo.processInfo.arguments.contains("-xray") // opens straight to it, for demos
     var body: some View {
         TabView(selection: $tabs.selected) {
             ForEach(Tab.allCases) { tab in
-                Group { if tab == .more { MoreView() } else { NavigationStack { WebScreen(page: tabs.page(tab.path), title: tab.title) } } }
+                Group { if tab == .more { MoreView() } else { NavigationStack { WebScreen(page: tabs.page(tab.path), title: tab.title).toolbar { if tab == .board { ToolbarItem(placement: .topBarTrailing) { Button("X-ray homework", systemImage: "camera.viewfinder") { xray = true } } } } } } }
                     .tabItem { Label(tab.title, systemImage: tab.symbol) }
                     .tag(tab)
             }
         }
         .tint(.primary)
+        .fullScreenCover(isPresented: $xray) { XRayView() }
     }
 }
 
 struct MoreView: View {
-    private let tools = [("Tests", "timer", "/tests"), ("Flashcards", "rectangle.on.rectangle", "/flashcards"), ("Calculator", "function", "/calculator"), ("Import a worksheet", "doc.viewfinder", "/import")]
+    private let tools = [("Tests", "timer", "/tests"), ("Flashcards", "rectangle.on.rectangle", "/flashcards"), ("Calculator", "function", "/calculator"), ("Import a worksheet", "doc.viewfinder", "/import"), ("Live class", "bolt", "/live"), ("See why it's wrong", "eye", "/why")]
     private let about = [("Account", "person.crop.circle", "/account"), ("Privacy", "hand.raised", "/privacy"), ("Terms", "doc.text", "/terms")]
     var body: some View {
         NavigationStack {

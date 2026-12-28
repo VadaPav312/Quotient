@@ -3,7 +3,8 @@ import { initPage, tellApp, $, $$, h, icon, esc, toast, modal, confirmDialog, co
 import { api } from '../api.js';
 import { COURSES, courseById, topicById } from '../topics/index.js';
 import { flush } from '../track.js';
-import { report, pct, mins, plural, ago, level, topicName } from '../report.js';
+import { report, pct, mins, plural, ago, level, topicName, unitKey, subjects, nextIn, NEEDS } from '../report.js';
+import { getForesight, outlook, upcoming } from '../foresight.js';
 import { dueText, pts, KINDS } from '../work.js';
 import { downloadCsv } from '../csv.js';
 import { assignmentsTab, gradebookTab, assignmentPage, studentWork } from './results.js';
@@ -35,8 +36,9 @@ async function student() {
   try { await flush().catch(() => {}); d = await api('/api/account', { method: 'GET' }); } catch (e) { return failed(e, student); }
   view.innerHTML = `<header class="page-head"><div><p class="eyebrow">My work</p><h1 class="display">${esc(d.user.name)}</h1></div>
     <button class="btn" id="join">${icon('plus')}Join a class</button></header>
-    <div id="inv"></div><div id="todo"></div><h2 class="h-sec">My progress</h2><div id="mine"></div><div id="rep"></div>`;
+    <div id="inv"></div><div id="live"></div><div id="todo"></div><h2 class="h-sec">My progress</h2><div id="mine"></div><div id="rep"></div>`;
   drawInvites(d.invites);
+  api('/api/live', { body: { action: 'mine' } }).then(({ live }) => { $('#live').innerHTML = live.map((g) => `<div class="card invite"><p><b>${esc(g.title)} is live now.</b><br><span class="muted">Your teacher is waiting for you.</span></p><a class="btn btn-accent" href="/live?code=${esc(g.code)}">Join in</a></div>`).join(''); }).catch(() => {});
   drawWork(d.work, d.now, d.classes);
   $('#mine').innerHTML = d.classes.length ? `<ul class="my-classes">${d.classes.map((c) => `<li class="card"><span><b>${esc(c.name)}</b><small>${esc(c.teacher)}</small>${c.note ? `<small class="c-note">${esc(c.note)}</small>` : ''}</span><button class="btn btn-sm btn-ghost" data-leave="${esc(c.id)}">Leave</button></li>`).join('')}</ul>` : '';
   $('#rep').append(report(d.progress));
@@ -125,10 +127,10 @@ function renderClass() {
   const { class: c, students: ss } = open, co = courseById(c.course);
   const act = ss.filter(seen).length, wk = ss.reduce((a, s) => [a[0] + s.week[0], a[1] + s.week[1], a[2] + s.week[2]], [0, 0, 0]);
   view.innerHTML = `<header class="page-head"><div><a class="back" href="#/">${icon('chevron', 'icon-flip')}My classes</a><h1 class="display">${esc(c.name)}</h1><p class="muted">${co ? esc(co.name) : 'Any course'}, ${plural(ss.length, 'student')}</p></div>
-      <div class="row row-wrap"><button class="btn" id="refresh">${icon('refresh')}Refresh</button><button class="btn" id="edit">${icon('settings')}Settings</button></div></header>
+      <div class="row row-wrap"><a class="btn btn-accent" href="/live?class=${encodeURIComponent(c.id)}">${icon('bolt')}Go live</a><button class="btn" id="refresh">${icon('refresh')}Refresh</button><button class="btn" id="edit">${icon('settings')}Settings</button></div></header>
     <section class="card code-card"><div><p class="muted">${c.closed ? 'This class is closed to new students.' : 'Students sign in, choose "Join a class" and enter'}</p>${c.closed ? '' : `<p class="code">${c.code}</p>`}</div>${c.closed ? '' : `<div class="row row-wrap"><button class="btn btn-primary" id="add">${icon('plus')}Add students</button><button class="btn" data-copy="${c.code}">${icon('copy')}Copy code</button><button class="btn" data-copy="${esc(joinLink(c))}">${icon('link')}Copy join link</button></div>`}</section>
     ${ss.length ? `<dl class="kpis card"><div class="kpi"><dd>${act}<small> of ${ss.length}</small></dd><dt>active this week</dt></div><div class="kpi"><dd>${wk[0].toLocaleString()}</dd><dt>questions this week</dt></div><div class="kpi"><dd>${pct(wk[1], wk[0])}</dd><dt>right this week</dt></div><div class="kpi"><dd>${mins(wk[2])}</dd><dt>active this week, all students</dt></div></dl>` : ''}
-    <div class="seg" id="tabs" role="tablist">${[['work', 'Assignments'], ['book', 'Gradebook'], ['students', 'Students'], ['topics', 'Hardest topics'], ['grid', 'Topic grid']].map(([k, l]) => `<button role="tab" aria-selected="${k === tab}" class="${k === tab ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('')}</div><div id="tab"></div>`;
+    <div class="seg" id="tabs" role="tablist">${[['work', 'Assignments'], ['book', 'Gradebook'], ['students', 'Students'], ['ahead', 'Looking ahead'], ['topics', 'Hardest topics'], ['grid', 'Topic grid']].map(([k, l]) => `<button role="tab" aria-selected="${k === tab}" class="${k === tab ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('')}</div><div id="tab"></div>`;
   $('#refresh').addEventListener('click', () => classPage(c.id));
   $('#edit').addEventListener('click', () => editClass(c));
   $('#add')?.addEventListener('click', addStudents);
@@ -142,7 +144,7 @@ function drawTab() {
   if (tab === 'work') return assignmentsTab(el, open.book, open.class.id);
   if (tab === 'book') return gradebookTab(el, open.book, open.class);
   if (tab !== 'students' && !open.students.length) { el.innerHTML = '<div class="card empty"><h3>Waiting for students</h3><p>Topics show up here once students have joined and answered questions.</p></div>'; return; }
-  ({ students: roster, topics: hardest, grid })[tab]();
+  ({ students: roster, ahead, topics: hardest, grid })[tab]();
 }
 // Emails from a list, a spreadsheet column or "Name <email>" lines.
 async function addStudents() {
@@ -201,6 +203,22 @@ function hardest() {
   $('#tab').onclick = null;
   $('#tab').innerHTML = list.length ? `<div class="card table-wrap"><table class="table"><thead><tr><th>Topic</th><th>Class right</th><th class="num">Answers</th><th class="num">Sure but wrong</th><th>Under 60%</th></tr></thead><tbody>${list.map(([id, t]) => `<tr><td><a href="/learn?topic=${id}">${esc(topicName(id))}</a><small>${esc(topicById(id).course.short)}, ${plural(t.who, 'student')}</small></td><td><span class="meter"><span class="bar"><i style="width:${(100 * t.c) / t.n}%"></i></span><b>${pct(t.c, t.n)}</b></span></td><td class="num">${t.n}</td><td class="num">${t.x || '–'}</td><td>${t.low.length ? `<span title="${esc(t.low.join(', '))}">${esc(t.low.slice(0, 3).join(', '))}${t.low.length > 3 ? ` and ${t.low.length - 3} more` : ''}</span>` : '–'}</td></tr>`).join('')}</tbody></table></div><p class="tip" style="margin-top:12px">Lowest first. "Sure but wrong" counts answers where students said they were sure: good topics to talk through in class.</p>`
     : '<div class="card empty"><h3>Not enough answers yet</h3><p>A topic shows here after at least 10 answers from 2 students.</p></div>';
+}
+// Who is likely to need help a month from now, and with what.
+async function ahead() {
+  const el = $('#tab'), { class: c, students } = open, mine = open;
+  el.innerHTML = '<div class="skeleton" style="height:180px"></div>';
+  let net;
+  try { net = await getForesight(); } catch { el.innerHTML = '<div class="card empty"><p>The forecast could not load. Refresh to try again.</p></div>'; return; }
+  mine.ahead ||= students.map((s) => ({ s, topics: outlook(net, s.log, unitKey), soon: upcoming(net, s.log, unitKey, nextIn(s.topics)) })).filter((x) => x.topics);
+  if (tab !== 'ahead' || mine !== open) return;
+  const ok = (t) => !c.course || t.id.startsWith(`${c.course}.`), rows = mine.ahead.map((x) => ({ s: x.s, topics: x.topics.filter(ok), soon: x.soon.filter((t) => ok(t) && t.later < NEEDS).slice(0, 2) })).filter((x) => x.topics.length), all = {}, share = (v) => `${Math.round(v * 100)}%`, tag = (v) => `<span class="tag ${v < 0.6 ? 'low' : v < 0.8 ? 'ok' : 'strong'}">${share(v)}</span>`;
+  if (!rows.length) { el.innerHTML = '<div class="card empty"><h3>Not enough answers yet</h3><p>Each student needs about 10 answers before there is something to forecast.</p></div>'; return; }
+  for (const { s, topics } of rows) for (const t of topics) { const a = all[t.id] ||= { sum: 0, n: 0, low: [] }; a.sum += t.later; a.n++; if (t.later < NEEDS) a.low.push(s.name); }
+  const topics = Object.entries(all).filter(([, a]) => a.low.length).sort((a, b) => b[1].low.length - a[1].low.length || a[1].sum / a[1].n - b[1].sum / b[1].n).slice(0, 8), mean = (x) => x.topics.reduce((a, t) => a + t.later, 0) / x.topics.length;
+  el.innerHTML = `<p class="muted" style="margin-bottom:12px">What each student is likely to get right a month from now, going by their recent answers. These are estimates from our own model, to help you plan, not grades.</p>
+    <div class="card table-wrap"><table class="table"><thead><tr><th>Topic to reteach</th><th class="num">In a month</th><th>Likely to need help</th></tr></thead><tbody>${topics.length ? topics.map(([id, a]) => `<tr><td><a href="/learn?topic=${id}">${esc(topicName(id))}</a></td><td class="num">${tag(a.sum / a.n)}</td><td>${a.low.length} of ${a.n}<small>${esc(a.low.slice(0, 4).join(', '))}${a.low.length > 4 ? ` and ${a.low.length - 4} more` : ''}</small></td></tr>`).join('') : '<tr><td colspan="3">Nothing stands out. The class is holding up well.</td></tr>'}</tbody></table></div>
+    <div class="card table-wrap" style="margin-top:14px"><table class="table"><thead><tr><th>Student</th><th class="num">In a month</th><th>Go back to</th><th>Could be hard next</th><th>Weakest unit</th></tr></thead><tbody>${rows.sort((a, b) => mean(a) - mean(b)).map((x) => { const low = x.topics.filter((t) => t.later < NEEDS).slice(0, 3), u = subjects(x.topics)[0]; return `<tr><td><a href="#/c/${c.id}/${x.s.uid}">${esc(x.s.name)}</a></td><td class="num">${tag(mean(x))}</td><td>${low.length ? low.map((t) => `${esc(topicName(t.id))} <span class="faint">${share(t.later)}</span>`).join('<br>') : 'Nothing yet'}</td><td>${x.soon.length ? x.soon.map((t) => `${esc(topicName(t.id))} <span class="faint">${share(t.later)}</span>`).join('<br>') : '–'}</td><td>${u ? `${esc(u.title)} <span class="faint">${share(u.later)}</span>` : '–'}</td></tr>`; }).join('')}</tbody></table></div>`;
 }
 function grid() {
   const { class: c, students } = open, co = courseById(c.course) || courseById(store.get('grid:course')) || COURSES[0];

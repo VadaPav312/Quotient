@@ -30,10 +30,21 @@ export async function makeClass(base) {
     kids.push({ cookie, skill });
   }
   const units = COURSES.find((x) => x.id === 'alg1').units;
+  // Four weeks of made-up practice, so the forecast has something to read. Each
+  // student is weaker in one unit than in the others.
+  for (const [s, kid] of kids.entries()) {
+    const weak = [1, 2, 0, 2, 1, 2, 1, 2][s], events = [];
+    for (let day = 27; day >= 1; day--) for (let i = 0; i < 4; i++) {
+      const r = (k) => { const x = Math.sin(s * 91.7 + day * 13.3 + i * 47.1 + k * 7.9) * 43758.5; return x - Math.floor(x); };
+      const u = Math.floor(r(1) * 3), t = units[u].topics[Math.floor(r(2) * Math.min(4, units[u].topics.length - 1))].id;
+      events.push({ k: 'a', t, ok: r(3) < (u === weak ? kid.skill * 0.45 : Math.min(0.97, kid.skill + 0.1)), at: Date.now() - day * 864e5 + i * 6e4 });
+    }
+    await call(kid.cookie, '/api/progress', { batch: `demo-${take}-${s}`, day: new Date().toISOString().slice(0, 10), events, secs: 1500 });
+  }
   let review = '';
   for (const [k, [title, kind, unit]] of [['Integers homework', 'homework', 0], ['Equations practice', 'practice', 1], ['Unit 2 quiz', 'quiz', 1]].entries()) {
     // The same short questions on every take, so a retake looks the same.
-    const qs = units[unit].topics.slice(0, 5).map((t) => { let seed = 1; while (generate(t, seed, 1).q.length > 60 && seed < 60) seed++; return { src: 'bank', t: t.id, seed, d: 1 }; });
+    const qs = units[unit].topics.slice(0, 4).map((t) => { let seed = 1; while (generate(t, seed, 1).q.length > 60 && seed < 60) seed++; return { src: 'bank', t: t.id, seed, d: 1 }; });
     const id = (await call(teacher, '/api/assignments', { action: 'assign', classes: [c.id], title, kind, show: 'answers', when: 'submit', due: Date.now() + (k + 1) * 864e5, qs })).d.ids[0];
     const key = (await call(teacher, `/api/assignments?id=${id}`)).d.a.qs;
     for (const [s, kid] of kids.entries()) {
@@ -44,5 +55,5 @@ export async function makeClass(base) {
     }
     review = id;
   }
-  return { teacher, class: c.id, review };
+  return { teacher, student: kids[0].cookie, class: c.id, review };
 }

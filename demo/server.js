@@ -58,7 +58,7 @@ demo.get('/', (req, res) => {
   res.sendFile(path.join(DIR, 'index.html'));
 });
 demo.get('/config', (req, res) => res.json({ voice: hasKey() ? 'elevenlabs' : 'mac', scenes: SCENES, classroom: !!process.env.DEMO_CLASS }));
-demo.get('/player.js', (req, res) => res.sendFile(path.join(DIR, 'player.js')));
+for (const f of ['player.js', 'glyphs.js']) demo.get(`/${f}`, (req, res) => res.sendFile(path.join(DIR, f)));
 demo.get('/voice/:id', async (req, res) => {
   const scene = SCENES.find((s) => s.id === req.params.id);
   if (!scene) return res.status(404).end();
@@ -74,17 +74,18 @@ demo.post('/class', async (req, res) => {
   try { room = await makeClass(`http://localhost:${req.socket.localPort}`); res.json({ class: room.class, review: room.review }); }
   catch (e) { console.error('Demo class:', e.message); res.status(500).json({ error: e.message }); }
 });
-demo.post('/as/teacher', (req, res) => {
+demo.post('/as/:who', (req, res, next) => {
+  if (!['teacher', 'student'].includes(req.params.who)) return next();
   if (!room || !sameOrigin(req)) return res.status(404).end();
-  res.setHeader('Set-Cookie', room.teacher.split('; ').map((c) => `${c}; Path=/; SameSite=Lax`));
+  res.setHeader('Set-Cookie', room[req.params.who].split('; ').map((c) => `${c}; Path=/; SameSite=Lax`));
   res.json({ ok: true });
 });
 demo.post('/as/nobody', (req, res) => {
   if (room) res.setHeader('Set-Cookie', room.teacher.split('; ').map((c) => `${c.slice(0, c.indexOf('='))}=; Path=/; Max-Age=0`));
   res.json({ ok: true });
 });
-// A screen recording of the iPhone app (see README).
-demo.get('/phone.mp4', (req, res) => res.sendFile(path.join(CACHE, 'phone.mp4'), { dotfiles: 'allow' }, (e) => { if (e && !res.headersSent) res.status(404).end(); }));
+// Screen recordings of the iPhone app (see README).
+for (const f of ['phone.mp4', 'xray.mp4']) demo.get(`/${f}`, (req, res) => res.sendFile(path.join(CACHE, f), { dotfiles: 'allow' }, (e) => { if (e && !res.headersSent) res.status(404).end(); }));
 
 // Real AI answers, kept after the first take so every retake looks the same.
 const aiFile = (req) => (['practice', 'whiteboard', 'import'].includes(req.params.id) ? path.join(CACHE, `ai-${req.params.id}.json`) : null);

@@ -17,7 +17,7 @@ function push(e) {
   if (q.events.length >= 20) flush().catch(() => {});
 }
 // One answered question. sure: they said they were certain.
-export const trackAnswer = (topic, ok, sure = false) => push({ k: 'a', t: topic, ok, sure });
+export const trackAnswer = (topic, ok, sure = false) => push({ k: 'a', t: topic, ok, sure, at: Date.now() });
 export const trackDone = (key) => push({ k: 'l', key });
 export const trackReview = (topic, due, gap) => push({ k: 'r', t: topic, due, gap });
 export const trackTest = (t) => push({ k: 't', ...t });

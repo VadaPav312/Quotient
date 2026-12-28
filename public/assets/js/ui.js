@@ -111,7 +111,8 @@ export const PAGES = [
   ['calculator', 'Calculator', '/calculator'],
   ['tests', 'Tests', '/tests'],
   ['flashcards', 'Flashcards', '/flashcards'],
-  ['import', 'Import', '/import']
+  ['import', 'Import', '/import'],
+  ['live', 'Live', '/live']
 ];
 
 const initials = (name) => String(name || '?').trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
@@ -181,7 +182,7 @@ export function mountFooter() {
   document.body.append(h(`
     <footer class="footer"><div class="container footer-inner">
       <div class="row"><span class="brand-mark" style="width:20px;height:20px;border-radius:5px">${MARK}</span><span>${BRAND}: practice that shows its work.</span></div>
-      <div class="row" style="gap:18px">${PAGES.map(([, l, href]) => `<a href="${href}">${l}</a>`).join('')}<button class="link" data-tour>Take the tour</button><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+      <div class="row" style="gap:18px">${PAGES.map(([, l, href]) => `<a href="${href}">${l}</a>`).join('')}<a href="/why">See why</a><button class="link" data-tour>Take the tour</button><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
     </div></footer>`));
 }
 
@@ -189,6 +190,9 @@ export function mountFooter() {
 export function initPage(active, { footer = false } = {}) {
   mountNav(active);
   if (footer) mountFooter();
+  // Save the site for offline use once the page has settled.
+  if ('serviceWorker' in navigator && isSecureContext) setTimeout(() => navigator.serviceWorker.register('/sw.js').catch(() => {}), 1500);
+  addEventListener('offline', () => toast("You're offline. Lessons, practice and checking your work still work.", '', 5000));
   import('./tour.js').then((t) => t.maybeTour()).catch(() => {}); // first visit or new account
   document.addEventListener('click', (e) => { if (e.target.closest('[data-tour]')) import('./tour.js').then((t) => t.openTour()); });
   const main = $('main');

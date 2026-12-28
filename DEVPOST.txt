@@ -1,0 +1,446 @@
+## Inspiration
+
+Math builds on itself. A student who never quite understood negative numbers will struggle with equations, and a student who struggles with equations will struggle with almost everything that comes after. Small misunderstandings that aren't caught early tend to follow students from one course to the next.
+
+National results show how common this is. In the [2024 Nation's Report Card](https://www.nationsreportcard.gov/reports/mathematics/2024/g12/), **45% of American 12th graders scored below the Basic level in math**, the highest share ever recorded on that test and five percentage points more than in 2019. Only 22% scored at or above Proficient. These are students at the end of high school, about to start college or work.
+
+We looked at what a student can do when they get stuck on homework at night. An answer key shows the right answer but not what went wrong. A calculator or solver app gives the steps, but they are the steps to *its* solution, not an explanation of the student's own work. An AI chatbot can explain more, but it usually answers in paragraphs of text, and it can make math mistakes of its own. A tutor can look at a student's page, find the exact line where things went wrong and explain it, but many families can't afford one, and tutors aren't available at every hour.
+
+We were most interested in that last part: looking at the student's own work and explaining their own mistake. Wrong answers are often not random. Many come from a rule that seems reasonable but isn't true. A very common example is squaring each part of a sum separately:
+
+$$ (x+3)^2 \neq x^2 + 9 $$
+
+A student who writes this usually isn't being careless. They are applying a pattern that works for multiplication, where \\( (3x)^2 = 9x^2 \\), to addition, where it doesn't. Marking the answer wrong doesn't change that belief, and neither does showing the correct answer, \\( x^2 + 6x + 9 \\), because the student still doesn't know where the \\( 6x \\) came from.
+
+A picture can explain it. If you draw a square with sides of length \\( x+3 \\), it splits into four pieces: a square of area \\( x^2 \\), a square of area 9, and two rectangles of area \\( 3x \\) each. The student's answer counted only the two squares. The missing \\( 6x \\) is visible in the drawing, and it stays missing for every positive value of \\( x \\).
+
+That example became the idea behind Quotient. We wanted to build a tool that reads a student's handwritten work, works out which incorrect rule they followed, and shows them that mistake as something they can see and move. The rest of the project grew from there:
+
+- **Learning first.** If pictures help explain mistakes, they can also help prevent them, so all 331 topics on the site start with an interactive visual before the formula.
+- **Working by hand.** Students do most of their math on paper, so we wanted Quotient to work with handwriting instead of asking them to type equations. That led us to train our own handwriting recognition network.
+- **Helping teachers.** A teacher with 30 students can't look closely at every page during class. If software can identify the misconception behind each answer, a teacher can see that a third of the class made the same mistake and address it that day.
+- **Looking further ahead.** One mistake is easy to forget about. We wanted Quotient to notice patterns over weeks and point out what a student should go back to.
+- **Access.** The study tools are free to use, run in a browser and don't require an account. Not every student has a reliable internet connection at home, so checking work also had to function without one.
+
+## What it does
+
+Quotient is a high school math study site with an iPhone app. It covers seven courses: Algebra 1, Geometry, Algebra 2, Precalculus, AP Calculus AB, AP Calculus BC and AP Statistics. A student can learn a topic, practice it, work through problems by hand and find out exactly where their work went wrong. Their report also points to topics that may be difficult later. Teachers can use the same site to assign work and run live activities.
+
+### Finding and explaining mistakes
+
+**Whiteboard.** This is a drawing space with a pen, highlighter, eraser, shapes, multiple pages and undo. When a student asks for a check, a vision model transcribes the page and returns each line with a status and a position. Quotient outlines the lines that contain errors, says what is wrong with each, and gives the correct answer.
+
+**See Why It's Wrong.** For common mistakes, the student also gets an interactive diagram chosen for that kind of error:
+
+- An area model for squaring a sum or distributing to only one term
+- A balance scale for equation steps that don't treat both sides equally
+- A number line, triangle or graph for other errors, such as splitting a square root or missing part of the chain rule
+
+A slider changes the value of \\( x \\), and the diagram shows the student's result, the correct one and the difference between them. The page also works by itself: a student can type two lines of work without drawing anything.
+
+**X-ray Homework (iPhone).** The camera finds a sheet of paper, checks the writing on it and outlines the mistakes on the live image. The outlines move with the paper, and touching one opens its diagram.
+
+**Bring to Life.** A handwritten equation such as \\( y = 2\sin(x) \\) turns into a graph on the whiteboard. Each number in the equation becomes a control, so changing the 2 to a 3 shows what an amplitude is.
+
+### Working offline
+
+After one visit, the browser has a saved copy of the site. Lessons, the problem bank, the calculator and the whiteboard open without a connection. The whiteboard asks the cloud AI first. If that fails, because there is no connection or the service is overloaded, InkNet reads the page and our math code compares the lines. The student sees a note that the work was checked on their device. Lines it can't read well are left for the student to look over.
+
+### Looking ahead
+
+Once a signed-in student has answered at least 10 questions, their report includes an estimate for each topic and unit they have worked on: how likely they are to answer correctly in a month. Topics below 70% are listed first, with a link to practice them.
+
+The report also covers topics the student hasn't opened yet. If someone has trouble with two-step and literal equations, the next topic in that unit may be difficult too, so it is listed under "Could be hard next" together with the related topic behind the estimate. A teacher gets the same information for everyone in a class: which topics to teach again, and for each student, what to review, what may be hard next and their weakest unit.
+
+### Learning and practice
+
+- **Learn:** Every topic has an interactive diagram, a short rule, two worked examples and a practice section called the climb. Questions get harder as a student improves. Students also mark whether they were sure of an answer, because being sure and wrong usually points to a misconception. Completed topics come back for review after 3, 7, 21 and 60 days.
+- **Practice:** A student can paste a problem or describe a topic in a chat, and an AI model creates a set with hints and step-by-step solutions. There is also a bank of 4,634 problems that needs no AI.
+- **Timed tests:** Unit tests, midterms and finals. An easy question adds 60 seconds to the clock, a medium one 105 and a hard one 165, with extra time for the advanced courses. The review afterwards goes through every question.
+- **Flashcards:** Ready-made and custom decks with Flashcards, Learn, Match and Test modes, shareable by link or code.
+- **Import:** Turns a PDF, photo or pasted text into practice questions and cards.
+- **Calculator:** Graphs functions, implicit curves, inequalities, and polar and parametric equations, and finds roots and intersections. A scientific calculator is included.
+
+### For teachers
+
+- **Live events:** Five activities for a class: Mistake Map, Speed Race, Tug of War, Spot the Slip and Quick Poll. No student account is needed. In a Mistake Map, answers appear in groups such as "Squared each part separately" with the names of the students in each one.
+- **Assignments:** Homework, quizzes, tests and Learn goals. Questions can come from the bank, be written by the teacher or be imported from a worksheet. Teachers set due dates, time limits, tries and when answers become visible.
+- **Results:** A gradebook, results by question, the topics a class misses most, a report for each student, and spreadsheet export.
+
+### On iPhone and iPad
+
+The app uses the same accounts, classes and grades as the website. It adds its own navigation, reminders for assigned work and the X-ray camera.
+
+## How we built it
+
+### The process
+
+We built Quotient in stages, and testing each stage changed the next one.
+
+1. **Study tools.** The first version had practice, the whiteboard, tests, flashcards, import and the calculator. It depended heavily on AI responses, which were sometimes slow or unavailable.
+2. **Lessons.** We removed our first Learn section and rebuilt it around diagrams, one for each topic.
+3. **Accounts and classes.** Next came sign-in, assignments, grading on the server and the iPhone app.
+4. **Mistakes.** We moved from saying *where* a mistake was to showing *why* it happened, and used the same mistake finder in the whiteboard, live events and the phone camera.
+5. **Our own models.** Finally, we trained InkNet so that checking work would not depend on a connection, and Foresight to use the answers students had already given.
+
+One rule shaped every stage: if ordinary code can decide whether math is correct, a language model shouldn't. Models read handwriting and write new questions. Code generates the problem bank, checks answers and identifies misconceptions.
+
+### A generator for every topic
+
+The problem bank is not a list of stored questions. Each topic is a function that takes a random source and a difficulty and returns a complete problem. Here is a real one, trimmed to its easiest level:
+
+```javascript
+(r, d) => {
+  const a = r.i(2, 20), b = r.i(2, 9), c = r.i(2, 9), p = b * c;
+  return P({
+    q: `Evaluate $${a} + ${b} \\times ${c}$.`,
+    ans: { type: 'num', value: a + p },
+    // Wrong choices come from real mistakes, like adding first
+    choices: mcNum(r, a + p, [(a + b) * c, a + b + c, a * b + c]),
+    hint: 'Multiply before you add.',
+    steps: [`Multiply first: $${b} \\times ${c} = ${p}$.`, `Then add: $${a} + ${p} = ${a + p}$.`]
+  });
+}
+```
+
+The same number always produces the same problem, so an assignment only needs to save a topic, a difficulty and a number. The server can then rebuild the question and its answer when it grades. Our test script generates hundreds of problems per topic and rejects any with duplicate choices or answers the checker doesn't accept.
+
+### Diagrams students can move
+
+We wrote a small SVG plotting engine for the lesson diagrams. Each diagram is a drawing function plus its sliders, something to notice and a small challenge. The tests draw every diagram at many slider positions to catch broken frames. This is a shortened version of the one for order of operations, where multiplication appears as a block of dots:
+
+```javascript
+'order-ops': V(ALG, [S('a', 1, 6, 3), S('b', 1, 6, 4), S('c', 1, 5, 2)], (g, { a, b, c }) => {
+  for (let i = 0; i < a; i++) g.pt(2, 2 + i * 1.6, 'b');
+  for (let i = 0; i < b; i++) for (let j = 0; j < c; j++) g.pt(8 + i * 1.7, 2 + j * 1.6, 'a');
+  return `$${a} + ${b} \\times ${c} = ${a + b * c}$, not $${(a + b) * c}$`;
+}, 'The block has to be counted as one group.', 'Make a total of $26$.', (s) => s.a + s.b * s.c === 26)
+```
+
+The last line is the challenge and the test for whether the student has solved it.
+
+Both of our own neural networks work in the background. Students never have to open them or set anything up.
+
+### InkNet: reading handwriting on the device
+
+InkNet is a residual convolutional neural network with squeeze-and-excitation attention. We trained it in PyTorch to recognize 44 handwritten math symbols.
+
+- **Size:** 904,676 weights in 9 residual blocks, about 0.9 MB after 8-bit quantization
+- **Training data:** 118,316 images from HASYv2, MNIST and EMNIST, plus brackets and simple symbols we generated
+- **Overall accuracy:** 96.0% on 24,164 test images
+- **Math symbols from writers not in the training data:** 94.1% on 1,364 images
+
+This is its main building block:
+
+```python
+class Block(nn.Module):
+    def forward(self, x):
+        y = self.nb(self.b(torch.relu(self.na(self.a(x)))))
+        # Attention: weight each channel by how useful it is here
+        gate = torch.sigmoid(self.excite(torch.relu(self.squeeze(y.mean((2, 3))))))
+        return torch.relu(x + y * gate[:, :, None, None])
+```
+
+We wrote the browser version in plain JavaScript without a machine learning library.
+
+**Reading a whole page.** Single symbols are ambiguous: a slanted 1 can look like a slash. We group the pen strokes into lines and symbols, then run a beam search over each line. It keeps the 12 best partial readings and scores each one by the network's probabilities plus a term for how written math fits together:
+
+$$ \text{score}(c_1 \dots c_n) = \sum_{i=1}^{n} \Big( \log p(c_i \mid \text{ink}_i) + g(c_{i-1}, c_i) \Big) $$
+
+```javascript
+if (kind === 'op' && begins && c !== '-') s -= 3;  // a line can't start with "/"
+if (kind === 'close' && !depth) s -= 4;            // ")" needs a "(" before it
+if (kind === 'num' && prev === 'let') s -= 1.6;    // "x2" is probably "x^2"
+```
+
+The search never looks at whether the math is *correct*. If it did, it could quietly fix the mistake a student needs to see.
+
+**Learning a student's handwriting.** When the cloud AI is available, it reads the same ink. Where the two readings line up, any symbol InkNet got wrong becomes a training example. The browser then updates the last two layers (about 18,000 weights) with momentum gradient descent on the cross-entropy loss:
+
+$$ v \leftarrow 0.9v - \eta \nabla L, \qquad w \leftarrow w + v $$
+
+Each batch mixes the corrections with stored examples of every symbol, and the update is undone if the network got worse at those:
+
+```javascript
+await net.learn(samples, { steps: 60, rate: 0.015 });
+if (score() < before - 0.02) net.restore(was);  // it forgot something: undo
+```
+
+We tested this with 10 people InkNet had never seen, correcting half of their drawings and testing on the other half (421 drawings). With our first, smaller network it helped: accuracy went from 92.2% to 95.2%. Our final network starts at 95.2% on the same drawings, and learning from corrections left it about the same, at 95.0%. We kept it for students whose handwriting is unusual, but we can't yet say that it helps them.
+
+### Choosing between the cloud and the device
+
+The whiteboard tries the cloud model first and has a clear rule for when InkNet takes over:
+
+```javascript
+if (navigator.onLine) try {
+  const r = await vision('whiteboard', { image, problem }, { signal: AbortSignal.timeout(40_000) });
+  setTimeout(() => learnFrom(r.steps), 900);  // InkNet studies the AI's reading
+  return r;
+} catch (e) {
+  // The server refused, for example during a quiz: don't work around it
+  if (e.status >= 400 && e.status < 500 && e.status !== 429) throw e;
+}
+const { rows } = await readRows(problem);  // InkNet reads the page
+return checkLines(problem, rows);          // then the rules in our code compare the lines
+```
+
+Both paths return data in the same shape, so the rest of the whiteboard doesn't need to know which one was used.
+
+### Checking math without AI
+
+Offline, our code compares each line with the one before it. For two equations it finds the solutions of both. A new solution means a mistake, and a missing one gets a note:
+
+```javascript
+const extra = B.filter((x) => !A.some((y) => near(x, y)));  // solutions that shouldn't be there
+const lost  = A.filter((y) => !B.some((x) => near(x, y)));  // solutions that went missing
+if (extra.length) return { bad: true, extra: extra[0] };
+```
+
+Expressions are compared by value, inequalities by boundary and direction, and derivatives with symbolic differentiation. A line that InkNet couldn't read with confidence is marked "check this" and never called a mistake.
+
+### Foresight: seeing weak topics early
+
+A list of past scores shows what a student got wrong already. We wanted to estimate what they will get wrong later. Foresight is a small transformer (169,562 weights) trained on 3,555,381 real answers from 11,562 students in XES3G5M, an open dataset of math practice with the time of every answer.
+
+Our topics are different from the ones in that dataset, so Foresight never sees topic names. Each past answer is described only by whether it was right, how long ago it was, and whether it was the same topic, a related topic or another one. Its attention uses those relationships directly, and each head learns its own rate of forgetting:
+
+$$ a_{ij} = \text{softmax}_j\left( \frac{q_i \cdot k_j}{\sqrt{d}} + r_{\text{rel}(i,j)} - \lambda \log(1 + \Delta t_{ij}) \right) $$
+
+```python
+a = q @ k.transpose(-1, -2) / d ** 0.5
+a = a + self.rel[:, rel]                 # same topic, related topic or other
+a = a - F.softplus(self.fade) * gap      # older answers count less
+```
+
+The final estimate adds a simple linear part that reads the record on the topic to a limited correction from the transformer:
+
+$$ p = \sigma\big( w \cdot f + \tanh(\text{transformer}) \big) $$
+
+We tested it on 3,613 students it had never seen, predicting later answers on topics they had practiced at least three times. AUC measures how well a method ranks right answers above wrong ones: 0.5 is guessing and 1 is perfect.
+
+```
+AUC                                     All later answers   A month or more later
+Share of past answers that were right         0.660                 0.670
+Logistic regression                           0.699                 0.702
+Foresight                                     0.701                 0.702
+```
+
+Foresight clearly beats looking at past scores, but it is only about level with logistic regression. Its percentages are realistic: on topics where a student had gotten fewer than a third of their answers right, it predicted 58% on average and the real result was 56%. It was no better than the simpler methods at naming a student's two weakest topics.
+
+The topics in that dataset are also broader than ours. In Quotient, the forecast is therefore only a starting point, worth 8 answers, and the student's own record on the topic is added to it:
+
+$$ \hat{p} = \frac{8\,p + \text{right}}{8 + \text{answered}} $$
+
+```javascript
+const later = (OWN * forecast + topic.right) / (OWN + topic.answered);  // OWN = 8
+```
+
+We chose the 8 ourselves. Checking it needs months of answers from real Quotient students.
+
+**Topics a student hasn't started.** For these, there is no record to add, so we use what the student did on other topics in the same unit. Each of those counts for a quarter of an answer on the topic itself:
+
+```javascript
+const units = tally(past, 'unit').map((u) => ({ ...u, topic: next(u.id) }));  // next untried topic in each unit
+const p = net.forecast(past, units.map((u) => ({ topic: u.topic, unit: u.id, ahead: MONTH })));
+later = (OWN * p[i] + KIN * u.c) / (OWN + KIN * u.n);  // KIN = 0.25, u.c right out of u.n
+```
+
+We also tested this on the dataset, using 54,548 answers to topics the students had never tried. Students who were weak on related topics did a little worse on the new one, but the effect was small: Foresight's AUC was 0.663, and the student's overall average alone gave 0.661. Adding the quarter weight didn't improve the result there (0.657). We still use it because that dataset only has loose groups of similar topics, while the topics in our units build on each other. It is a reasoned choice that we haven't been able to confirm yet.
+
+Foresight also runs on the device of whoever is looking at the report. Its estimates are shown as estimates, not grades.
+
+### Identifying the mistake
+
+We wrote ten families of common misconceptions as rewrite rules. Quotient applies them to the line above and checks whether any of them produces what the student wrote.
+
+```
+Previous line:   2(x + 3) = 16
+Student wrote:   2x + 3 = 16
+
+Match:           multiplied only the first term by 2
+Correct line:    2x + 6 = 16
+```
+
+Each rule is a small function that looks for a pattern in the expression tree and returns the wrong rewrite. This one covers squaring a sum:
+
+```javascript
+{ id: 'square', title: 'Squared each part separately', find(n) {
+  if (!isOp(n, '^')) return [];
+  const p = num(n.args[1]), t = sumOf(n.args[0]);
+  if (!t || !(p === 2 || p === 3)) return [];
+  return [{ to: `${str(t.A)}^${p} ${t.s} ${str(t.B)}^${p}` }];  // (a + b)^2 becomes a^2 + b^2
+} }
+```
+
+The search tries every rule at every place in the expression, and keeps a match only if the result has the same value as the student's line:
+
+```javascript
+for (const w of wrongs(from))
+  if (same(w.whole, claimed) && !same(w.whole, from)) return w;
+```
+
+This step doesn't use AI. If no rule matches, the student still sees the regular line-by-line feedback.
+
+### Checking answers
+
+Different forms of an answer can be equal, such as \\( 2(x+3) \\) and \\( 2x+6 \\). The checker evaluates both expressions at several values and compares the results:
+
+$$ f(x_k) \approx g(x_k) $$
+
+```javascript
+for (let k = 0; k < 7; k++) {
+  const scope = {};
+  vars.forEach((v, j) => { scope[v] = 0.37 + 0.61 * k + 0.23 * j; });  // seven different points
+  const a = evalNum(student, scope), b = evalNum(answer, scope);
+  if (Number.isFinite(b) && !close(a, b)) return false;
+}
+return true;
+```
+
+This also works for answers written in ways we didn't plan for, because it compares values and not text. On the server, typed answers are parsed first and rejected if they contain anything except numbers, single-letter variables and a short list of functions, so an answer box can't be used to run code.
+
+### Matching difficulty to the student
+
+In a climb, a right answer moves the student up and a wrong one moves them down. Confidence changes the size of the step:
+
+```javascript
+level += ok ? (sure ? 0.5 : 0.34) : (sure ? -0.5 : -0.2);
+const steady = lastFive.filter((x) => x.ok).length >= 4;  // needed to reach the next stage
+```
+
+A student has to get 4 of the last 5 questions right to move to the next stage, so a few lucky guesses aren't enough, and completed stages are never taken away.
+
+Review dates use fixed gaps. A right answer moves a topic to the next gap, and a wrong one starts it over at three days:
+
+```javascript
+const GAPS = [3, 7, 21, 60];  // days
+schedule(p, t, ok ? GAPS[Math.min(GAPS.length - 1, GAPS.indexOf(was) + 1)] : GAPS[0]);
+```
+
+### Running a live event
+
+The server holds each event, including its answers, in Redis, and phones ask for updates about once a second. We chose this over WebSockets because it works on serverless hosting. For every question, the mistake finder calculates in advance what each misconception would give. Grouping a class is then a comparison:
+
+```javascript
+if (grade(given, q.answer, q.type)) return { ok: true, bug: -1 };
+return { ok: false, bug: q.bugs.findIndex((b) => grade(given, b.value, q.type)) };
+```
+
+Phones never receive the correct answer while a question is open. The database itself enforces one answer per player, even if a phone sends two at the same moment:
+
+```javascript
+if (!await store.one('HSETNX', at, pid, JSON.stringify({ v, ms, ...j, pts })))
+  throw new HttpError(409, 'You already answered.');
+```
+
+Times are measured by the server's clock, and events are deleted after six hours.
+
+### Keeping cloud AI reliable
+
+AI services are sometimes overloaded. The server starts with the fastest model, moves to another as soon as one fails, and also asks a second one if the first hasn't answered in 8 seconds. The first usable response wins and the others are cancelled. A response that isn't valid JSON counts as a failure.
+
+```javascript
+const start = () => {
+  if (done || next >= models.length) return;
+  const model = models[next++];
+  hedge = setTimeout(start, HEDGE_MS);           // slow? also ask the next model
+  ask(model, ctrl.signal).then(
+    (text) => finish(resolve, text),             // first good answer cancels the rest
+    () => { if (next < models.length) start(); } // failed? move on right away
+  );
+};
+```
+
+### Accounts and privacy
+
+Firebase checks passwords, and our server then starts its own session. The browser gets a random token in a cookie that page scripts can't read, and the database stores only a hash of it:
+
+```javascript
+const s = await store.get(`sess:${hash(token)}`);
+if (!user || (Number(sv) || 0) !== s.sv) return null;  // deleted, or signed out everywhere
+```
+
+A teacher can only open classes they own, and this is checked on the server for every request.
+
+### Making the site work offline
+
+A service worker saves the pages, code, models, fonts and math libraries on the first visit. It always tries the network first, so nobody is left on an old version, and it never saves anything from the server's API, which is where student data is.
+
+```javascript
+if (u.pathname.startsWith('/api/')) return;      // student data is never saved
+try {
+  const r = await fetch(q);                      // the network first
+  if (r.ok) caches.open(KEEP).then((c) => c.put(plain(u), r.clone()));
+  return r;
+} catch {
+  return caches.match(plain(u));                 // offline: the saved copy
+}
+```
+
+### Tracking the page on iPhone
+
+Apple's Vision framework finds the four corners of the page in each camera frame. The app flattens the image and sends it to be checked, then uses a projective transform to place each box back on the page:
+
+$$ x' = \frac{ax + by + c}{gx + hy + 1}, \qquad y' = \frac{dx + ey + f}{gx + hy + 1} $$
+
+```swift
+let g = (sx * by - bx * sy) / d, h = (ax * sy - sx * ay) / d
+return corners.map { p in
+    let w = g * p.x + h * p.y + 1
+    return CGPoint(x: ((p1.x - p0.x + g * p1.x) * p.x + (p3.x - p0.x + h * p3.x) * p.y + p0.x) / w,
+                   y: ((p1.y - p0.y + g * p1.y) * p.x + (p3.y - p0.y + h * p3.y) * p.y + p0.y) / w)
+}
+```
+
+### Tech stack
+
+```
+Web:        HTML, CSS and JavaScript modules, KaTeX, math.js, service worker
+Server:     Node.js, Express, Vercel, Upstash Redis
+Accounts:   Firebase Authentication
+Our models: InkNet (handwriting), Foresight (forecasts)
+Cloud AI:   Gemini
+Training:   Python, PyTorch
+iPhone:     Swift, SwiftUI, Vision, AVFoundation
+```
+
+## Challenges we ran into
+
+- **Plus signs read as plus-minus signs.** Our first trained version scored 95.7% overall but misread the plus signs on our whiteboard. The HASYv2 images use very thin lines, and shrinking them erased the bottom bar of many ± symbols. We thickened the lines and continued training. Overall accuracy stayed at 95.7%, while accuracy on symbols from new writers rose from 88.3% to 92.1%.
+- **A deeper network that was worse at first.** We nearly doubled the network's size, and after the first 24 epochs it read math symbols from new writers *worse* than the small one: 86.0% against 92.1%. Digits and letters far outnumber math symbols in the training data. More training raised that to 89.1%, and a last round that showed it the math symbols four times as often brought it to 94.1%.
+- **Forecasts that all looked the same.** Early versions of Foresight gave every topic nearly the same number. We found that in the training data a student's overall level matters far more than their record on one topic. That is why we combine the forecast with the student's own answers.
+- **Matching PyTorch in JavaScript.** We had to reproduce the network's calculations by hand. The JavaScript version gives the same answer as PyTorch on all 400 images we compared.
+- **Finding the first mistake.** One error usually makes every later line wrong too. Checking lines only against the final answer would mark them all, so we judge every step by whether it follows from the step above.
+- **Broken math in AI responses.** Models often return LaTeX such as `\frac` inside JSON without escaping the backslash, so `\f` is read as an invisible control character. We wrote a repair step that tells LaTeX commands apart from real escape characters.
+- **Keeping live events fair.** Anyone with the code can join, and a curious student could open the browser's developer tools to look for answers. We moved all grading to the server so there is nothing to find.
+
+## Accomplishments that we're proud of
+
+- We trained two neural networks and wrote our own JavaScript code to run them, so they work on the student's device.
+- *Check my work* still works with the internet off. We tested it on six pages of simulated pen strokes, and it read and judged all six correctly in about a second each.
+- Every topic has its own problem generator. Our tests checked 297,900 generated problems without a failure.
+- The mistake finder passes all 439 of its automated checks.
+- Homework started on the website can be finished on an iPhone.
+
+## What we learned
+
+- A high test score doesn't guarantee that a model works in the actual app. We only found the plus sign problem by using it.
+- A complex model should be compared with a simple one. Logistic regression nearly matched our transformer, and we wouldn't have known without testing it.
+- Rule-based code was a good fit for identifying mistakes, because each match can be checked.
+
+## What's next for Quotient
+
+- Test X-ray Homework and offline checking with more real students' handwriting. So far we have tested X-ray in the iPhone simulator, not with a real camera.
+- Try Quotient with real classes and measure whether the visual explanations reduce repeated mistakes.
+- Measure Foresight's forecasts against what Quotient students do later, with their permission.
+- Add more misconceptions.
+- Improve how well offline checking reads fractions and longer expressions, and bring it to the iPhone app.
+
+## Links and credits
+
+[Website](https://quotientmath.vercel.app) | [Source code](https://github.com/VadaPav312/Quotient)
+
+Handwriting data: [HASYv2](https://zenodo.org/records/259444) by Martin Thoma (ODbL), [MNIST](https://ossci-datasets.s3.amazonaws.com/mnist/) and [EMNIST](https://www.nist.gov/itl/products-and-services/emnist-dataset).
+
+Student answer data: [XES3G5M](https://github.com/ai4ed/XES3G5M) by Liu et al., NeurIPS 2023 (MIT).

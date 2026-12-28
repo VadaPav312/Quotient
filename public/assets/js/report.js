@@ -2,6 +2,7 @@
 // teacher sees the same one, so there are no hidden measurements.
 import { $, $$, h, icon, esc, reduced, animate, stagger } from './ui.js';
 import { COURSES, courseById, topicById } from './topics/index.js';
+import { getForesight, outlook, upcoming, ENOUGH } from './foresight.js';
 
 const DAY = 864e5;
 export const pct = (a, b) => (b ? `${Math.round((100 * a) / b)}%` : '–');
@@ -53,6 +54,37 @@ function wireChart(root, p) {
   svg.addEventListener('pointerleave', () => { tip.hidden = true; });
 }
 
+// ── Looking ahead ────────────────────────────────────────────────────────
+// What Foresight, our own model, expects a month from now (foresight.js).
+export const unitKey = (id) => { const t = topicById(id); return t ? `${t.course.id}:${t.unit}` : null; };
+export const NEEDS = 0.7; // below this chance of a right answer, a topic is worth going back to
+const share = (v) => `${Math.round(v * 100)}%`;
+// Units, from their topics. A unit needs at least 2 topics or 5 answers to count.
+export function subjects(topics) {
+  const by = {};
+  for (const t of topics) { const u = by[t.unit] ||= { key: t.unit, n: 0, c: 0, sum: 0, k: 0 }; u.n += t.n; u.c += t.c; u.sum += t.later; u.k++; }
+  return Object.values(by).filter((u) => u.k >= 2 || u.n >= 5).map((u) => { const [c, i] = u.key.split(':'), co = courseById(c); return { ...u, later: u.sum / u.k, title: co.units[i].title, course: co }; }).sort((a, b) => a.later - b.later);
+}
+// The first topic in a unit the student hasn't answered anything on.
+export const nextIn = (tried) => (key) => { const [c, i] = key.split(':'); return courseById(c)?.units[i]?.topics.find((t) => !tried[t.id])?.id; };
+function aheadCard(topics, soon, teacher) {
+  const low = topics.filter((t) => t.later < NEEDS), list = (low.length ? low : topics).slice(0, 5), units = subjects(topics).slice(0, 5), who = teacher ? 'they' : 'you';
+  const next = soon.filter((t) => t.later < NEEDS).slice(0, 3);
+  return `<header><h2>Looking ahead</h2><p class="muted">What ${teacher ? 'this student is' : 'you are'} likely to get right a month from now, going by ${teacher ? 'their' : 'your'} recent answers.</p></header>
+    <div class="ahead"><div><h3>${low.length ? 'Go back to these' : 'Holding up well'}</h3><ul class="weak">${list.map((t) => `<li><span><b>${esc(topicName(t.id))}</b><small>${esc(topicById(t.id).course.short)}, ${t.c} of ${t.n} right, last seen ${ago(t.last).toLowerCase()}</small></span><span class="bar a-bar"><i style="width:${share(t.later)}"></i></span><b class="a-num">${share(t.later)}</b>${teacher ? '' : `<a class="btn btn-sm" href="/practice?topic=${encodeURIComponent(t.id)}">Practice</a>`}</li>`).join('')}</ul>
+      ${next.length ? `<h3 id="next">Could be hard next</h3><ul class="weak">${next.map((t) => `<li><span><b>${esc(topicName(t.id))}</b><small>Not tried yet. Related to ${esc(topicName(t.from.id))}, ${t.from.c} of ${t.from.n} right</small></span><span class="bar a-bar"><i style="width:${share(t.later)}"></i></span><b class="a-num">${share(t.later)}</b>${teacher ? '' : `<a class="btn btn-sm" href="/learn?topic=${encodeURIComponent(t.id)}">Learn</a>`}</li>`).join('')}</ul>` : ''}</div>
+    <div><h3>By unit</h3>${units.length ? `<ul class="courses">${units.map((u) => `<li><span class="row row-between"><b>${esc(u.title)}</b><span class="faint">${share(u.later)}</span></span><span class="bar"><i style="width:${share(u.later)}"></i></span><small class="faint">${esc(u.course.short)}, ${plural(u.k, 'topic')} seen</small></li>`).join('')}</ul>` : `<p class="muted">Units show here once ${who} have answered questions on a few topics.</p>`}</div></div>
+    <p class="tip">An estimate, not a grade. Topics under ${share(NEEDS)} are worth going back to. It combines a model we trained on real students' answers with ${teacher ? 'their' : 'your'} own record, and it runs on this device.</p>`;
+}
+async function drawAhead(el, p, teacher) {
+  if ((p.log || []).length < ENOUGH) return;
+  try {
+    const net = await getForesight(), topics = outlook(net, p.log, unitKey);
+    if (!topics) return;
+    el.innerHTML = aheadCard(topics, upcoming(net, p.log, unitKey, nextIn(p.topics)), teacher); el.hidden = false;
+  } catch (e) { console.error(e); } // the rest of the report doesn't need it
+}
+
 const stat = (v, k) => `<div class="kpi"><dd>${v}</dd><dt>${k}</dt></div>`;
 
 export function report(p, { teacher = false, course = '' } = {}) {
@@ -73,6 +105,7 @@ export function report(p, { teacher = false, course = '' } = {}) {
   const el = h(`<div class="report">
     <dl class="kpis card">${stat(sum('n').toLocaleString(), 'questions this week')}${stat(pct(sum('c'), sum('n')), 'right this week')}${stat(mins(sum('s')), 'active this week')}${stat(`${active}<small> of 7</small>`, 'days active')}</dl>
     <section class="card panel wide"><header><h2>Activity</h2><p class="muted">Questions answered each day.${p.attempts ? ` ${plural(p.attempts, 'question')} in total, ${pct(p.correct, p.attempts)} right.` : ''}</p></header>${activityChart(p)}</section>
+    <section class="card panel wide" id="ahead" hidden></section>
     <div class="col"><section class="card panel"><header><h2>Courses</h2><p class="muted">Share of each course filled in.</p></header>${used.length ? `<ul class="courses">${used.map((x) => `<li><a ${teacher ? '' : `href="/learn?course=${x.c.id}"`}><span class="row row-between"><b>${esc(x.c.name)}</b><span class="faint">${x.full} of ${x.n} topics finished</span></span><span class="bar" style="--c:${x.c.color}"><i style="width:${(x.part * 100).toFixed(1)}%"></i></span></a></li>`).join('')}</ul>` : '<p class="muted">No course started yet.</p>'}
       ${due ? `<p class="note">${icon('clock')}${teacher ? `${plural(due, 'finished topic')} due for a quick check.` : `<span>${plural(due, 'finished topic')} due for a <a href="/learn">quick check</a>.</span>`}</p>` : ''}</section>
     ${sure.length ? `<section class="card panel"><header><h2>Sure, but wrong</h2><p class="muted">${who} said "I'm sure" and missed it. These often hide a small misunderstanding.</p></header><ul class="weak">${sure.map(([id, t]) => `<li><span><b>${esc(topicName(id))}</b><small>${esc(topicById(id).course.short)}</small></span><span class="faint">${plural(t[2], 'time')}</span>${teacher ? '' : `<a class="btn btn-sm" href="/learn?topic=${id}">Open</a>`}</li>`).join('')}</ul></section>` : ''}</div>
@@ -81,6 +114,7 @@ export function report(p, { teacher = false, course = '' } = {}) {
     <section class="card panel wide"><header><h2>Every topic</h2><p class="muted">All topics with answers so far.</p></header><details><summary>Show ${plural(Object.keys(p.topics).length, 'topic')}</summary><div class="table-wrap"><table class="table"><thead><tr><th>Topic</th><th class="num">Answered</th><th class="num">Right</th><th>Filled in</th></tr></thead><tbody>${Object.entries(p.topics).sort((a, b) => b[1][0] - a[1][0]).map(([id, [n, c]]) => `<tr><td>${esc(topicName(id))}<small>${esc(topicById(id)?.course.short || '')}</small></td><td class="num">${n}</td><td class="num"><span class="tag ${level(c, n)}">${pct(c, n)}</span></td><td>${id === 'ai' ? '–' : `${quarters(p.done, id)} of 4`}</td></tr>`).join('')}</tbody></table></div></details></section>
   </div>`);
   wireChart(el, p);
+  drawAhead($('#ahead', el), p, teacher);
   if (!reduced) requestAnimationFrame(() => animate($$('.card', el), { opacity: [0, 1], y: [12, 0], delay: stagger(45), duration: 550, ease: 'outExpo' }));
   return el;
 }

@@ -20,6 +20,8 @@ async function load(which) {
     return;
   }
   document.title = `${D.a.title} · Quotient`;
+  // The server pauses the AI during a quiz or test; this pauses checking on the device too.
+  if (D.open && D.a.noai) store.set('ai-paused', D.open.deadline || Date.now() + 3 * 3600_000); else if (watched()) store.del('ai-paused');
   if (D.open) work(); else if (D.a.kind === 'learn') learn(); else if (D.tries.length) results(); else intro();
 }
 const head = (sub) => `<header class="page-head"><div>${back}<p class="eyebrow">${KINDS[D.a.kind]}, ${esc(D.a.class)}</p><h1 class="display">${esc(D.a.title)}</h1><p class="muted">${sub}</p></div></header>`;

@@ -8,7 +8,7 @@ import { SYLLABUS } from '../public/assets/js/topics/syllabus.js';
 const only = process.argv[2];
 const courses = Object.keys(SYLLABUS).filter((c) => !only || c === only);
 const jobs = [
-  ['check-api.js'],
+  ['check-api.js'], ['check-mistakes.js'], ['check-inknet.js'], ['check-offline.js'], ['check-foresight.js'],
   ...courses.map((c) => ['check-topics.js', `${c}.`]),
   ...courses.map((c) => ['check-visuals.js', `${c}.`])
 ];

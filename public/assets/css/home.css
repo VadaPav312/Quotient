@@ -29,7 +29,7 @@
 
 .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
 .tool { display: flex; flex-direction: column; overflow: hidden; color: var(--ink); grid-column: span 2; }
-.tool.t-learn, .tool.t-practice, .tool.t-cards, .tool.t-import { grid-column: span 3; }
+.tool.t-learn, .tool.t-practice, .tool.t-cards, .tool.t-import, .tool.t-why, .tool.t-live { grid-column: span 3; }
 .tool-art { height: 180px; background: var(--surface-2); border-bottom: 1px solid var(--line); display: grid; place-items: center; position: relative; overflow: hidden; color: var(--ink); }
 .tool-art svg { width: 82%; height: 144px; overflow: visible; }
 .tool-body { padding: 18px 20px 22px; }
@@ -90,7 +90,7 @@
   .stat { border-top: 1px solid var(--line); }
   .stat:nth-child(-n+2) { border-top: 0; }
   .bento { grid-template-columns: 1fr 1fr; }
-  .tool, .tool.t-practice, .tool.t-cards, .tool.t-import { grid-column: span 1; }
+  .tool, .tool.t-practice, .tool.t-cards, .tool.t-import, .tool.t-why, .tool.t-live { grid-column: span 1; }
   .tool.t-learn { grid-column: 1 / -1; }
   .course-row { grid-template-columns: 40px 1fr auto; }
   .course-units { display: none; }

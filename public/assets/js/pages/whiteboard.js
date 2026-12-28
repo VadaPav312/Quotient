@@ -1,6 +1,12 @@
 import { initPage, animate, stagger, utils, reduced, $, $$, h, icon, esc, store, toast, confirmDialog, sound } from '../ui.js';
 import { rich } from '../math.js';
 import { vision } from '../api.js';
+import { diagnoseWork } from '../mistakes.js';
+import { getNet, keepNet } from '../net.js';
+import { fromStrokes, readPage } from '../inkread.js';
+import { checkLines, lessons, study } from '../offcheck.js';
+import { whyCard } from '../why.js';
+import { mountAlive } from '../alive.js';
 
 initPage('whiteboard');
 
@@ -116,7 +122,7 @@ function drawItem(c, it) {
   }
   c.restore();
 }
-let live = null; // item being drawn
+let live = null, alive = null; // item being drawn; the living graph
 function draw() {
   const v = page().view;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -126,13 +132,14 @@ function draw() {
   for (const it of page().items) drawItem(ctx, it);
   if (live) drawItem(ctx, live);
   drawMarks();
+  alive?.place();
   $('#zoom-reset').textContent = `${Math.round(v.z * 100)}%`;
 }
 let raf = 0;
 const schedule = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
 
 // ── History ──────────────────────────────────────────────────────────────────
-function commit(op) { undoStack[cur].push(op); redoStack[cur].length = 0; clearResults(); persist(); syncHistoryBtns(); }
+function commit(op) { alive?.changed(op.item ? [op.item] : op.entries ? op.entries.map((e) => e.item) : []); undoStack[cur].push(op); redoStack[cur].length = 0; clearResults(); persist(); syncHistoryBtns(); }
 function applyOp(op, reverse) {
   const items = page().items;
   if (op.type === 'add') { if (reverse) items.splice(items.indexOf(op.item), 1); else items.push(op.item); }
@@ -335,7 +342,7 @@ $('#pages').addEventListener('click', async (e) => {
 });
 function goPage(i) {
   const dir = i > cur ? 1 : -1;
-  cur = i; results = null;
+  cur = i; results = null; alive?.close();
   renderPages(); renderProblem(); syncHistoryBtns(); closePanel(true); persist();
   draw();
   if (!reduced) animate(cv, { opacity: [0.2, 1], x: [24 * dir, 0], duration: 380, ease: 'outExpo' });
@@ -370,8 +377,8 @@ function bounds(items) {
   }
   return isFinite(x0) ? { x0, y0, x1, y1 } : null;
 }
-function exportImage({ mime = 'image/jpeg', maxSide = 1600, pad = 30, quality = 0.85 } = {}) {
-  const b = bounds(page().items);
+function exportImage({ mime = 'image/jpeg', maxSide = 1600, pad = 30, quality = 0.85, items = page().items } = {}) {
+  const b = bounds(items);
   if (!b) return null;
   const bw = b.x1 - b.x0 + pad * 2, bh = b.y1 - b.y0 + pad * 2;
   // Upscale small drawings so handwriting is legible, cap big ones.
@@ -381,7 +388,7 @@ function exportImage({ mime = 'image/jpeg', maxSide = 1600, pad = 30, quality = 
   const g = c.getContext('2d');
   g.fillStyle = '#ffffff'; g.fillRect(0, 0, c.width, c.height);
   g.setTransform(scale, 0, 0, scale, (pad - b.x0) * scale, (pad - b.y0) * scale);
-  for (const it of page().items) drawItem(g, it);
+  for (const it of items) drawItem(g, it);
   return { url: c.toDataURL(mime, quality), frame: { x0: b.x0 - pad, y0: b.y0 - pad, w: bw, h: bh } };
 }
 
@@ -438,6 +445,33 @@ function startScan() {
   return () => { a?.pause(); line.remove(); };
 }
 
+// The page as InkNet reads it: one entry per line of writing.
+async function readRows(problem = '') {
+  const net = await getNet(), ink = page().items.filter((i) => i.t === 'stroke' && i.tool === 'pen').map((i) => i.pts);
+  return { net, rows: ink.length ? readPage(net, fromStrokes(ink), { letters: problem.match(/(?<![a-zA-Z\\])[a-z](?![a-zA-Z])/g) || [] }) : [] };
+}
+// AI first. With no connection, or when it can't answer, the device does it alone.
+async function checkPage(img, problem) {
+  let why = 'offline';
+  if (navigator.onLine) try {
+    const r = await vision('whiteboard', { image: { mime: 'image/jpeg', data: img.url.split(',')[1] }, problem }, { signal: AbortSignal.timeout(40_000) });
+    setTimeout(() => learnFrom(r.steps).catch(() => {}), 900);
+    return r;
+  } catch (e) {
+    if (e.status >= 400 && e.status < 500 && e.status !== 429) throw e; // the server said no, for example during a quiz
+    why = navigator.onLine && e.status !== 0 ? 'busy' : 'offline';
+  }
+  if (store.get('ai-paused', 0) > Date.now()) throw new Error('Checking is paused while you have a quiz or test open.');
+  const { rows } = await readRows(problem), f = img.frame;
+  const X = (x) => ((x - f.x0) / f.w) * 1000, Y = (y) => ((y - f.y0) / f.h) * 1000;
+  return { ...checkLines(problem, rows.map((r) => ({ tex: r.tex, sure: r.sure, box: [Y(r.b.y0), X(r.b.x0), Y(r.b.y1), X(r.b.x1)] }))), why };
+}
+// Quietly, after the AI has answered: learn from any symbol it read better than InkNet did.
+async function learnFrom(steps) {
+  const { net, rows } = await readRows(page().problem || '');
+  if (await study(net, lessons(net, rows, steps.map((s) => s.work)))) keepNet(net);
+}
+
 checkBtn.addEventListener('click', async () => {
   if (scanning) return;
   if (!pInput.hidden) saveProblem();
@@ -450,12 +484,12 @@ checkBtn.addEventListener('click', async () => {
   pbody.innerHTML = `<div class="skeleton" style="height:70px;margin-bottom:16px"></div>${[0, 1, 2].map(() => '<div class="skeleton" style="height:64px;margin-bottom:8px"></div>').join('')}<p class="faint" style="font-size:13px;margin-top:10px">Reading your handwriting…</p>`;
   try {
     const problem = page().trusted ? pView.textContent.trim() : page().problem;
-    const res = await vision('whiteboard', { image: { mime: 'image/jpeg', data: img.url.split(',')[1] }, problem });
+    const res = await checkPage(img, problem || '');
     results = { ...res, steps: fillBoxes(res.steps, img.frame), frame: img.frame, active: null };
     renderResults();
     sound(res.verdict === 'correct' ? 'done' : 'bad');
   } catch (e) {
-    pbody.innerHTML = `<div class="verdict unreadable"><span class="v-icon">${icon('x')}</span><div><h3>Couldn't check this</h3><p>${esc(e.message)}</p></div></div>`;
+    pbody.innerHTML = `<div class="verdict unreadable"><span class="v-icon">${icon('x')}</span><div><h3>Couldn't check this</h3><p>${esc(e.message)}</p></div></div><p class="muted">You can still <a class="link" href="/why">type the line</a> and see what went wrong.</p>`;
   } finally {
     stop(); scanning = null;
     checkBtn.disabled = false; checkBtn.innerHTML = CHECK_LABEL;
@@ -474,6 +508,7 @@ function renderResults() {
   const errors = r.steps.filter((s) => s.status === 'error').length;
   const [ic, title] = VERDICT[r.verdict];
   pbody.innerHTML = `
+    ${r.by === 'device' ? `<p class="wb-off">${icon('bolt')}<span><b>${r.why === 'busy' ? 'The AI is busy, so this was checked on your device.' : "You're offline, so this was checked on your device."}</b> If a line was read wrong, write it a little larger.</span></p>` : ''}
     <div class="verdict ${r.verdict}"><span class="v-icon">${icon(ic)}</span><div><h3>${r.verdict === 'mistakes' && errors > 1 ? `Found ${errors} mistakes` : title}</h3><p class="rich">${rich(r.summary)}</p></div></div>
     ${r.problem ? `<p class="eyebrow" style="margin-bottom:6px">Problem</p><div class="rich" style="margin-bottom:16px">${rich(r.problem)}</div>` : ''}
     ${r.steps.length ? `<p class="eyebrow" style="margin-bottom:8px">Line by line</p>` : ''}
@@ -485,6 +520,9 @@ function renderResults() {
       </div>`).join('')}</div>
     ${r.correctAnswer ? `<div class="answer-box"><span class="eyebrow">Correct answer</span><div class="rich" style="margin-top:4px">${rich(r.correctAnswer.includes('$') ? r.correctAnswer : `$${r.correctAnswer}$`)}</div></div>` : ''}`;
   if (!reduced) animate([...pbody.children, ...$$('.wb-line', pbody)], { opacity: [0, 1], y: [10, 0], delay: stagger(45), duration: 450, ease: 'outExpo' });
+  // The same mistake as a moving picture, when it's one we know.
+  const found = r.verdict === 'mistakes' ? diagnoseWork(r.problem || page().problem, r.steps) : null, pic = found && whyCard(found.d, { compact: true });
+  if (pic) { pic.classList.add('wb-why'); $('.wb-lines', pbody).children[found.line].after(pic); }
   drawMarks();
   if (!reduced) animate($$('#marks rect.m-error, #marks rect.m-warning'), { opacity: [0, 1], scale: [1.08, 1], duration: 500, delay: stagger(80, { start: 200 }), ease: 'outBack' });
 }
@@ -502,10 +540,12 @@ pbody.addEventListener('click', (e) => {
   } else drawMarks();
 });
 
+alive = mountAlive({ stage, page, bounds, exportImage, toScreen, busy: () => mode === 'draw' || mode === 'erase' });
+
 // ── Boot ────────────────────────────────────────────────────────────────────────────
 setTool('pen');
 renderPages();
 renderProblem();
 syncHistoryBtns();
 resize();
-if (!reduced) animate(['.wb-tools', '.wb-problem', '.wb-bottom .wb-group', '.wb-check'], { opacity: [0, 1], y: [8, 0], delay: stagger(60), duration: 550, ease: 'outExpo' });
+if (!reduced) animate(['.wb-tools', '.wb-problem', '.wb-bottom .wb-group', '.wb-check', '.wb-alive-btn'], { opacity: [0, 1], y: [8, 0], delay: stagger(60), duration: 550, ease: 'outExpo' });

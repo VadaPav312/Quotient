@@ -87,3 +87,20 @@
   .wb-bottom { left: 12px; right: 12px; bottom: 12px; }
   .wb-bottom .wb-group:last-child { display: none; }
 }
+
+/* Handwriting that comes alive */
+.wb-alive-btn { position: absolute; right: 20px; top: 74px; z-index: 5; box-shadow: var(--shadow-pop); }
+.wb-alive { position: absolute; z-index: 6; width: min(440px, calc(100% - 24px)); overflow: hidden; transform-origin: 0 0; }
+.wb-alive header { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 16px; font-size: 18px; }
+.wb-alive svg { display: block; width: 100%; height: auto; } .wb-alive header svg { width: 16px; }
+.wb-alive .g { stroke: var(--line); fill: none; } .wb-alive .ax { stroke: var(--ink-4); stroke-width: 1.6; }
+.al-curve { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; } .al-dot { fill: var(--bad); stroke: #fff; stroke-width: 2; }
+.al-nums { display: flex; align-items: center; gap: 8px; padding: 10px 16px 0; font-size: 13px; color: var(--ink-3); } .al-nums:empty { display: none; }
+.al-nums button { min-width: 44px; height: 34px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--accent-soft); color: var(--accent); font: 600 15px var(--mono); cursor: ew-resize; touch-action: none; }
+.al-by { padding: 9px 16px 12px; font-size: 12.5px; color: var(--ink-3); } .al-fly { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 7; }
+.wb-why { margin: 4px 0 8px; }
+@media (max-width: 900px) { .wb-alive-btn { top: 12px; right: auto; left: 12px; } }
+
+.wb-off { display: flex; gap: 9px; margin-bottom: 12px; padding: 10px 12px; border-radius: 11px; background: var(--sunken); font-size: 13.5px; color: var(--ink-2); }
+.wb-off svg { width: 16px; height: 16px; flex: none; margin-top: 2px; }
+.wb-off b { color: var(--ink); font-weight: 550; }

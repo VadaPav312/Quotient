@@ -5,11 +5,11 @@ export async function api(path, { method = 'POST', body, signal } = {}) {
     res = await fetch(path, { method, signal, headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
   } catch (e) {
     if (e.name === 'AbortError') throw e;
-    throw new Error('Could not reach the server. Check your connection.');
+    throw Object.assign(new Error('Could not reach the server. Check your connection.'), { status: 0 });
   }
   let data = null;
   try { data = await res.json(); } catch { /* non-JSON */ }
-  if (!res.ok) throw new Error(data?.error || `Request failed (${res.status}).`);
+  if (!res.ok) throw Object.assign(new Error(data?.error || `Request failed (${res.status}).`), { status: res.status });
   return data;
 }
 export const ai = (task, payload, opts) => api('/api/ai', { body: { task, ...payload }, ...opts });
